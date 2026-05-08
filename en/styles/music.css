@@ -1,0 +1,68 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+.vt323-regular {
+  font-family: "VT323", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-image: url("../assets/background_music.jpg");
+  background-position: center -20px;
+  background-size: 115%;
+  font-family: VT323;
+  overflow: hidden;
+}
+
+.background {
+  position: relative;
+  top: 55vh;
+  left: 50vw;
+  transform: translate(-50%, -50%);
+  width: 90vw;
+  z-index: 5;
+  pointer-events: none;
+  user-select: none;
+}
+
+iframe {
+  position: absolute;
+  left: 188px;
+  bottom: 6.95vh;
+  width: 902px;
+  height: 637px;
+  z-index: 100;
+}
+
+#buttons img {
+  cursor: pointer;
+  border-radius: 100px;
+  width: 146px;
+  z-index: 10;
+}
+#buttons {
+  position: absolute;
+  right: 148px;
+  bottom: 78px;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+#dimScreen {
+  z-index: 50;
+  background-color: black;
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+}

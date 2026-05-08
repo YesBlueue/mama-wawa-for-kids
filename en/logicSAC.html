@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sort And Count - Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+      .vt323-regular {
+        font-family: "VT323", monospace;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        background-image: url("assets/arcade_background_classroom.png");
+        background-position: center 80px;
+        background-repeat: no-repeat;
+        background-size: 80%;
+        font-family: VT323;
+        overflow: hidden;
+        z-index: 10;
+      }
+
+      .background {
+        position: absolute;
+        top: 50vh;
+        left: 50vw;
+        transform: translate(-50%, -50%);
+        width: 120vw;
+        z-index: 5;
+        pointer-events: none;
+      }
+
+      /* --- LEVEL SELECT PAGE --- */
+
+      #level-select-page {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        align-items: center;
+        margin-top: 140px;
+      }
+
+      #level-select-page h1 {
+        font-size: 70px;
+        color: #ffffff;
+        font-weight: normal;
+        margin-bottom: 10px;
+      }
+      #level-select-page h2 {
+        color: #ffc022;
+        margin-bottom: 10px;
+        font-weight: normal;
+      }
+      #levels-container {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 40px;
+      }
+      .level-btn {
+        width: 110px;
+        height: 110px;
+        background: rgba(50, 32, 32, 0.758);
+        border: 5px solid #ffc022;
+        color: #ffc022;
+        font-size: 50px;
+        font-family: VT323;
+        font-weight: 400;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: ease 0.25s;
+      }
+      .level-btn.locked {
+        background: #2c2c2cc0;
+        border-color: #555555;
+        color: #555555;
+        cursor: not-allowed;
+      }
+      .level-btn:hover:not(.locked) {
+        transform: scale(1.05);
+      }
+      .level-btn.locked:hover {
+        animation: shake 0.25s ease;
+      }
+      @keyframes shake {
+        0% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-4px);
+        }
+        50% {
+          transform: translateX(4px);
+        }
+        75% {
+          transform: translateX(-4px);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+      #selected-level {
+        font-size: 26px;
+        margin-bottom: 30px;
+        color: #ffffff95;
+      }
+      #start-btn {
+        padding: 15px 30px;
+        font-size: 30px;
+        background: rgba(50, 32, 32, 0.701);
+        color: white;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: 0.25s;
+        width: 220px;
+        font-family: VT323;
+        margin-top: -10px;
+      }
+      #start-btn:hover {
+        background: rgba(84, 61, 53, 0.701);
+        transform: scale(1.03);
+      }
+      #inline-alert {
+        color: red;
+        font-size: 20px;
+        margin-top: 15px;
+        display: none;
+      }
+
+      /* --- GAME PAGE --- */
+      #game-page {
+        display: none;
+      }
+
+      #game-area {
+        background-image: url("assets/background_blackboard.jpeg");
+        background-size: cover;
+        border: 10px ridge rgb(120, 79, 58);
+        width: 800px;
+        height: 235px;
+        margin: 0 auto;
+        margin-top: 120px;
+        margin-bottom: -20px;
+        position: relative;
+      }
+
+      .item {
+        position: absolute;
+        width: 70px;
+      }
+
+      #answer-grid {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 65px;
+      }
+
+      .answer-box img {
+        width: 70px;
+        display: block;
+        margin: 0 auto 5px;
+      }
+
+      .answer-box {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+      }
+
+      input {
+        width: 35px;
+        padding: 5px;
+        font-size: 30px;
+        font-weight: bold;
+        text-align: center;
+        font-family: VT323;
+        background-image: url("assets/background_blackboard.jpeg");
+        background-size: cover;
+        background-color: rgba(23, 22, 35, 0.35);
+        background-blend-mode: multiply;
+        border: 3px ridge rgb(120, 79, 58);
+        color: white;
+      }
+      input:focus {
+        outline: none;
+      }
+
+      #button-row {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      #result {
+        font-size: 32px;
+      }
+
+      #grade {
+        font-size: 32px;
+        color: #ffffff;
+      }
+
+      #next-level-btn,
+      #back-btn {
+        position: fixed;
+        bottom: 20px;
+        left: 230px;
+        bottom: 150px;
+        font-size: 25px;
+        padding: 5px 20px;
+        background: rgba(50, 32, 32, 0.701);
+        color: white;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: 0.25s;
+        font-family: VT323;
+      }
+
+      #next-level-btn {
+        position: fixed;
+        right: 230px;
+        left: 1100px;
+        background: rgba(21, 59, 134, 0.612);
+        display: none;
+      }
+
+      #back-btn:hover {
+        background: rgba(84, 61, 53, 0.701);
+        transform: scale(1.05);
+      }
+
+      #next-level-btn:hover {
+        background: rgba(26, 144, 167, 0.595);
+        transform: scale(1.03);
+      }
+
+      .emoji {
+        font-size: 35px;
+        text-align: center;
+      }
+      #text {
+        display: flex;
+        gap: 100px;
+        justify-content: center;
+        position: relative;
+        top: 120px;
+        color: white;
+        font-size: 40px;
+        font-weight: normal;
+        margin-bottom: 125px;
+        margin-top: 10px;
+      }
+      #final {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        bottom: 148px;
+        gap: 20px;
+      }
+      #button-row button {
+        background: rgba(119, 85, 68, 0.25);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-family: VT323;
+        padding: 3px 10px;
+        font-size: 25px;
+        cursor: pointer;
+        transition: ease 0.1s;
+      }
+      #button-row button:hover {
+        background: rgba(118, 79, 60, 0.556);
+      }
+
+      .exitButton img {
+        position: absolute;
+        bottom: 10px;
+        left: 12vw;
+        z-index: 100;
+        width: 120px;
+        cursor: pointer;
+      }
+      #muteBtn {
+        position: absolute;
+        bottom: 10px;
+        left: 21vw;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        z-index: 100;
+      }
+      #muteBtn img {
+        z-index: 100;
+        width: 115px;
+        cursor: pointer;
+      }
+      #resetBtn {
+        position: absolute;
+        bottom: 6px;
+        left: 15vw;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        z-index: 100;
+      }
+      #resetBtn img {
+        z-index: 100;
+        width: 120px;
+        cursor: pointer;
+      }
+
+      .alert-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+      }
+      .alert-box {
+        background: #fff8dc;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        max-width: 500px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        animation: popIn 0.3s ease;
+      }
+      .alert-box h2 {
+        font-size: 3rem;
+        color: #ff6f61;
+        margin-bottom: 10px;
+        font-weight: bolder;
+      }
+      .alert-box p {
+        font-size: 1.5rem;
+        color: #555;
+        margin-bottom: 20px;
+      }
+      .alert-buttons {
+        display: flex;
+        justify-content: space-around;
+      }
+      .btn-nope,
+      .btn-yes {
+        padding: 10px 20px;
+        font-size: 1.25rem;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        font-family: VT323;
+      }
+      .btn-nope {
+        background: #b0bec5;
+        color: white;
+      }
+      .btn-yes {
+        background: #ef5350;
+        color: white;
+      }
+      .btn-nope:hover {
+        background: #90a4ae;
+      }
+      .btn-yes:hover {
+        background: #e53935;
+      }
+      .hidden {
+        display: none;
+      }
+
+      @keyframes popIn {
+        0% {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <audio src="assets/audios/background_sign.wav" autoplay loop></audio>
+
+    <img class="background" src="assets/background_logic.png" />
+
+    <div id="resetAlertBox" class="alert-overlay hidden">
+      <div class="alert-box">
+        <h2>Are you sure?</h2>
+        <p>
+          This will lock all your levels and reset your progress back to Level
+          1.
+        </p>
+        <div class="alert-buttons">
+          <button onclick="hideResetAlert()" class="btn-nope">Nope!</button>
+          <button onclick="confirmReset()" class="btn-yes">Yes!</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="level-select-page">
+      <h1>Sort & Count</h1>
+      <h2>Select Your Level</h2>
+
+      <div id="selected-level">Selected Level: None</div>
+
+      <div id="levels-container">
+        <button class="level-btn" data-level="1">1</button>
+        <button class="level-btn" data-level="2">2</button>
+        <button class="level-btn" data-level="3">3</button>
+        <button class="level-btn" data-level="4">4</button>
+        <button class="level-btn" data-level="5">5</button>
+      </div>
+
+      <button id="start-btn">Start Game</button>
+      <div id="inline-alert">Please select a level!</div>
+    </div>
+
+    <!-- ========== GAME PAGE ========== -->
+    <div id="game-page">
+      <div id="text">
+        <div id="level">Level 1</div>
+        <div id="timer">Time Left: 60s</div>
+      </div>
+
+      <div id="game-area"></div>
+
+      <div id="answer-grid">
+        <div class="answer-box">
+          <div id="emoji1-img" class="emoji"></div>
+          <input id="emoji1-input" maxlength="1" />
+        </div>
+        <div class="answer-box">
+          <div id="emoji2-img" class="emoji"></div>
+          <input id="emoji2-input" maxlength="1" />
+        </div>
+        <div class="answer-box">
+          <div id="emoji3-img" class="emoji"></div>
+          <input id="emoji3-input" maxlength="1" />
+        </div>
+        <div class="answer-box">
+          <div id="emoji4-img" class="emoji"></div>
+          <input id="emoji4-input" maxlength="1" />
+        </div>
+        <div class="answer-box">
+          <div id="emoji5-img" class="emoji"></div>
+          <input id="emoji5-input" maxlength="1" />
+        </div>
+      </div>
+
+      <div id="button-row">
+        <button onclick="checkAnswers()">Submit</button>
+        <button onclick="restartLevel()">Restart</button>
+      </div>
+      <div id="final">
+        <div id="result"></div>
+        <div id="grade"></div>
+      </div>
+      <button id="back-btn">Back</button>
+      <button id="next-level-btn">Go to Next Level</button>
+    </div>
+
+    <script>
+      let maxUnlocked = 1;
+      let savedUnlocked = localStorage.getItem("maxUnlocked");
+
+      if (savedUnlocked !== null) {
+        maxUnlocked = parseInt(savedUnlocked);
+      }
+
+      function refreshLevelLocks() {
+        levelButtons.forEach((btn) => {
+          const level = parseInt(btn.dataset.level);
+
+          if (level <= maxUnlocked) {
+            btn.classList.remove("locked");
+            btn.disabled = false;
+          } else {
+            btn.classList.add("locked");
+            btn.disabled = true;
+          }
+        });
+
+        localStorage.setItem("maxUnlocked", maxUnlocked);
+      }
+
+      let selectedLevel = null;
+
+      const levelButtons = document.querySelectorAll(".level-btn");
+
+      levelButtons.forEach((btn) => {
+        const level = parseInt(btn.dataset.level);
+
+        if (level > maxUnlocked) {
+          btn.classList.add("locked");
+          btn.disabled = true;
+        }
+
+        btn.addEventListener("click", () => {
+          if (btn.classList.contains("locked")) return;
+          selectedLevel = level;
+          document.getElementById("selected-level").textContent =
+            "Selected Level: " + level;
+          document.getElementById("inline-alert").style.display = "none";
+        });
+      });
+
+      document.getElementById("start-btn").addEventListener("click", () => {
+        if (!selectedLevel) {
+          document.getElementById("inline-alert").style.display = "block";
+          return;
+        }
+
+        // hide level select page
+        document.getElementById("level-select-page").style.display = "none";
+
+        // show game
+        document.getElementById("game-page").style.display = "block";
+
+        loadGame(selectedLevel);
+      });
+
+      const EMOJI_LEVELS = [
+        ["🐶", "🐱", "🐰", "🐷", "🐮"], // Level 1 emojis
+        ["🌸", "🌹", "🌻", "🏵️", "🪻"], // Level 2 emojis
+        ["🚗", "🚜", "🚌", "🚑", "🚕"], // Level 3 emojis
+        ["🌕", "🌑", "🌙", "☀️", "🌟"], // Level 4 emojis
+        ["😀", "😧", "😂", "😭", "🥺"], // Level 5 emojis
+      ];
+
+      function loadEmojis(levelIndex) {
+        const emojiSet = EMOJI_LEVELS[levelIndex];
+
+        for (let i = 0; i < 5; i++) {
+          document.getElementById(`emoji${i + 1}-img`).textContent =
+            emojiSet[i];
+        }
+      }
+
+      const LEVELS = [
+        { min: 1, max: 4, time: 60 }, // Level 1
+        { min: 2, max: 5, time: 60 }, // Level 2
+        { min: 3, max: 6, time: 60 }, // Level 3
+        { min: 3, max: 7, time: 60 }, // Level 4
+        { min: 3, max: 8, time: 60 }, // Level 5
+      ];
+
+      let currentLevel = 0;
+      let isPaused = false;
+      let timeLeft;
+      let timerInterval;
+      let currentCounts = {
+        emoji1: 0,
+        emoji2: 0,
+        emoji3: 0,
+        emoji4: 0,
+        emoji5: 0,
+      };
+
+      const gameArea = document.getElementById("game-area");
+      const resultBox = document.getElementById("result");
+      const gradeBox = document.getElementById("grade");
+
+      function loadGame(levelNumber) {
+        currentLevel = levelNumber - 1;
+        document.getElementById("level").textContent = `Level ${levelNumber}`;
+
+        loadEmojis(currentLevel);
+
+        restartLevel();
+      }
+
+      function startTimer() {
+        clearInterval(timerInterval);
+        timeLeft = LEVELS[currentLevel].time;
+        document.getElementById(
+          "timer"
+        ).textContent = `Time Left: ${timeLeft}s`;
+
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          document.getElementById(
+            "timer"
+          ).textContent = `Time Left: ${timeLeft}s`;
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            document.getElementById("timer").textContent = "Time's up!";
+            checkAnswers(true);
+          }
+        }, 1000);
+      }
+
+      function placeItems() {
+        gameArea.innerHTML = "";
+        const level = LEVELS[currentLevel];
+
+        // Generate counts for each emoji
+        currentCounts = {};
+        for (let i = 1; i <= 5; i++) {
+          currentCounts[`emoji${i}`] =
+            Math.floor(Math.random() * (level.max - level.min + 1)) + level.min;
+        }
+
+        const placed = [];
+        const SIZE = 60;
+
+        // Place emojis properly
+        for (let i = 1; i <= 5; i++) {
+          const emojiChar = EMOJI_LEVELS[currentLevel][i - 1];
+          const type = `emoji${i}`;
+
+          for (let c = 0; c < currentCounts[type]; c++) {
+            let x,
+              y,
+              safe = false,
+              attempts = 0;
+
+            while (!safe && attempts < 200) {
+              const maxX = 680 - SIZE;
+              const maxY = 210 - SIZE;
+
+              x = Math.random() * maxX;
+              y = Math.random() * maxY;
+
+              safe = true;
+
+              for (let p of placed) {
+                if (Math.abs(p.x - x) < SIZE && Math.abs(p.y - y) < SIZE) {
+                  safe = false;
+                  break;
+                }
+              }
+
+              attempts++;
+            }
+
+            placed.push({ x, y });
+
+            let div = document.createElement("div");
+            div.className = "item emoji";
+            div.textContent = emojiChar;
+            div.style.left = x + "px";
+            div.style.top = y + "px";
+            gameArea.appendChild(div);
+          }
+        }
+      }
+
+      function clearInputs() {
+        document
+          .querySelectorAll("#game-page input")
+          .forEach((i) => (i.value = ""));
+        resultBox.textContent = "";
+        gradeBox.textContent = "";
+      }
+
+      function checkAnswers(auto = false) {
+        const counts = currentCounts;
+        let correct =
+          parseInt(document.getElementById("emoji1-input").value) ===
+            currentCounts.emoji1 &&
+          parseInt(document.getElementById("emoji2-input").value) ===
+            currentCounts.emoji2 &&
+          parseInt(document.getElementById("emoji3-input").value) ===
+            currentCounts.emoji3 &&
+          parseInt(document.getElementById("emoji4-input").value) ===
+            currentCounts.emoji4 &&
+          parseInt(document.getElementById("emoji5-input").value) ===
+            currentCounts.emoji5;
+
+        if (auto) {
+          resultBox.textContent = "Time's up! Try again!";
+          resultBox.style.color = "#FFD000";
+          gradeBox.textContent = "";
+          return;
+        }
+
+        if (correct) {
+          resultBox.textContent = "Correct!";
+          resultBox.style.color = "lime";
+          clearInterval(timerInterval);
+
+          const totalTime = LEVELS[currentLevel].time;
+          const timePercent = (timeLeft / totalTime) * 100;
+          let grade = "";
+
+          if (timePercent >= 80) grade = "Master";
+          else if (timePercent >= 60) grade = "Excellent";
+          else if (timePercent >= 40) grade = "Great";
+          else if (timePercent >= 20) grade = "Good";
+          else grade = "Beginner";
+
+          gradeBox.textContent = `Grade: ${grade}`;
+
+          if (currentLevel + 2 > maxUnlocked) {
+            maxUnlocked = currentLevel + 2;
+            localStorage.setItem("maxUnlocked", maxUnlocked);
+          }
+
+          refreshLevelLocks();
+
+          if (currentLevel < LEVELS.length - 1) {
+            document.getElementById("next-level-btn").style.display = "block";
+          }
+        } else {
+          resultBox.textContent = "Wrong, try again!";
+          resultBox.style.color = "#FFD000";
+          gradeBox.textContent = "";
+        }
+      }
+
+      function restartLevel() {
+        clearInputs();
+        placeItems();
+        startTimer();
+      }
+
+      document.getElementById("back-btn").onclick = function () {
+        clearInterval(timerInterval);
+        document.getElementById("game-page").style.display = "none";
+        document.getElementById("next-level-btn").style.display = "none";
+        document.getElementById("level-select-page").style.display = "block";
+      };
+
+      document.getElementById("next-level-btn").onclick = function () {
+        loadGame(currentLevel + 2);
+        this.style.display = "none";
+        refreshLevelLocks();
+      };
+    </script>
+
+    <button class="exitButton" onclick="location.href='games.html'">
+      <img src="assets/web_back_button_arcade.png" />
+    </button>
+    <button id="muteBtn">
+      <img id="muteIcon" src="assets/voice_on_button_arcade.png" />
+    </button>
+    <button id="resetBtn">
+      <img
+        id="resetBtn"
+        onclick="showResetAlert()"
+        src="assets/reset_button_arcade.png"
+      />
+    </button>
+
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", () => {
+        const backgroundMusic = document.querySelector("audio");
+        const muteBtn = document.getElementById("muteBtn");
+        const muteIcon = document.getElementById("muteIcon");
+
+        let isMuted = false;
+        let fadeTimeout;
+
+        muteBtn.addEventListener("click", () => {
+          isMuted = !isMuted;
+          backgroundMusic.muted = isMuted;
+          muteIcon.src = isMuted
+            ? "assets/voice_off_button_arcade.png"
+            : "assets/voice_on_button_arcade.png";
+        });
+      });
+      document.addEventListener("DOMContentLoaded", () => {
+        const buttons = document.querySelectorAll("button");
+
+        buttons.forEach((button) => {
+          button.addEventListener("mouseenter", () => {
+            const hoverSound = new Audio("assets/audios/select.ogg");
+            hoverSound.volume = 0.25;
+            hoverSound.play();
+          });
+        });
+      });
+
+      function showResetAlert() {
+        document.getElementById("resetAlertBox").style.display = "flex";
+      }
+
+      function hideResetAlert() {
+        document.getElementById("resetAlertBox").style.display = "none";
+      }
+
+      function confirmReset() {
+        localStorage.removeItem("maxUnlocked");
+        maxUnlocked = 1; // reset in memory too
+        refreshLevelLocks();
+        hideResetAlert();
+      }
+    </script>
+  </body>
+</html>

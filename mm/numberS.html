@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sudoku - Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      darumadrop-one-regular {
+        font-family: "Darumadrop One", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+      .patrick-hand-regular {
+        font-family: "Patrick Hand", cursive;
+        font-weight: 400;
+        font-style: normal;
+      }
+      .potta-one-regular {
+        font-family: "Potta One", system-ui;
+        font-weight: 400;
+        font-style: normal;
+      }
+      .pangolin-regular {
+        font-family: "Pangolin", cursive;
+        font-weight: 400;
+        font-style: normal;
+      }
+      .rubik-spray-paint-regular {
+        font-family: "Rubik Spray Paint", system-ui;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        color: #333;
+        padding: 20px;
+        position: relative;
+        background-image: url("assets/background_classroom.jpg");
+        background-size: 120%;
+        background-position: center;
+        height: 100vh;
+      }
+
+      .container {
+        background-image: url("assets/background_blackboard.jpeg");
+        background-size: cover;
+        background-color: rgba(23, 22, 35, 0.35);
+        background-blend-mode: multiply;
+        border: 30px ridge rgb(120, 79, 58);
+        border-top-style: none;
+        border-bottom-style: none;
+        width: 80vw;
+        height: 100vh;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-shadow: 0px 0px 10px black;
+        padding-bottom: 200px;
+        padding-top: 40px;
+      }
+      .game-layout {
+        display: flex;
+        gap: 40px;
+        align-items: flex-start;
+        justify-content: center;
+        margin-top: 10px;
+      }
+
+      .side-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 500px;
+      }
+
+      .game-info {
+        width: 100%;
+      }
+
+      .number-controls {
+        width: 100%;
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      .controls {
+        width: 100%;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .controls button {
+        width: 100%;
+      }
+
+      .message {
+        width: 100%;
+        text-align: center;
+      }
+
+      h1 {
+        color: white;
+        font-family: Darumadrop One;
+        position: relative;
+        top: -30px;
+        font-size: 80px;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        margin-bottom: -10px;
+      }
+
+      .game-info {
+        display: flex;
+        justify-content: space-between;
+        padding: 7px 20px;
+        border-radius: 10px;
+        font-family: Potta One;
+      }
+
+      .timer,
+      .difficulty {
+        font-size: 1.3rem;
+        letter-spacing: 1.5px;
+        color: white;
+      }
+
+      .board-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .sudoku-board {
+        display: grid;
+        grid-template-columns: repeat(9, 1fr);
+        grid-gap: 0;
+        width: 450px;
+        height: 450px;
+        margin: 0 auto;
+        border: 3px dashed #ffffff;
+        border-radius: 5px;
+        overflow: hidden;
+        font-family: Patrick Hand;
+        font-weight: 600;
+      }
+
+      .cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.7rem;
+        font-weight: bold;
+        background-color: white;
+        border: 1px solid #bdc3c7;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      .cell:hover {
+        background-color: #f1f2f6;
+      }
+
+      .cell:nth-child(3n) {
+        border-right: 2px solid #2c3e50;
+      }
+
+      .cell:nth-child(9n) {
+        border-right: 1px solid #bdc3c7;
+      }
+
+      .cell:nth-child(n + 19):nth-child(-n + 27),
+      .cell:nth-child(n + 46):nth-child(-n + 54) {
+        border-bottom: 2px solid #2c3e50;
+      }
+
+      .cell.prefilled {
+        background-color: #e8f4fd;
+        color: #2c3e50;
+        font-weight: bold;
+      }
+
+      .cell.selected {
+        background-color: #d6eaf8;
+      }
+
+      .cell.error {
+        background-color: #fadbd8;
+        color: #e74c3c;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+
+      .number-controls {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+      }
+
+      button {
+        padding: 12px 20px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: Darumadrop One;
+      }
+
+      .btn-primary,
+      .btn-success,
+      .btn-danger,
+      .btn-warning {
+        padding: 3px 20px 6px 20px;
+        font-size: 1.5rem;
+      }
+
+      .btn-primary {
+        color: #3498db;
+        background-color: transparent;
+        border: 2px dashed #3498db;
+        border-radius: 100px;
+      }
+
+      .btn-success {
+        color: #2ecc71;
+        background-color: transparent;
+        border: 2px dashed #2ecc71;
+        border-radius: 100px;
+      }
+
+      .btn-warning {
+        color: #f39c12;
+        background-color: transparent;
+        border: 2px dashed #f39c12;
+        border-radius: 100px;
+      }
+
+      .btn-danger {
+        color: #e74c3c;
+        background-color: transparent;
+        border: 2px dashed #e74c3c;
+        border-radius: 100px;
+      }
+
+      .btn-primary:hover,
+      .btn-success:hover,
+      .btn-warning:hover,
+      .btn-danger:hover {
+        background-color: rgba(255, 255, 255, 0.035);
+        transform: translateY(-2px);
+      }
+
+      .btn-primary,
+      .btn-success,
+      .btn-warning,
+      .btn-danger {
+        border-style: solid;
+        border-width: 1px;
+        border-left: none;
+        border-right: none;
+        border-top: none;
+        border-radius: 0px;
+      }
+
+      .number-btn {
+        background-color: transparent;
+        color: #ecf0f1;
+        border: 2px dashed #ecf0f1;
+        font-size: 1.65rem;
+        font-weight: bolder;
+        font-family: Patrick Hand;
+      }
+
+      .number-btn:hover {
+        background-color: #85daff2b;
+        transform: translateY(-2px);
+      }
+
+      .message {
+        margin-top: -20px;
+        border-radius: 8px;
+        font-size: 1.4rem;
+        display: none;
+        background-color: transparent;
+        font-family: Darumadrop One;
+        text-decoration: underline;
+        text-decoration-style: dashed;
+      }
+
+      .message.success {
+        color: #27ae60;
+        display: block;
+      }
+
+      .message.error {
+        color: #e74c3c;
+        display: block;
+      }
+
+      .difficulty-selector {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .difficulty-btn {
+        padding: 10px 15px;
+        padding-top: 6px;
+        background-color: #ecf0f1;
+        border: 3px dotted #ecf0f1;
+        color: #2c3e50;
+        font-size: 25px;
+      }
+
+      .difficulty-btn.active {
+        background-color: #3498db;
+        color: white;
+      }
+
+      .back-button {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        padding: 12px 25px;
+        background-color: #95a5a6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+      }
+
+      .back-button:hover {
+        background-color: #7f8c8d;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      .back-button i {
+        margin-right: 8px;
+      }
+
+      @media (max-width: 600px) {
+        .sudoku-board {
+          width: 90vw;
+          height: 90vw;
+        }
+
+        .cell {
+          font-size: 1.2rem;
+        }
+
+        .controls {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        button {
+          width: 100%;
+          margin-bottom: 10px;
+        }
+
+        .back-button {
+          position: relative;
+          bottom: auto;
+          left: auto;
+          margin-top: 20px;
+          width: auto;
+        }
+      }
+
+      .backButtonWrapper {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        width: 4.5vw;
+        height: auto;
+      }
+      #buttonBack,
+      #buttonBackOpen {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        width: 100%;
+        box-shadow: 0px 0px 15px black;
+        transition: opacity 0.1s ease;
+      }
+      #buttonBackOpen {
+        opacity: 0;
+      }
+      .backButtonWrapper:hover #buttonBack {
+        opacity: 0;
+      }
+      .backButtonWrapper:hover #buttonBackOpen {
+        opacity: 1;
+      }
+      /* MODAL BACKDROP */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 2000;
+        animation: fadeIn 0.2s ease;
+      }
+
+      /* MODAL BOX */
+      .modal-box {
+        background-image: url("assets/background_blackboard.jpeg");
+        background-size: cover;
+        background-color: rgba(23, 22, 35, 0.35);
+        background-blend-mode: multiply;
+        padding: 30px 40px;
+        border: 8px ridge rgb(120, 79, 58);
+        text-align: center;
+        width: 620px;
+        color: white;
+        font-family: Darumadrop One;
+        font-size: 26px;
+        box-shadow: 0 0 15px black;
+        animation: popIn 0.2s ease;
+      }
+
+      /* BUTTONS */
+      .modal-buttons {
+        margin-top: 30px;
+        display: flex;
+        justify-content: space-around;
+      }
+
+      .modal-buttons button {
+        width: 40%;
+        padding: 7px;
+        padding-top: 3px;
+        font-size: 25px;
+        font-family: Darumadrop One;
+        border-radius: 50px;
+        border: 2px dashed white;
+        background: transparent;
+        color: white;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .modal-buttons button:hover {
+        transform: scale(1.02);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes popIn {
+        from {
+          transform: scale(0.85);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="backButtonWrapper">
+      <a href="games.html"
+        ><img src="assets/button_back_door.png" id="buttonBack"
+      /></a>
+      <a href="games.html"
+        ><img src="assets/button_back_door_open.png" id="buttonBackOpen"
+      /></a>
+    </div>
+    <div class="container">
+      <h1>✏️ Sudoku 🔢</h1>
+
+      <div class="game-layout">
+        <div class="board-container">
+          <div class="difficulty-selector">
+            <button class="difficulty-btn active" data-difficulty="easy">
+              Easy
+            </button>
+            <button class="difficulty-btn" data-difficulty="medium">
+              Medium
+            </button>
+            <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+          </div>
+          <div class="sudoku-board" id="board"></div>
+        </div>
+
+        <div class="side-panel">
+          <div class="game-info">
+            <div class="timer">Time: <span id="time">00:00</span></div>
+            <div class="difficulty">
+              Difficulty: <span id="difficulty">Medium</span>
+            </div>
+          </div>
+
+          <div class="number-controls">
+            <button class="number-btn" data-number="1">1</button>
+            <button class="number-btn" data-number="2">2</button>
+            <button class="number-btn" data-number="3">3</button>
+            <button class="number-btn" data-number="4">4</button>
+            <button class="number-btn" data-number="5">5</button>
+            <button class="number-btn" data-number="6">6</button>
+            <button class="number-btn" data-number="7">7</button>
+            <button class="number-btn" data-number="8">8</button>
+            <button class="number-btn" data-number="9">9</button>
+            <button class="number-btn" data-number="0">Clear</button>
+          </div>
+
+          <div class="controls">
+            <button class="btn-primary" id="new-game">New Game</button>
+            <button class="btn-success" id="check-solution">
+              Check Solution
+            </button>
+            <button class="btn-warning" id="hint">Get Hint</button>
+            <button class="btn-danger" id="solve">Solve Puzzle</button>
+          </div>
+
+          <div class="message" id="message"></div>
+        </div>
+      </div>
+
+      <div class="message" id="message"></div>
+    </div>
+
+    <div id="custom-modal" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-text" id="modal-text">
+          Are you sure you want to see the solution? This will end the game.
+        </div>
+
+        <div class="modal-buttons">
+          <button id="modal-yes">Yes</button>
+          <button id="modal-no">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        let board = Array(9)
+          .fill()
+          .map(() => Array(9).fill(0));
+        let solution = Array(9)
+          .fill()
+          .map(() => Array(9).fill(0));
+        let initialBoard = Array(9)
+          .fill()
+          .map(() => Array(9).fill(0));
+        let selectedCell = null;
+        let timer = null;
+        let seconds = 0;
+        let currentDifficulty = "medium";
+
+        const boardElement = document.getElementById("board");
+        const timeElement = document.getElementById("time");
+        const difficultyElement = document.getElementById("difficulty");
+        const messageElement = document.getElementById("message");
+        const newGameButton = document.getElementById("new-game");
+        const checkSolutionButton = document.getElementById("check-solution");
+        const hintButton = document.getElementById("hint");
+        const solveButton = document.getElementById("solve");
+        const numberButtons = document.querySelectorAll(".number-btn");
+        const difficultyButtons = document.querySelectorAll(".difficulty-btn");
+
+        initGame();
+
+        newGameButton.addEventListener("click", initGame);
+        checkSolutionButton.addEventListener("click", checkSolution);
+        hintButton.addEventListener("click", getHint);
+        solveButton.addEventListener("click", solvePuzzle);
+
+        numberButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const number = parseInt(button.getAttribute("data-number"));
+            if (selectedCell) {
+              const row = selectedCell.dataset.row;
+              const col = selectedCell.dataset.col;
+
+              if (!selectedCell.classList.contains("prefilled")) {
+                if (number === 0) {
+                  board[row][col] = 0;
+                  selectedCell.textContent = "";
+                  selectedCell.classList.remove("error");
+                } else {
+                  board[row][col] = number;
+                  selectedCell.textContent = number;
+
+                  if (isValidMove(parseInt(row), parseInt(col), number)) {
+                    selectedCell.classList.remove("error");
+                  } else {
+                    selectedCell.classList.add("error");
+                  }
+                }
+
+                if (isBoardComplete()) {
+                  clearInterval(timer);
+                  showMessage(
+                    "Congratulations! You solved the puzzle!",
+                    "success"
+                  );
+                }
+              }
+            }
+          });
+        });
+
+        difficultyButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            difficultyButtons.forEach((btn) => btn.classList.remove("active"));
+            button.classList.add("active");
+
+            currentDifficulty = button.getAttribute("data-difficulty");
+            difficultyElement.textContent = button.textContent;
+            initGame();
+          });
+        });
+
+        function initGame() {
+          clearInterval(timer);
+          seconds = 0;
+          updateTimer();
+          timer = setInterval(updateTimer, 1000);
+
+          hideMessage();
+
+          generatePuzzle();
+
+          renderBoard();
+        }
+
+        function generatePuzzle() {
+          createSolvedPuzzle();
+
+          for (let i = 0; i < 9; i++) {
+            for (let j = 0; j < 9; j++) {
+              solution[i][j] = board[i][j];
+            }
+          }
+
+          let cellsToRemove;
+          switch (currentDifficulty) {
+            case "easy":
+              cellsToRemove = 40;
+              break;
+            case "medium":
+              cellsToRemove = 50;
+              break;
+            case "hard":
+              cellsToRemove = 60;
+              break;
+            default:
+              cellsToRemove = 50;
+          }
+
+          for (let i = 0; i < 9; i++) {
+            initialBoard[i] = [...board[i]];
+          }
+
+          let removed = 0;
+          while (removed < cellsToRemove) {
+            const row = Math.floor(Math.random() * 9);
+            const col = Math.floor(Math.random() * 9);
+
+            if (board[row][col] !== 0) {
+              board[row][col] = 0;
+              initialBoard[row][col] = 0;
+              removed++;
+            }
+          }
+        }
+
+        function createSolvedPuzzle() {
+          board = Array(9)
+            .fill()
+            .map(() => Array(9).fill(0));
+
+          fillDiagonalBoxes();
+
+          solveSudoku();
+        }
+
+        function fillDiagonalBoxes() {
+          for (let i = 0; i < 9; i += 3) {
+            fillBox(i, i);
+          }
+        }
+
+        function fillBox(row, col) {
+          const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+          shuffleArray(numbers);
+
+          for (let i = 0; i < 3; i++) {
+            for (let j = 0; j < 3; j++) {
+              board[row + i][col + j] = numbers.pop();
+            }
+          }
+        }
+
+        function solveSudoku() {
+          const emptyCell = findEmptyCell();
+          if (!emptyCell) {
+            return true;
+          }
+
+          const [row, col] = emptyCell;
+
+          for (let num = 1; num <= 9; num++) {
+            if (isValidMove(row, col, num)) {
+              board[row][col] = num;
+
+              if (solveSudoku()) {
+                return true;
+              }
+
+              board[row][col] = 0;
+            }
+          }
+
+          return false;
+        }
+
+        function findEmptyCell() {
+          for (let i = 0; i < 9; i++) {
+            for (let j = 0; j < 9; j++) {
+              if (board[i][j] === 0) {
+                return [i, j];
+              }
+            }
+          }
+          return null;
+        }
+
+        function isValidMove(row, col, num) {
+          for (let i = 0; i < 9; i++) {
+            if (board[row][i] === num && i !== col) {
+              return false;
+            }
+          }
+
+          for (let i = 0; i < 9; i++) {
+            if (board[i][col] === num && i !== row) {
+              return false;
+            }
+          }
+
+          const boxRow = Math.floor(row / 3) * 3;
+          const boxCol = Math.floor(col / 3) * 3;
+
+          for (let i = 0; i < 3; i++) {
+            for (let j = 0; j < 3; j++) {
+              if (
+                board[boxRow + i][boxCol + j] === num &&
+                (boxRow + i !== row || boxCol + j !== col)
+              ) {
+                return false;
+              }
+            }
+          }
+
+          return true;
+        }
+
+        function renderBoard() {
+          boardElement.innerHTML = "";
+
+          for (let i = 0; i < 9; i++) {
+            for (let j = 0; j < 9; j++) {
+              const cell = document.createElement("div");
+              cell.className = "cell";
+              cell.dataset.row = i;
+              cell.dataset.col = j;
+
+              if (board[i][j] !== 0) {
+                cell.textContent = board[i][j];
+
+                if (initialBoard[i][j] !== 0) {
+                  cell.classList.add("prefilled");
+                }
+              }
+
+              cell.addEventListener("click", () => {
+                if (selectedCell) {
+                  selectedCell.classList.remove("selected");
+                }
+
+                selectedCell = cell;
+                cell.classList.add("selected");
+              });
+
+              boardElement.appendChild(cell);
+            }
+          }
+        }
+
+        function updateTimer() {
+          seconds++;
+          const minutes = Math.floor(seconds / 60);
+          const remainingSeconds = seconds % 60;
+          timeElement.textContent = `${minutes
+            .toString()
+            .padStart(2, "0")}:${remainingSeconds.toString().padStart(2, "0")}`;
+        }
+
+        function checkSolution() {
+          let isCorrect = true;
+
+          for (let i = 0; i < 9; i++) {
+            for (let j = 0; j < 9; j++) {
+              if (board[i][j] !== solution[i][j]) {
+                isCorrect = false;
+                const cell = document.querySelector(
+                  `.cell[data-row="${i}"][data-col="${j}"]`
+                );
+                if (cell && !cell.classList.contains("prefilled")) {
+                  cell.classList.add("error");
+                }
+              }
+            }
+          }
+
+          if (isCorrect) {
+            showMessage(
+              "Congratulations! Your solution is correct!",
+              "success"
+            );
+            clearInterval(timer);
+          } else {
+            showMessage(
+              "There are errors in your solution. Keep trying!",
+              "error"
+            );
+          }
+        }
+
+        function getHint() {
+          if (!selectedCell) {
+            showMessage("Please select a cell first!", "error");
+            return;
+          }
+
+          const row = parseInt(selectedCell.dataset.row);
+          const col = parseInt(selectedCell.dataset.col);
+
+          if (initialBoard[row][col] !== 0) {
+            showMessage(
+              "This cell is prefilled and cannot be changed!",
+              "error"
+            );
+            return;
+          }
+
+          board[row][col] = solution[row][col];
+          selectedCell.textContent = solution[row][col];
+          selectedCell.classList.remove("error");
+
+          if (isBoardComplete()) {
+            clearInterval(timer);
+            showMessage("Congratulations! You solved the puzzle!", "success");
+          }
+        }
+
+        function showConfirm(message, callback) {
+          const modal = document.getElementById("custom-modal");
+          const modalText = document.getElementById("modal-text");
+          const yesBtn = document.getElementById("modal-yes");
+          const noBtn = document.getElementById("modal-no");
+
+          modalText.textContent = message;
+          modal.style.display = "flex";
+
+          // YES → callback(true)
+          yesBtn.onclick = () => {
+            modal.style.display = "none";
+            callback(true);
+          };
+
+          // CANCEL → callback(false)
+          noBtn.onclick = () => {
+            modal.style.display = "none";
+            callback(false);
+          };
+        }
+
+        function solvePuzzle() {
+          showConfirm(
+            "Are you sure you want to see the solution? This will end the game.",
+            (confirmed) => {
+              if (!confirmed) return;
+
+              // Reveal full solution
+              for (let i = 0; i < 9; i++) {
+                for (let j = 0; j < 9; j++) {
+                  board[i][j] = solution[i][j];
+                }
+              }
+
+              renderBoard();
+              clearInterval(timer);
+
+              showMessage(
+                "Puzzle solved! Start a new game to play again.",
+                "success"
+              );
+            }
+          );
+        }
+
+        function isBoardComplete() {
+          for (let i = 0; i < 9; i++) {
+            for (let j = 0; j < 9; j++) {
+              if (board[i][j] === 0) {
+                return false;
+              }
+            }
+          }
+          return true;
+        }
+
+        function showMessage(text, type) {
+          messageElement.textContent = text;
+          messageElement.className = `message ${type}`;
+        }
+
+        function hideMessage() {
+          messageElement.className = "message";
+        }
+
+        function shuffleArray(array) {
+          for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+          }
+          return array;
+        }
+      });
+    </script>
+  </body>
+</html>

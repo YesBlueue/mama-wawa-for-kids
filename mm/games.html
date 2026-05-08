@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Games - MaMa WaWa</title>
+    <link rel="stylesheet" href="styles/games.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Patrick+Hand&family=Potta+One&family=Pangolin&family=Rubik+Spray+Paint&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", () => {
+        let lastScrollY = window.scrollY;
+        const navHead = document.getElementById("navHead");
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > lastScrollY && window.scrollY > 100) {
+            navHead.style.top = "-150px";
+          } else {
+            navHead.style.top = "0";
+          }
+          lastScrollY = window.scrollY;
+        });
+      });
+      window.addEventListener("load", () => {
+        AOS.refresh();
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const buttons = document.querySelectorAll("button");
+
+        buttons.forEach((button) => {
+          button.addEventListener("mouseenter", () => {
+            const hoverSound = new Audio("assets/audios/select.ogg");
+            hoverSound.volume = 0.25;
+            hoverSound.play();
+          });
+        });
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const signupLink = document.getElementById("navSignup");
+        const isLoggedIn = localStorage.getItem("mamaLoggedIn") === "true";
+        const currentUser = JSON.parse(localStorage.getItem("mamaCurrentUser"));
+
+        if (isLoggedIn && signupLink && currentUser) {
+          signupLink.innerHTML = `<i class="bi bi-person-circle"></i>&nbsp ${currentUser}`;
+          signupLink.href = "account.html";
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <audio src="assets/audios/background_default.wav" autoplay loop></audio>
+
+    <div id="alertContainer"></div>
+
+    <header>
+      <img src="assets/mama_wawa_logo.png" />
+      <div>
+        <h1>မမ ဝဝ</h1>
+        <h2>ကလေးများအတွက် သင်ကြားရေး</h2>
+      </div>
+    </header>
+    <nav id="navHead">
+      <ul>
+        <li><a href="home.html">ပင်မစာမျက်နှာ</a></li>
+        <li><a href="activities.html">ပုံပြင်များ</a></li>
+        <li><a href="games.html">ဂိမ်းများ</a></li>
+        <li><a href="about.html">အကြောင်းအရာ</a></li>
+      </ul>
+      <ul>
+        <li>
+          <a href="../en/games.html" style="text-decoration: underline"
+            >အင်္ဂလိပ်</a
+          >
+        </li>
+        <li><a href="login.html" id="navSignup">စာရင်းသွင်းရန်</a></li>
+      </ul>
+    </nav>
+    <div id="wrapper">
+      <!-- Logic Games -->
+
+      <div class="logicCategory">
+        <h1 id="directBrain">ကလေးများအတွက် ပျော်စရာ ဉာဏ်စမ်းဂိမ်းများ</h1>
+        <div class="logicRow">
+          <div class="logicCard">
+            <a>
+              <img
+                src="assets/logic_ooo.png"
+                onclick="location.href='logicOOO.html'"
+              />
+            </a>
+            မတူတဲ့ အရာရှာ
+            <p>
+              ပစ္စည်းအုပ်စုတစ်ခုကို ကြည့်ပါ! အဲဒီအုပ်စုထဲက မတူတဲ့ပုံရိပ်
+              သို့မဟုတ် စကားလုံးကို ရှာဖွေပါ—အခြားအရာတွေနဲ့ မကိုက်ညီတဲ့အရာကို
+              ရှာဖို့ပါ။
+            </p>
+            <br />
+            <button id="cardButton" onclick="location.href='logicOOO.html'">
+              အခုကစားပါ!
+            </button>
+          </div>
+
+          <div class="logicCard">
+            <a>
+              <img
+                src="assets/logic_wii.png"
+                onclick="location.href='logicWII.html'"
+              />
+            </a>
+            ဘယ်ဟာလဲ
+            <br />
+            <p>
+              ပစ္စည်းအုပ်စုတစ်ခုကို ကြည့်ပြီး သူတို့ရဲ့ ထူးခြားမှုကို စဉ်းစားပါ။
+              မတူတဲ့အရာ၊ ကိုက်ညီတဲ့အရာ သို့မဟုတ် မေးခွန်းနဲ့ ကိုက်ညီတဲ့အရာကို
+              ရွေးချယ်ပါ။
+            </p>
+            <button id="cardButton" onclick="location.href='logicWII.html'">
+              အခုကစားပါ!
+            </button>
+          </div>
+
+          <div class="logicCard">
+            <a>
+              <img
+                src="assets/logic_mm.png"
+                onclick="location.href='logicMM.html'"
+              />
+            </a>
+            မှတ်ဉာဏ်နဲ့ ရွေးချယ်
+            <p>
+              ကတ်များကို ပြန်ဖွင့်ပြီး သူတို့ရှိတဲ့နေရာကို မှတ်သားပါ။
+              တူညီတဲ့ပုံရိပ်တွေကို တွဲဖက်ပြီး အတွဲအားလုံးကို ရှာဖွေပါ။
+            </p>
+            <button id="cardButton" onclick="location.href='logicMM.html'">
+              အခုကစားပါ!
+            </button>
+          </div>
+        </div>
+        <div class="logicRow">
+          <div class="logicCard">
+            <a>
+              <img
+                src="assets/logic_rtd.png"
+                onclick="location.href='logicRTD.html'"
+              />
+            </a>
+            အန်စာလှိမ့်ပါ
+            <p>
+              ကစားသူနှစ်ဦး အလှည့်ကျ အန်စာတုံးလှိမ့်ပြီး ဂဏန်းပိုများသူက
+              ထိုအချီကို အနိုင်ရသော လျင်မြန်သည့် ကံစမ်းစိန်ခေါ်မှုဂိမ်း
+              ဖြစ်ပါသည်။
+            </p>
+            <br />
+            <button id="cardButton" onclick="location.href='logicRTD.html'">
+              အခုကစားပါ!
+            </button>
+          </div>
+          <div class="logicCard">
+            <a>
+              <img
+                src="assets/logic_u.png"
+                onclick="location.href='logicU.html'"
+              />
+            </a>
+            စကားလုံးဖော်ထုတ်
+            <br />
+            <p>
+              အက္ခရာများရောမိသွားတဲ့ စကားလုံးကို ကြည့်ပြီး မူရင်းစကားလုံး
+              ဖြစ်အောင် မိမိ၏ စဉ်းစားနိုင်စွမ်းကို စမ်းသပ်ပြီး အက္ခရာတွေကို
+              ပြန်လည် စီစဉ်ပါ!
+            </p>
+            <button id="cardButton" onclick="location.href='logicU.html'">
+              အခုကစားပါ!
+            </button>
+          </div>
+          <div class="logicCard">
+            <a>
+              <img
+                src="assets/logic_gtp.png"
+                onclick="location.href='logicGTP.html'"
+              />
+            </a>
+            ဘာအသီးအနှံလဲ
+            <p>
+              ရုပ်ပုံဖော်ပြချက်နဲ့ ပြထားတဲ့ စကားလုံး နှစ်လုံးကို ဖြေရှင်းပါ —
+              ထိုစကားလုံးတွေ့ရလျှင် အသံတွေကို ပေါင်းစပ်ပြီး ဖျောက်ထားသော
+              အသီးအနှံကို ဖော်ထုတ်ပါ။
+            </p>
+            <button id="cardButton" onclick="location.href='logicGTP.html'">
+              အခုကစားပါ!
+            </button>
+          </div>
+        </div>
+        <div class="logicRow">
+          <div class="logicCard">
+            <a>
+              <img
+                src="assets/logic_sac.png"
+                onclick="location.href='logicSAC.html'"
+              />
+            </a>
+            ခွဲ၍ ရေတွက်ပါ
+            <p>
+              ဖလှယ်ထားသော ရုပ်ပုံများကို သေချာကြည့်ပါ။ မျိုးစုံရှိတဲ့
+              ရုပ်ပုံတိုင်းကို ဂရုစိုက်စွာ ရေတွက်ပြီး မှန်ကန်တိကျတဲ့ အရေအတွက်ကို
+              ထည့်သွင်းပါ!
+            </p>
+            <br />
+            <button id="cardButton" onclick="location.href='logicSAC.html'">
+              အခုကစားပါ!
+            </button>
+          </div>
+          <div class="logicCard">
+            <a>
+              <img
+                src="assets/logic_rm.png"
+                onclick="location.href='logicRM.html'"
+              />
+            </a>
+            ကာရံတူတွေ ကိုက်ညီစေ
+            <br />
+            <p>
+              အဖြေထဲများမှ စကားလုံးနဲ့အသံတူတဲ့ တစ်ခုကိုရွေးချယ်ပါ — အသံထွက်ကို
+              နားထောင်ပြီး ကိုက်ညီမှုကို လျင်မြန်တွက်ချက်ရတဲ့ ပျော်ရွှင်ဖွယ်
+              စိန်ခေါ်မှုပါ!
+            </p>
+            <button id="cardButton" onclick="location.href='logicRM.html'">
+              အခုကစားပါ!
+            </button>
+          </div>
+          <div class="logicCard">
+            <a>
+              <img
+                src="assets/logic_ctd.png"
+                onclick="location.href='logicCTD.html'"
+              />
+            </a>
+            စက်ကွက်လေးတွေ ချိတ်ဆက်
+            <p>
+              စက်ကွက်လေးတွေကို အစဉ်လိုက် ချိတ်ဆက်ပါ— တစ်ချက်ချင်းဆီကနေ လိုင်းတွေ
+              ဆွဲသွားပါ။ လျှို့ဝှက်နေတဲ့ပုံလေး ထွက်လာပါပြီ!
+            </p>
+            <button id="cardButton" onclick="location.href='logicCTD.html'">
+              အခုကစားပါ!
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Number Puzzles -->
+
+      <div class="numberCategory">
+        <h1 id="directNumber">ကလေးများအတွက် ဂဏန်းပဟေဠိများ</h1>
+        <div class="numberRow">
+          <div class="numberCard">
+            <a>
+              <img
+                src="assets/number_aq.png"
+                onclick="location.href='numberAQ.html'"
+              />
+            </a>
+            ဂဏန်းတွက်ပဟေဠိ
+            <p>
+              ရိုးရှင်းတဲ့ သင်္ချာမေးခွန်းများကို ဖြေရှင်းပါ—ပေါင်းခြင်း၊
+              နုတ်ခြင်း၊ မြှောက်ခြင်းဖြင့် မှန်ကန်တဲ့အဖြေကို ရှာဖွေပြီး
+              သင့်သင်္ချာကျွမ်းကျင်မှုကို လေ့ကျင့်ပါ။
+            </p>
+            <br />
+            <button id="cardButton" onclick="location.href='numberAQ.html'">
+              အခုကစားပါ!
+            </button>
+          </div>
+
+          <div class="numberCard">
+            <a>
+              <img
+                src="assets/number_stn.png"
+                onclick="location.href='numberSTN.html'"
+              />
+            </a>
+            ဂဏန်းစီစဉ်ခြင်း
+            <br />
+            <p>
+              ဂဏန်းအုပ်စုတစ်ခုကို ကြည့်ပါ! သေးဆုံးကနေ ကြီးဆုံးအထိ သို့မဟုတ်
+              ကြီးဆုံးကနေ သေးဆုံးအထိ စီစဉ်ပြီး သင်ဘယ်လောက်သေသပ်စွာ
+              စီစဉ်နိုင်တယ်ဆိုတာ ကြည့်ပါ။
+            </p>
+            <button id="cardButton" onclick="location.href='numberSTN.html'">
+              အခုကစားပါ!
+            </button>
+          </div>
+
+          <div class="numberCard">
+            <a>
+              <img
+                src="assets/number_tof.png"
+                onclick="location.href='numberTOF.html'"
+              />
+            </a>
+            မှန်/မမှန်
+            <p>
+              သင်္ချာအကြောင်းအရာများကို ဂရုစိုက်ကြည့်ပါ! မှန်တယ်လား မမှန်ဘူးလား
+              ဆိုတာ ဆုံးဖြတ်ပြီး ဘယ်လောက်မှန်ကန်စွာ ဖြေနိုင်တယ်ဆိုတာ
+              စမ်းကြည့်ပါ။
+            </p>
+            <button id="cardButton" onclick="location.href='numberTOF.html'">
+              အခုကစားပါ!
+            </button>
+          </div>
+        </div>
+        <div class="numberRow">
+          <div class="numberCard">
+            <a>
+              <img
+                src="assets/number_s.png"
+                onclick="location.href='numberS.html'"
+              />
+            </a>
+            စုဒိုကူ
+            <p>
+              အတန်းတိုင်း၊ ကော်လံတိုင်းနဲ့ သေးငယ်တဲ့ ၃×၃ ခွဲသည့်
+              စက်ကွက်တိုင်းမှာ ၁ ကနေ ၉ အထိ အရေအတွက်တိုင်းကို တစ်ကြိမ်ပဲ
+              ဖြည့်ထားရပါမယ်!
+            </p>
+            <br />
+            <button id="cardButton" onclick="location.href='numberS.html'">
+              အခုကစားပါ!
+            </button>
+          </div>
+          <div class="numberCard">
+            <a>
+              <img
+                src="assets/number_pit.png"
+                onclick="location.href='numberPIT.html'"
+              />
+            </a>
+            တစ်ဆယ်ပေါင်း၍ တွဲဖက်ပါ
+            <br />
+            <p>
+              နံပါတ်တွေကို ကြည့်ပြီး နံပါတ်နှစ်ခုကို တစ်ဆယ်အထိ
+              ပေါင်းစပ်နိုင်အောင်တွဲပြီး အဖျက်ထားသော
+              နံပါတ်တွေကို သန့်ရှင်းပြီး အောင်မြင်မှုကို ဂုဏ်ပြုပါ။
+            </p>
+            <button id="cardButton" onclick="location.href='numberSTN.html'">
+              အခုကစားပါ!
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Riddles & RPS -->
+
+      <div class="mpContainer">
+        <!--
+            <div class="riddleContainer">
+                <img src="assets/mama_wawa_rps.png" id="rpsMama">
+                <pre id="riddleTITLE">
+                    <span id="riddleS1">PHOE THAR HTOO</span>
+                    IS STRUGGLING TRYING TO SOLVE THE
+                    <span id="riddleS2">TRICKLY RIDDLES</span>
+                </pre>
+                <p id="riddleCONTENT">
+                Phoe Thar Htoo is the best student in his class - in fact, he hasn't been dethroned from ROLL-1
+                since he was 10 years old.
+                </p>
+            </div>
+            <button id="riddleButton">Accept The Challenge!</button>
+            -->
+        <div class="rpsContainer">
+          <img src="assets/mama_wawa_rps.png" id="rpsMama" />
+          <pre id="rpsTITLE">
+                <span id="rpsS1">မမဝဝ က</span>
+                ဉာဏ်စမ်းပြိုင်ပွဲတစ်ခုနဲ့ သင့်ကို ပညာစမ်းဖို့
+                <span id="rpsS2">စုံစွမ်စိ</span> ဂိမ်းမှာ စိန်ခေါ်နေပါတယ်!
+            </pre>
+          <p id="rpsCONTENT">
+            မမ ဝဝ က
+            <span id="rpsContentspan">စုံစွမ်စိမှာ အနိုင်ရသူအမြဲဖြစ်တယ်</span>
+            လို့ သူမက ပြောပါတယ်! <br />
+            သူမက သင့်အတတ်ပညာကို စမ်းသပ်ဖို့ စိတ်ကူးကောင်းတဲ့ ရွေးချယ်မှုတွေနဲ့
+            ဉာဏ်စမ်းပြိုင်ပွဲတစ်ခုကို စတင်လိုက်ပြီ။<br />
+            သူမရဲ့ လက်မြန်မြန်လေးနဲ့ ဉာဏ်လှည့်ပေးမှုကို ဘယ်သူမှ မနိုင်နိုင်ဘူး။
+            ဒါပေမယ့် <span id="rpsContentspan">သင်</span> ကတော့
+            ဖြစ်နိုင်ပါတယ်!<br />
+            သူမကို ဉာဏ်ဖြင့် ရှုံးနိမ့်စေနိုင်ဖို့ သင်မှာ လိုအပ်တဲ့အရာတွေ
+            ရှိလား?
+          </p>
+        </div>
+        <a href="minigameRPS.html"
+          ><button id="rpsButton">စိန်ခေါ်မှုကို လက်ခံပါ!</button></a
+        >
+      </div>
+
+      <footer>
+        <div class="footerHeader">
+          <div class="footerLogo">
+            <img src="assets/mama_wawa_logo_outline_white.png" />
+            MaMa WaWa - Learning Platform For Kids
+          </div>
+        </div>
+        <div class="footerContent">
+          <div class="footerColumn">
+            <h1>Contact Us</h1>
+            <br />
+            <span>
+              <i class="bi bi-buildings"></i>
+              <a href="https://www.uit.edu.mm/"
+                >University of Information Technology</a
+              >
+            </span>
+            <br />
+            <span>
+              <i class="bi bi-geo-alt"></i>
+              <a href="https://maps.app.goo.gl/aDjdwW8xFMZPv8Zo9"
+                >Parami Road, Hlaing Campus, Yangon, Myanmar</a
+              >
+            </span>
+            <br />
+            <span>
+              <i class="bi bi-envelope"></i>
+              <a href="mailto:thawthawtun@uit.edu.mm"
+                >mamawawa.kids@gmail.com</a
+              >
+            </span>
+            <br />
+            <span>
+              <i class="bi bi-telephone"></i>
+              <a href="tel:+959789766796">+95-9-789766796</a>
+            </span>
+          </div>
+          <div class="footerColumn">
+            <h1>Quick Links</h1>
+            <br />
+            <span>
+              <i class="bi bi-house"></i>
+              <a href="home.html">Home</a>
+            </span>
+            <br />
+            <span>
+              <i class="bi bi-book"></i>
+              <a href="activities.html#directAesop">Aesop's Fables</a>
+            </span>
+            <br />
+            <span>
+              <i class="bi bi-journals"></i>
+              <a href="activities.html#directNovel">Novel Adaptations</a>
+            </span>
+            <br />
+            <span>
+              <i class="bi bi-joystick"></i>
+              <a href="games.html#directBrain">Brain Games</a>
+            </span>
+            <br />
+            <span>
+              <i class="bi bi-dice-5"></i>
+              <a href="games.html#directNumber">Number Games</a>
+            </span>
+            <br />
+            <span>
+              <i class="bi bi-patch-question"></i>
+              <a href="games.html#directRiddle">Riddles</a>
+            </span>
+            <br />
+            <span>
+              <i class="bi bi-scissors"></i>
+              <a href="games.html#directRPS">Rock, Paper, Scissors</a>
+            </span>
+            <br />
+            <span>
+              <i class="bi bi-info-circle"></i>
+              <a href="about.html">About</a>
+            </span>
+          </div>
+          <div class="footerColumn">
+            <h1>Newsletter</h1>
+            <div class="footerSubscribe">
+              <input
+                type="email"
+                id="newsEmail"
+                placeholder="Enter Your Email For Updates!"
+              />
+              <button type="submit" onclick="checkNewsEmail()">
+                &nbsp<i class="bi bi-send-fill"></i>&nbsp
+              </button>
+            </div>
+            <script type="text/javascript">
+              function checkNewsEmail() {
+                const email = document.getElementById("newsEmail").value.trim();
+                const emailRegExp =
+                  /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+                if (email === "") {
+                  showAlert(
+                    "✉️ Uh-oh! We need your email so the updates can find you!",
+                    "error"
+                  );
+                  return false;
+                }
+
+                if (!emailRegExp.test(email)) {
+                  showAlert(
+                    "📧 Hmm… that doesn't look like a valid email!",
+                    "error"
+                  );
+                  return false;
+                }
+
+                showAlert(
+                  "🚀 Yay! Your magic email is flying to us right now!",
+                  "success"
+                );
+
+                document.getElementById("newsEmail").value = "";
+                return true;
+              }
+
+              function showAlert(message, type = "error") {
+                const existing = document.querySelector(".custom-alert");
+                if (existing) {
+                  existing.remove();
+                }
+
+                const alertBar = document.createElement("div");
+                alertBar.className = "custom-alert " + type;
+                alertBar.textContent = message;
+
+                document.body.appendChild(alertBar);
+
+                setTimeout(() => alertBar.classList.add("show"), 50);
+
+                setTimeout(() => {
+                  alertBar.classList.remove("show");
+                  setTimeout(() => alertBar.remove(), 500);
+                }, 5000);
+              }
+            </script>
+            <br />
+            <h1>Follow Us</h1>
+            <br />
+            <div id="footerSocial">
+              <a href=""><i class="bi bi-facebook"></i></a>
+              <a href=""><i class="bi bi-youtube"></i></a>
+              <a href=""><i class="bi bi-instagram"></i></a>
+              <a href=""><i class="bi bi-tiktok"></i></a>
+            </div>
+          </div>
+          <div class="footerColumnAbout">
+            <h1>About Us</h1>
+            <br />
+            <p>
+              MaMa WaWa is an educational platform developed by students of the
+              <b>University of Information Technology</b>, Yangon. It combines
+              classic stories, interactive games, and creative activities to
+              make learning engaging, safe, and fun for kids.
+            </p>
+          </div>
+        </div>
+        <br /><br /><br />
+        <div class="footerFooter">
+          <div>
+            <span>
+              <a href="">Privacy Policy</a>
+            </span>
+            <span>
+              <a href="">Terms & Conditions</a>
+            </span>
+            <span>
+              <a href="">FAQ</a>
+            </span>
+            <p>
+              <a href="">Parent's Guide</a>
+            </p>
+          </div>
+          <div id="footerCopyright">
+            Copyright © 2025 - University of Information Technology
+          </div>
+        </div>
+        <br /><br />
+        <!--
+            <div id="license"><a href="http://www.freepik.com">Background Image Designed By upklyak / Freepik</a></div>
+            -->
+      </footer>
+    </div>
+
+    <button id="muteBtn">
+      <img id="muteIcon" src="assets/voice_on_button.png" />
+    </button>
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", () => {
+        const backgroundMusic = document.querySelector("audio");
+        const muteBtn = document.getElementById("muteBtn");
+        const muteIcon = document.getElementById("muteIcon");
+
+        let isMuted = false;
+        let fadeTimeout;
+
+        muteBtn.addEventListener("click", () => {
+          isMuted = !isMuted;
+          backgroundMusic.muted = isMuted;
+          muteIcon.src = isMuted
+            ? "assets/voice_off_button.png"
+            : "assets/voice_on_button.png";
+        });
+
+        function startFadeTimer() {
+          clearTimeout(fadeTimeout);
+          fadeTimeout = setTimeout(() => {
+            muteBtn.style.opacity = "0.1";
+          }, 3000);
+        }
+
+        muteBtn.addEventListener("mouseenter", () => {
+          muteBtn.style.opacity = "1";
+          clearTimeout(fadeTimeout);
+        });
+
+        muteBtn.addEventListener("mouseleave", () => {
+          startFadeTimer();
+        });
+
+        startFadeTimer();
+      });
+    </script>
+
+    <button id="goTopBtn" title="To The Above!">
+      <img src="assets/phoe_thar_htoo_superman.png" />
+    </button>
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", () => {
+        const goTopBtn = document.getElementById("goTopBtn");
+
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 500) {
+            goTopBtn.classList.add("show");
+          } else {
+            goTopBtn.classList.remove("show");
+          }
+        });
+
+        goTopBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          const wooshSuperman = new Audio("assets/audios/woosh.wav");
+          wooshSuperman.play();
+        });
+      });
+    </script>
+  </body>
+</html>

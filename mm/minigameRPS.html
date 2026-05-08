@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock, Paper, Scissors - Games</title>
+    <link rel="stylesheet" href="styles/minigameRPS.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Patrick+Hand&family=Potta+One&family=Pangolin&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+</head>
+<body>
+    <audio src="assets/audios/background_sign.wav" id="backgroundMusic" autoplay loop></audio>
+    <div id="wrapper">
+        <div id="container">
+            <div class="backButtonWrapper">
+                <a href="games.html"><img src="assets/button_back_door.png" id="buttonBack"></a>
+                <a href="games.html"><img src="assets/button_back_door_open.png" id="buttonBackOpen"></a>
+            </div>
+            <h1>
+                ✌️
+                <span id="rockHead">Rock</span> - 
+                <span id="paperHead">Paper</span> - 
+                <span id="scissorsHead">Scissors</span>
+                ✋
+            </h1>
+            <span id="personMaMa"><img src="assets/mama_wawa_logo_neutral.png" id="expressionMaMa"></span>
+            <div class="handDisplay">
+                <span id="handMaMa">✊</span>
+                <span id="handYou">✊</span>
+            </div>
+            <div class="choices">
+                <button onclick="playGame('rock')">✊</button>
+                <button onclick="playGame('paper')">✋</button>
+                <button onclick="playGame('scissors')">✌️</button>
+            </div>
+            <div id="display">
+                <div class="scoreDisplay">You : 
+                    <span id="playerScoreDisplay">0</span>
+                </div>
+                |
+                <div class="scoreDisplay">MaMa WaWa : 
+                    <span id="computerScoreDisplay">0</span>
+                </div>
+                |
+                <div class="scoreDisplay">
+                    <span id="resultDisplay">Let The Game Begin!</span>
+                </div>
+            </div>
+            <script src="javascript/minigameRPS.js"></script>
+        </div>
+    </div>
+
+    <button class="exitButton" onclick="location.href='games.html'"><img src="assets/web_back_button_arcade.png"></button>
+    <button id="muteBtn">
+        <img id="muteIcon" src="assets/voice_on_button.png">
+    </button>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", () => {
+            const backgroundMusic = document.querySelector('audio');
+            const muteBtn = document.getElementById("muteBtn");
+            const muteIcon = document.getElementById("muteIcon");
+
+            let isMuted = false;
+            let fadeTimeout;
+
+            muteBtn.addEventListener("click", () => {
+                isMuted = !isMuted;
+                backgroundMusic.muted = isMuted;
+                muteIcon.src = isMuted 
+                    ? "assets/voice_off_button.png" 
+                    : "assets/voice_on_button.png";
+            });
+        });
+        var bgMusic = document.getElementById("backgroundMusic");
+        bgMusic.volume = 0.5;
+    </script>
+</body>
+</html>

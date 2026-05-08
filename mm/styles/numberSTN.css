@@ -1,0 +1,204 @@
+.darumadrop-one-regular 
+{
+    font-family: "Darumadrop One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+.patrick-hand-regular 
+{
+    font-family: "Patrick Hand", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+.potta-one-regular 
+{
+    font-family: "Potta One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+.pangolin-regular 
+{
+  font-family: "Pangolin", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+.rubik-spray-paint-regular 
+{
+  font-family: "Rubik Spray Paint", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+* 
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+#wrapper
+{
+    background-image: url("../assets/background_classroom.jpg");
+    background-size: 120%;
+    background-position: center;
+    height: 100vh;
+}
+#container
+{
+    background-image: url("../assets/background_blackboard.jpeg");
+    background-size: cover;
+    background-color: rgba(23, 22, 35, 0.35);
+    background-blend-mode: multiply;
+    border: 30px ridge rgb(120, 79, 58);
+    border-top-style: none;
+    border-bottom-style: none;
+    width: 80vw;
+    height: 100vh;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0px 0px 10px black;
+}
+h1
+{
+    text-align: center;
+    font-family: Darumadrop One;
+    color: white;
+    font-size: 80px;
+    margin-bottom: 10px;
+}
+#sort
+{
+    color: #E53D3D;
+}
+#the
+{
+    color: #8E9FE5;
+}
+#numbers
+{
+    color: #E53D3D;
+}
+.sequence
+{
+    display: inline-flex;
+    color: white;
+    font-family: Darumadrop One;
+    font-size: 60px;
+    align-items: center;
+    flex-direction: column;
+}
+#elements
+{
+    font-size: 80px;
+    margin-top: -110px;
+    margin-bottom: 25px;
+}
+#elements span, #elements input
+{
+    font-size: 45px;
+    border: 4px dashed white;
+    border-radius: 25px;
+    width: 85px;
+    height: 85px;
+    padding-bottom: 10px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: -10px;
+    font-family: "Darumadrop One"
+}
+#elements input
+{
+    background-color: rgba(255,255,255,0.1);
+    margin: -1px;
+    font-size: 44px;
+    text-align: center;
+    color: white;
+}
+input:focus
+{
+    outline: none;
+}
+#checkButton
+{
+    height: 60px;
+    font-size: 60px;
+    font-family: Darumadrop One;
+    background-color: transparent;
+    border-width: 0px;
+    color: white;
+    outline: none;
+    cursor: pointer;
+}
+#display
+{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    font-family: Darumadrop One;
+    font-size: 45px;
+    color: white;
+    margin-top: 5vh;
+}
+#yourResult
+{
+    align-items: center;
+    height: 60px;
+    font-size: 60px;
+    width: 140px;
+    font-family: Darumadrop One;
+    background-color: transparent;
+    border-width: 0px;
+    color: white;
+    outline: none;
+}
+#answer
+{
+    display: inline-flex;
+    color: #8E9FE5;
+    font-family: Darumadrop One;
+    font-size: 60px;
+    align-items: center;
+    margin-top: 3vh;
+}
+#correctDisplay
+{
+    color: #67D869;
+}
+#incorrectDisplay
+{
+    color: #E53D3D;
+}
+
+
+
+
+.backButtonWrapper {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  width: 4.5vw;
+  height: auto;
+}
+#buttonBack, #buttonBackOpen 
+{
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  width: 100%;
+  box-shadow: 0px 0px 15px black;
+  transition: opacity 0.1s ease;
+}
+#buttonBackOpen 
+{
+    opacity: 0;
+}
+.backButtonWrapper:hover #buttonBack 
+{
+    opacity: 0;
+}
+.backButtonWrapper:hover #buttonBackOpen 
+{
+    opacity: 1;
+}

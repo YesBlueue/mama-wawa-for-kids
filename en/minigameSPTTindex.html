@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Super Phoe Thar Htoo - Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Patrick+Hand&family=Potta+One&family=Pangolin&family=VT323&family=Rubik+Spray+Paint&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+      body {
+        background-image: url("assets/sptt/sky.png");
+        image-rendering: pixelated;
+        background-size: contain;
+        background-position: center center;
+        overflow: hidden;
+        animation: sky 20s linear infinite;
+      }
+      @keyframes sky {
+        from {
+          background-position: 0 0;
+        }
+        to {
+          background-position: -94.5vw 0;
+        }
+      }
+      #console {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      #console img {
+        pointer-events: none;
+        z-index: 100;
+        position: absolute;
+        transform: scale(1.4);
+        top: -135px;
+      }
+
+      #indicators {
+        display: flex;
+        justify-content: center;
+        z-index: 200;
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 1000px;
+        background-color: black;
+        border: 8.5px solid #de0c00;
+        border-top-style: ridge;
+        border-left-style: ridge;
+        background-clip: padding-box;
+        border-radius: 100px;
+        padding: 6px 30px;
+      }
+      #indicators div {
+        font-weight: bolder;
+        font-size: 40px;
+        color: white;
+        font-family: VT323;
+        letter-spacing: 3px;
+      }
+      #indicators div span {
+        color: #6ae4ff;
+      }
+
+      #gameArea {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-evenly;
+        align-items: center;
+        width: 1200px;
+        height: 520px;
+        border: 1px dashed white;
+        margin: auto;
+        margin-top: 105px;
+      }
+      #gameArea img {
+        position: relative;
+        bottom: 25px;
+        transform: rotate(-15deg);
+        z-index: 1000;
+        width: 420px;
+        margin-right: -150px;
+      }
+      #menu {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: -30px;
+      }
+      #menu h1 {
+        font-family: Darumadrop One;
+        font-size: 85px;
+        letter-spacing: -5px;
+        word-spacing: -12px;
+        color: #e7f5f6;
+        text-shadow: -4px -4px 0 rgb(144, 249, 255),
+          4px -4px 0 rgb(132, 216, 255), -4px 4px 0 rgb(105, 177, 244),
+          4px 4px 0 rgb(123, 132, 236), 0 0 8px rgba(0, 0, 0, 0.8),
+          0 0 15px rgba(0, 0, 0, 0.8);
+      }
+      #menu h1 span:nth-of-type(1) {
+        color: rgb(255, 39, 39);
+        text-shadow: -4px -4px 0 rgb(255, 207, 110),
+          4px -4px 0 rgb(255, 150, 64), -4px 4px 0 rgb(205, 49, 49),
+          4px 4px 0 rgb(171, 33, 74), 0 0 8px rgba(0, 0, 0, 0.8),
+          0 0 15px rgba(0, 0, 0, 0.8);
+      }
+      #menu h1 span:nth-of-type(2) {
+        color: rgb(79, 120, 214);
+        text-shadow: -4px -4px 0 rgb(110, 255, 238),
+          4px -4px 0 rgb(44, 196, 238), -4px 4px 0 rgb(86, 71, 200),
+          4px 4px 0 rgb(95, 39, 185), 0 0 8px rgba(0, 0, 0, 0.8),
+          0 0 15px rgba(0, 0, 0, 0.8);
+      }
+      #menu h1 span:nth-of-type(3) {
+        color: rgb(255, 189, 36);
+        text-shadow: -4px -4px 0 rgb(231, 255, 126),
+          4px -4px 0 rgb(234, 154, 18), -4px 4px 0 rgb(216, 125, 21),
+          4px 4px 0 rgb(185, 49, 39), 0 0 8px rgba(0, 0, 0, 0.8),
+          0 0 15px rgba(0, 0, 0, 0.8);
+      }
+      #scores {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        font-weight: bolder;
+        margin-left: 50px;
+        margin-top: 20px;
+        color: #0f1c48;
+        text-shadow: -3px -3px 0 rgb(144, 249, 255),
+          3px -3px 0 rgb(132, 216, 255), -3px 3px 0 rgb(105, 177, 244),
+          3px 3px 0 rgb(123, 132, 236), 0 0 8px rgba(0, 0, 0, 0.5),
+          0 0 15px rgba(0, 0, 0, 0.5);
+      }
+      #scores div {
+        font-family: Potta One;
+        font-size: 30px;
+      }
+      #scores span {
+        font-family: Potta One;
+        font-size: 70px;
+        margin-top: -20px;
+      }
+
+      #gameArea img {
+        will-change: transform;
+        transform-origin: center;
+        animation: float-img 4s ease-in-out infinite;
+        animation-delay: 0s;
+      }
+
+      #gameArea > #menu {
+        will-change: transform;
+        transform-origin: center;
+        animation: float-menu 4.6s ease-in-out infinite;
+        animation-delay: 0.18s;
+      }
+
+      @keyframes float-img {
+        0% {
+          transform: rotate(-15deg) translateY(0) translateX(0);
+        }
+        50% {
+          transform: rotate(-13deg) translateY(-14px) translateX(6px);
+        }
+        100% {
+          transform: rotate(-15deg) translateY(0) translateX(0);
+        }
+      }
+
+      @keyframes float-menu {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body id="body">
+    <div id="indicators">
+      <div>Press <span>'SPACE'</span> To Start The Game</div>
+    </div>
+    <div id="console">
+      <img src="assets/background_logic.png" />
+    </div>
+    <div id="gameArea">
+      <img src="assets/phoe_thar_htoo_account.png" />
+      <div id="menu">
+        <h1>Super <span>Phoe</span> <span>Thar</span> <span>Htoo</span></h1>
+        <div id="scores">
+          <div>Highest Recorded Time:</div> <span id="displayHighest">00:00</span>
+          <div>Latest Recorded Time:</div> <span id="displayLatest">00:00</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        let started = false;
+        function startGame() {
+          if (started) return;
+          started = true;
+          window.location.href = 'minigameSPTT.html';
+        }
+
+        window.addEventListener('keydown', (e) => {
+          if (e.code === 'Space' || e.key === ' ' || e.keyCode === 32) {
+            e.preventDefault();
+            startGame();
+          }
+        });
+      })();
+
+      // Retrieve times from local storage
+      const highestTime = localStorage.getItem('minigameSPTT_highest') || '00:00';
+      const latestTime = localStorage.getItem('minigameSPTT_mostRecent') || '00:00';
+
+      // Display the times in the respective spans
+      document.getElementById('displayHighest').textContent = highestTime;
+      document.getElementById('displayLatest').textContent = latestTime;
+    </script>
+  </body>
+</html>

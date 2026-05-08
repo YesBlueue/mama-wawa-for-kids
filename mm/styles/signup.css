@@ -1,0 +1,337 @@
+.potta-one-regular 
+{
+    font-family: "Potta One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+.rubik-spray-paint-regular 
+{
+  font-family: "Rubik Spray Paint", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face 
+{
+    font-family: 'Potta One';
+    src: url("../../fonts/WaTokeLay.ttf") format('truetype'); 
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face 
+{
+    font-family: 'Pangolin';
+    src: url("../../fonts/BeeZee.ttf") format('truetype'); 
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face 
+{
+    font-family: 'Darumadrop One';
+    src: url("../../fonts/KanBaung.ttf") format('truetype'); 
+    font-weight: lighter;
+    font-style: normal;
+}
+
+* 
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body
+{
+    background: url("../assets/background_seamless.jpg");
+    background-size: 50%;
+    background-position: center;
+    overflow: hidden;
+}
+
+#alertContainer
+{
+    position: fixed; 
+    top: 10px; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    z-index: 0; 
+    width: 100%; 
+}
+.alertBar 
+{
+    background-color: wheat;
+    color: #382626;
+    padding: 10px 20px;
+    margin-top: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    font-family: "Darumadrop One", cursive;
+    font-size: 20px;
+    transform: translateY(-100px);
+    border-bottom: 3px dashed sandybrown;
+    border-top: 3px dashed sandybrown;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.alertBar.green
+{
+    background-color: rgb(78, 223, 78);
+    color: #382626;
+    padding: 10px 20px;
+    margin-top: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    font-family: "Darumadrop One", cursive;
+    font-size: 20px;
+    transform: translateY(-100px);
+    border-bottom: 3px dashed rgb(33, 150, 88);
+    border-top: 3px dashed rgb(33, 150, 88);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#backButton
+{
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    width: 80px;
+    transition: 0.25s cubic-bezier(0.175, 1, 0.32, 1.275);
+    cursor: pointer;
+}
+#backButton:hover
+{
+    transform: translateY(-10px);
+}
+
+.illustration img
+{
+    z-index: 1;
+    height: 80vh;
+    position: absolute;
+}
+
+.formField
+{
+    z-index: 1;
+    display: flex;
+}
+.formField h1
+{
+    position: absolute;
+    top: 24vh;
+    font-family: Darumadrop One;
+    color: wheat;
+    font-size: 50px;
+    text-shadow: 3px 3px 0px #61371F, -3px -3px 0px rgb(145, 82, 46),
+                 -3px 3px 0px #61371F, 3px -3px 0px rgb(145, 82, 46);
+    z-index: 1;
+}
+
+.formField fieldset
+{
+    background-image: url("../assets/background_blackboard.jpeg");
+    background-size: 300%;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: 12px ridge rgb(145, 82, 46);
+    padding: 15px 10px;
+    padding-right: 140px;
+    padding-top: 8px;
+    position: absolute;
+    box-shadow: 0px 0px 10px black;
+    z-index: 0;
+}
+.formField fieldset form
+{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 40px;
+}
+.formField fieldset form i
+{
+    color: white;
+    font-size: 20px;
+    margin-right: 5px;
+}
+.formField fieldset form input
+{
+    font-family: Pangolin;
+    font-weight: bolder;
+    font-size: 22px;
+    padding: 5px;
+    border: none;
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.5);
+    outline: none;
+    background: transparent;
+    color: white;
+    width: 300px;
+    z-index: 100;
+}
+.formField fieldset form input:focus
+{
+    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+}
+.formField button
+{
+    background-image: url("../assets/background_torn_paper.png");
+    background-size: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    border: none;
+    font-size: 40px;
+    font-family: Pangolin;
+    font-weight: bolder;
+    padding: 25px;
+    padding-bottom: 40px;
+    color: rgb(25, 51, 51);
+    position: absolute;
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), top 1s ease;
+}
+.formField button:hover
+{
+    transform: rotate(5deg);
+}
+.formField .switch
+{
+    display: flex;
+    align-items: center;
+    position: absolute;
+}
+.formField .switch p
+{
+    z-index: 0;
+    font-family: Pangolin;
+    font-weight: bolder;
+    font-size: 22px;
+    color: white;
+    text-shadow: 0px 0px 10px black;
+}
+.formField .switch span
+{
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+.formField .switch span:hover
+{
+    letter-spacing: 1px;
+}
+
+.illustration img, .formField fieldset, .formField h1, .formField .switch
+{
+    transition: top 1s ease;
+}
+
+.illustration img
+{
+    top: 10vh;
+    left: 52vw;
+}
+.formField fieldset
+{
+    top: 28vh;
+    left: 26vw;
+}
+.formField h1
+{
+    top: 21vh;
+    left: 30vw;
+}
+.formField button
+{
+    top: 58vh;
+    left: 36vw;
+}
+.formField .switch
+{
+    top: 73vh;
+    left: 30vw;
+}
+#registerButton
+{
+    top: 67vh;
+}
+#registerSwitch
+{
+    top: 82vh;
+}
+
+
+.sky
+{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+.flower
+{
+    position:absolute;
+    left:50%;
+    top:-10%;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0.95;
+    transform-origin: center;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.05);
+    pointer-events: none;
+}
+@keyframes fall 
+{
+    0%   { transform: translate3d(var(--x,0), -10vh, 0) rotate(var(--r0,0)); opacity: 1; }
+    100% { transform: translate3d(calc(var(--x,0) + var(--sway, 0px)), 110vh, 0) rotate(calc(var(--r0,0) + var(--rot,360deg))); opacity: 0.9; }
+}
+@keyframes sway 
+{
+    0%   { transform: translateX(0) }
+    50%  { transform: translateX(var(--sway, 20px)) }
+    100% { transform: translateX(0) }
+}
+.flower .petal 
+{
+    display:inline-block;
+    animation: sway var(--swayDur,4s) ease-in-out infinite;
+    pointer-events: none;
+}
+.flower .petal img
+{
+    width: 50px;
+    pointer-events: none;
+    user-select: none;
+}
+.flower 
+{
+    animation: fall var(--dur, 12s) linear infinite;
+    pointer-events: none;
+}
+.f1 { left: 10%; --x: 0px; --sway: 30px; --dur: 16s; --swayDur: 4s; --rot: 360deg; --r0: 0deg; font-size:44px; }
+.f2 { left: 30%; --x: 0px; --sway: 50px; --dur: 18s; --swayDur: 5s; --rot: 420deg; --r0: -30deg; font-size:36px; animation-delay: 2s; }
+.f3 { left: 50%; --x: -10px; --sway: 40px; --dur: 20s; --swayDur: 6s; --rot: 300deg; --r0: 20deg; font-size:30px; animation-delay: 1s; }
+.f4 { left: 70%; --x: 10px; --sway: 60px; --dur: 14s; --swayDur: 3.5s; --rot: 380deg; --r0: -10deg; font-size:48px; animation-delay: 3s; }
+.f5 { left: 85%; --x: -5px; --sway: 35px; --dur: 22s; --swayDur: 5.5s; --rot: 330deg; --r0: 40deg; font-size:28px; animation-delay: 4s; }
+
+#muteBtn 
+{
+    position: fixed;
+    bottom: 10px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 1000;
+    transition: opacity 0.5s ease, transform 0.2s ease;
+    opacity: 1;
+}
+#muteBtn img 
+{
+    width: 80px;
+    transition: transform 0.2s ease;
+}
+#muteBtn:hover 
+{
+    opacity: 1;
+}
+#muteBtn:hover img {
+    transform: scale(1.1);
+}

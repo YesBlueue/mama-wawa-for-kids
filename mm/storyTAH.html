@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tortoise And Hare - Stories</title>
+    <link rel="stylesheet" href="styles/story.css">
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", () => {
+            const buttons = document.querySelectorAll('#pageTurn');
+
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const hoverSound = new Audio('assets/audios/page_turn.mp3');
+                    hoverSound.play();
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="storyBackground">
+        <img id="page" src="assets/story/TAH/illustration_0.png">
+        <button id="pageTurn" class="nextButton" onclick="nextPage()"><img src="assets/move_next_button.png"</button>
+        <button id="pageTurn" class="backButton" onclick="prevPage()"><img src="assets/move_back_button.png"></button>
+        <button class="exitButton" onclick="exitActivity()"><img src="assets/web_back_button.png"></button>
+        <button class="voiceButton" onmouseup="doVoiceOver()"><img id="voice" src="assets/voice_on_button.png"></button>
+        <script src="javascript/storyTAH.js"></script>
+    </div>
+    <div class="finishAlert">
+        <img id="theEnd" src="assets/sticker_the_end.png">
+        <p>Hooray! You finished the story.</p>
+        <span>
+            <img onclick="location.reload()" src="assets/button_read_again.png">
+            <img onclick="location.href='activities.html'" src="assets/button_home.png">
+        </span>
+    </div>
+    <img id="blackDIV" src="assets/black_div.png">
+</body>
+</html>

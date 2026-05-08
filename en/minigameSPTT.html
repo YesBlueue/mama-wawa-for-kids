@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Super Phoe Thar Htoo - Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Patrick+Hand&family=Potta+One&family=Pangolin&family=VT323&family=Rubik+Spray+Paint&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+      body {
+        background-image: url("assets/sptt/sky.png");
+        image-rendering: pixelated;
+        background-size: contain;
+        background-position: center center;
+        overflow: hidden;
+        animation: sky 20s linear infinite;
+      }
+      @keyframes sky {
+        from {
+          background-position: 0 0;
+        }
+        to {
+          background-position: -94.5vw 0;
+        }
+      }
+      #gameArea {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 1200px;
+        height: 520px;
+        border: 1px dashed white;
+        margin: auto;
+        margin-top: 105px;
+        overflow: hidden;
+        cursor: none;
+      }
+      @keyframes clouds {
+        0% {
+          left: 100vw;
+        }
+        100% {
+          left: -300px;
+        }
+      }
+      #player {
+        position: absolute;
+        pointer-events: none;
+        transform: scale(3);
+        width: 32px;
+        height: 10px;
+        image-rendering: pixelated;
+        background-repeat: no-repeat;
+        object-fit: none;
+        object-position: 0 0;
+        overflow: hidden;
+        user-select: none;
+        animation: playerAnimation 0.5s steps(5) infinite;
+      }
+      @keyframes playerAnimation {
+        from {
+          object-position: 0 0;
+        }
+        to {
+          object-position: -160px 0;
+        }
+      }
+      #console {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      #console img {
+        pointer-events: none;
+        z-index: 100;
+        position: absolute;
+        transform: scale(1.4);
+        top: -135px;
+      }
+
+      #indicators {
+        display: flex;
+        justify-content: space-between;
+        z-index: 200;
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 1000px;
+        background-color: black;
+        border: 8.5px solid #de0c00;
+        border-top-style: ridge;
+        border-left-style: ridge;
+        background-clip: padding-box;
+        border-radius: 100px;
+        padding: 6px 30px;
+      }
+      #indicators div {
+        font-weight: bolder;
+        font-size: 40px;
+        color: white;
+        font-family: VT323;
+      }
+    </style>
+  </head>
+  <body id="body">
+    <canvas
+      id="canvasA"
+      width="200"
+      height="200"
+      style="display: none"
+    ></canvas>
+    <canvas
+      id="canvasB"
+      width="200"
+      height="200"
+      style="display: none"
+    ></canvas>
+    <div id="indicators">
+      <div>Timer: <span id="timeDisplay">00:00</span></div>
+      <div>Highest Recorded Time: <span id="highestDisplay">00:00</span></div>
+    </div>
+    <div id="console">
+      <img src="assets/background_logic.png" />
+    </div>
+    <div id="gameArea">
+      <div id="cloudContainer"></div>
+      <img id="player" src="assets/sptt/character_sprite.png" />
+    </div>
+
+    <script>
+      const player = document.getElementById("player");
+      const gameArea = document.getElementById("gameArea");
+      const cloudContainer = document.getElementById("cloudContainer");
+      const maxClouds = 10;
+      var durationMinimum = 7;
+      var durationRange = 5;
+      const cloudImages = [
+        "assets/sptt/cloud1.png",
+        "assets/sptt/cloud2.png",
+        "assets/sptt/cloud3.png",
+        "assets/sptt/cloud4.png",
+        "assets/sptt/cloud5.png",
+      ];
+
+      function drawPlayerFrame(ctx, img, dx, dy) {
+        const style = window.getComputedStyle(player);
+        const pos = style.objectPosition.split(" ");
+        const frameX = parseInt(pos[0]); // negative offset like "-64px"
+
+        ctx.drawImage(
+          img,
+          -frameX, // source X inside sprite sheet
+          0, // source Y
+          32,
+          32, // source width + height
+          dx,
+          dy, // destination X/Y in canvas
+          32,
+          32 // destination width + height
+        );
+      }
+
+      function createCloud() {
+        if (cloudContainer.children.length >= maxClouds) return;
+
+        const cloud = document.createElement("img");
+        cloud.src = cloudImages[Math.floor(Math.random() * cloudImages.length)];
+        cloud.style.position = "absolute";
+        cloud.style.top = Math.random() * 630 - 100 + "px";
+        cloud.style.opacity = 0.8;
+        cloud.style.userSelect = "none";
+
+        const startX = window.innerWidth;
+        cloud.style.left = startX + "px";
+
+        cloudContainer.appendChild(cloud);
+
+        let duration = durationMinimum + Math.random() * durationRange;
+
+        let start = null;
+        function animateCloud(timestamp) {
+          if (!start) start = timestamp;
+          const progress = (timestamp - start) / 1000;
+          const distance = (startX + cloud.offsetWidth) * (progress / duration);
+          cloud.style.left = startX - distance + "px";
+
+          if (parseInt(cloud.style.left) + cloud.offsetWidth < 0) {
+            cloudContainer.removeChild(cloud);
+            createCloud();
+            return;
+          }
+          requestAnimationFrame(animateCloud);
+        }
+        requestAnimationFrame(animateCloud);
+      }
+
+      for (let i = 0; i < maxClouds; i++) {
+        setTimeout(createCloud, i * 1000);
+      }
+
+      setInterval(() => {
+        if (durationMinimum > 1) durationMinimum -= 0.5;
+      }, 20000);
+
+      setInterval(() => {
+        if (durationRange > 1) durationRange -= 0.5;
+      }, 40000);
+
+      let targetX = 0,
+        targetY = 0;
+
+      gameArea.addEventListener("mousemove", (e) => {
+        const rect = gameArea.getBoundingClientRect();
+        targetX = e.clientX - rect.left - player.offsetWidth / 2;
+        targetY = e.clientY - rect.top - player.offsetHeight / 2;
+      });
+
+      function smoothMove() {
+        const currentX = parseFloat(player.style.left) || 0;
+        const currentY = parseFloat(player.style.top) || 0;
+
+        player.style.left = currentX + (targetX - currentX) * 0.07 + "px";
+        player.style.top = currentY + (targetY - currentY) * 0.07 + "px";
+
+        requestAnimationFrame(smoothMove);
+      }
+
+      smoothMove();
+
+      let gameOver = false;
+
+      function pixelCollision(imgA, imgB) {
+        const ax = imgA.offsetLeft;
+        const ay = imgA.offsetTop;
+        const bx = imgB.offsetLeft;
+        const by = imgB.offsetTop;
+
+        const aw = imgA.offsetWidth;
+        const ah = imgA.offsetHeight;
+        const bw = imgB.offsetWidth;
+        const bh = imgB.offsetHeight;
+
+        if (ax > bx + bw || bx > ax + aw || ay > by + bh || by > ay + ah) {
+          return false;
+        }
+
+        const overlapX = Math.max(ax, bx);
+        const overlapY = Math.max(ay, by);
+        const right = Math.min(ax + aw, bx + bw);
+        const bottom = Math.min(ay + ah, by + bh);
+
+        const w = right - overlapX;
+        const h = bottom - overlapY;
+        if (w <= 0 || h <= 0) return false;
+
+        const canvasA = document.getElementById("canvasA");
+        const canvasB = document.getElementById("canvasB");
+        const ctxA = canvasA.getContext("2d");
+        const ctxB = canvasB.getContext("2d");
+
+        canvasA.width = w;
+        canvasA.height = h;
+        canvasB.width = w;
+        canvasB.height = h;
+
+        // --- draw CLOUD ---
+        ctxB.clearRect(0, 0, w, h);
+        // draw only the overlapping region of the cloud into the offscreen canvas at 0,0
+        ctxB.drawImage(imgB, overlapX - bx, overlapY - by, w, h, 0, 0, w, h);
+
+        // --- draw PLAYER FRAME ---
+        ctxA.clearRect(0, 0, w, h);
+        drawPlayerFrame(ctxA, imgA, overlapX - ax, overlapY - ay);
+
+        const dataA = ctxA.getImageData(0, 0, w, h).data;
+        const dataB = ctxB.getImageData(0, 0, w, h).data;
+
+        for (let i = 3; i < dataA.length; i += 4) {
+          if (dataA[i] > 0 && dataB[i] > 0) return true;
+        }
+        return false;
+      }
+
+      function checkCollision() {
+        for (let cloud of cloudContainer.children) {
+          if (pixelCollision(player, cloud)) {
+            gameOver = true;
+            if (window.stopwatch && typeof window.stopwatch.pause === "function") window.stopwatch.pause();
+            if (rafId) cancelAnimationFrame(rafId);
+
+            // persist current time immediately
+            const elapsedMs = Math.max(
+              0,
+              Math.floor((typeof paused !== "undefined" && paused) ? pauseElapsed : performance.now() - startTime)
+            );
+            localStorage.setItem("minigameSPTT_mostRecent_ms", String(elapsedMs));
+            localStorage.setItem("minigameSPTT_mostRecent", formatMs(elapsedMs));
+
+            const storedHigh = Number(localStorage.getItem("minigameSPTT_highest_ms") || 0);
+            if (elapsedMs > storedHigh) {
+              localStorage.setItem("minigameSPTT_highest_ms", String(elapsedMs));
+              localStorage.setItem("minigameSPTT_highest", formatMs(elapsedMs));
+              const highestSpan = document.getElementById("highestDisplay");
+              if (highestSpan) highestSpan.textContent = formatMs(elapsedMs);
+            }
+            alert("HIT!");
+            location.href = "minigameSPTTindex.html";
+            return;
+          }
+        }
+        requestAnimationFrame(checkCollision);
+      }
+
+      checkCollision();
+
+      // stopwatch for #timeDisplay
+      const timeDisplay = document.getElementById("timeDisplay");
+      let startTime = performance.now();
+      let rafId = null;
+      let paused = false;
+      let pauseElapsed = 0;
+
+      function pad(n) {
+        return String(n).padStart(2, "0");
+      }
+      function formatMs(ms) {
+        const total = Math.floor(ms / 1000);
+        const minutes = Math.floor(total / 60);
+        const seconds = total % 60;
+        return `${pad(minutes)}:${pad(seconds)}`;
+      }
+
+      function tick(now) {
+        if (typeof gameOver !== "undefined" && gameOver) {
+          cancelAnimationFrame(rafId);
+          return;
+        }
+        const elapsed = paused ? pauseElapsed : now - startTime;
+        timeDisplay.textContent = formatMs(elapsed);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      // start the stopwatch
+      rafId = requestAnimationFrame(tick);
+
+      // optional controls (call from console if needed)
+      window.stopwatch = {
+        pause() {
+          if (!paused) {
+            paused = true;
+            pauseElapsed = performance.now() - startTime;
+            cancelAnimationFrame(rafId);
+          }
+        },
+        resume() {
+          if (paused) {
+            paused = false;
+            startTime = performance.now() - pauseElapsed;
+            rafId = requestAnimationFrame(tick);
+          }
+        },
+        reset() {
+          paused = false;
+          pauseElapsed = 0;
+          startTime = performance.now();
+          timeDisplay.textContent = "00:00";
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        },
+      };
+
+      (function () {
+        const highestSpan = document.getElementById("highestDisplay");
+        const RECENT_KEY_MS = "minigameSPTT_mostRecent_ms";
+        const RECENT_KEY_FMT = "minigameSPTT_mostRecent";
+        const HIGH_KEY_MS = "minigameSPTT_highest_ms";
+        const HIGH_KEY_FMT = "minigameSPTT_highest";
+
+        function getElapsedMs() {
+          return (typeof paused !== "undefined" && paused) ? pauseElapsed : performance.now() - startTime;
+        }
+
+        function loadHighest() {
+          const storedMs = localStorage.getItem(HIGH_KEY_MS);
+          if (storedMs) highestSpan.textContent = formatMs(Number(storedMs));
+        }
+
+        function saveTimes() {
+          const elapsed = Math.max(0, Math.floor(getElapsedMs()));
+          localStorage.setItem(RECENT_KEY_MS, String(elapsed));
+          localStorage.setItem(RECENT_KEY_FMT, formatMs(elapsed));
+
+          const storedHigh = Number(localStorage.getItem(HIGH_KEY_MS) || 0);
+          if (elapsed > storedHigh) {
+            localStorage.setItem(HIGH_KEY_MS, String(elapsed));
+            localStorage.setItem(HIGH_KEY_FMT, formatMs(elapsed));
+            highestSpan.textContent = formatMs(elapsed);
+          }
+        }
+
+        // Persist periodically while playing and before unload
+        const saverInterval = setInterval(saveTimes, 500);
+        window.addEventListener("pagehide", () => { saveTimes(); clearInterval(saverInterval); });
+        window.addEventListener("beforeunload", saveTimes);
+
+        // Initialize display from storage immediately
+        loadHighest();
+      })();
+    </script>
+  </body>
+</html>

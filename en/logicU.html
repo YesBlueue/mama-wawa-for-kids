@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Unscramble - Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+      .vt323-regular {
+        font-family: "VT323", monospace;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        background-image: url("assets/arcade_background_space.jpg");
+        background-position: center 80px;
+        background-repeat: no-repeat;
+        background-size: 100%;
+        font-family: VT323;
+        overflow: hidden;
+        z-index: 10;
+      }
+
+      .background {
+        position: absolute;
+        top: 50vh;
+        left: 50vw;
+        transform: translate(-50%, -50%);
+        width: 120vw;
+        z-index: 5;
+        pointer-events: none;
+      }
+
+      .next-word {
+        position: absolute;
+        top: 53.6vh;
+        right: 27.75vw;
+        background: #25224c;
+        border: none;
+        color: #fff;
+        padding: 4.5px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 24px;
+        font-weight: 500;
+        transition: background 0.3s ease, transform 0.2s ease;
+        font-family: VT323;
+      }
+
+      .next-word:hover {
+        background: #33376f;
+      }
+      .next-word:active {
+        transform: scale(0.96);
+      }
+
+      .container {
+        margin-top: 120px;
+        z-index: 10;
+        padding: 0px 400px 0px 400px;
+      }
+
+      .container h1 {
+        font-size: 75px;
+        padding: 20px 25px;
+        color: #fff;
+        text-align: center;
+        margin: 100px 0px -20px 0px;
+        font-weight: normal;
+      }
+
+      .container .content {
+        margin: 25px 20px 35px;
+      }
+
+      .content .word {
+        user-select: none;
+        font-size: 50px;
+        font-weight: 600;
+        text-align: center;
+        letter-spacing: 18px;
+        margin-right: -18px;
+        word-break: break-all;
+        text-transform: uppercase;
+        color: #65c9ff;
+      }
+
+      .details {
+        margin: 25px 0 20px;
+      }
+
+      .details p {
+        font-size: 22px;
+        margin-bottom: 10px;
+        color: #e8e8e8;
+      }
+      .details p b {
+        font-weight: 500;
+      }
+
+      .content input {
+        width: 100%;
+        height: 50px;
+        outline: none;
+        padding: 0 15px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: 1px solid #333;
+        background-color: #111;
+        color: #bbb;
+        transition: 0.3s;
+      }
+
+      .content input:focus {
+        border-color: #5372f0;
+        background-color: #222;
+        color: #fff;
+        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .content input::placeholder {
+        color: #555;
+      }
+      .content input:focus::placeholder {
+        color: #bbb;
+      }
+
+      /* NEW MESSAGE BOX POSITION */
+      .game-message {
+        text-align: center;
+        margin: 12px 0 18px;
+        font-size: 23px;
+        min-height: 25px;
+      }
+
+      .game-message.correct {
+        color: #6ee494;
+      }
+      .game-message.wrong {
+        color: #ff5d44;
+      }
+
+      .buttons {
+        display: flex;
+        margin-top: 10px;
+        justify-content: space-between;
+      }
+
+      .buttons button {
+        border: none;
+        outline: none;
+        color: #fff;
+        cursor: pointer;
+        padding: 14px 0;
+        font-size: 22px;
+        border-radius: 8px;
+        width: calc(50% - 6px);
+        transition: transform 0.3s ease, background-color 0.3s ease;
+        font-family: VT323;
+      }
+
+      .buttons button:active {
+        transform: scale(0.97);
+      }
+
+      .pause-word {
+        background: #6c757d;
+      }
+      .pause-word:hover {
+        background: #535961;
+      }
+
+      .submit-word {
+        background: #65c9ff;
+      }
+      .submit-word:hover {
+        background: #224ca1;
+      }
+      .submit-word p {
+        color: black;
+        font-weight: 300;
+        transition: 0.3s ease;
+      }
+      .submit-word:hover p {
+        color: white;
+      }
+
+      .back-btn {
+        position: absolute;
+        left: 20px;
+        bottom: 20px;
+        background: #6c757d;
+        color: #fff;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+
+      .back-btn:hover {
+        background: #5a6268;
+      }
+      .back-btn:active {
+        transform: scale(0.96);
+      }
+
+      .exitButton img {
+        position: absolute;
+        bottom: 10px;
+        left: 12vw;
+        z-index: 100;
+        width: 120px;
+        cursor: pointer;
+      }
+      #muteBtn {
+        position: absolute;
+        bottom: 10px;
+        left: 21vw;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        z-index: 100;
+      }
+      #muteBtn img {
+        z-index: 100;
+        width: 115px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <audio src="assets/audios/background_sign.wav" autoplay loop></audio>
+
+    <img class="background" src="assets/background_logic.png" />
+
+    <div class="container">
+      <h1>Unscramble</h1>
+      <button class="next-word">Next Word</button>
+
+      <div class="content">
+        <p class="word"></p>
+
+        <div class="details">
+          <p class="hint">Hint: <span></span></p>
+          <p class="time">
+            Time Left: <span><b>30</b>s</span>
+          </p>
+        </div>
+
+        <input
+          type="text"
+          spellcheck="false"
+          placeholder="Enter a valid word"
+        />
+
+        <div class="game-message" id="message"></div>
+
+        <div class="buttons">
+          <button class="pause-word">Pause</button>
+          <button class="submit-word"><p>Submit</p></button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let words = [
+        { word: "banana", hint: "A long yellow fruit" },
+        { word: "puzzle", hint: "A game you solve by thinking" },
+        { word: "planet", hint: "Earth is one of these" },
+        { word: "forest", hint: "A place full of many trees" },
+        { word: "rabbit", hint: "Animal that hops and eats carrots" },
+        { word: "bridge", hint: "Helps people cross rivers" },
+        { word: "orange", hint: "A fruit and a color" },
+        { word: "turtle", hint: "Animal with a hard shell" },
+        { word: "pencil", hint: "Tool used for writing" },
+        { word: "dragon", hint: "A mythical fire-breathing creature" },
+        { word: "castle", hint: "A big strong building for kings" },
+        { word: "rocket", hint: "Goes into space" },
+        { word: "garden", hint: "A place with flowers and plants" },
+        { word: "school", hint: "Kids go here to learn" },
+        { word: "pirate", hint: "Sailor who searches for treasure" },
+        { word: "soccer", hint: "Sport played with a ball and feet" },
+        { word: "jungle", hint: "A wild place with many animals" },
+        { word: "window", hint: "Lets light into a room" },
+        { word: "parrot", hint: "A colorful bird that can talk" },
+        { word: "cookie", hint: "A sweet round treat" },
+        { word: "butter", hint: "Creamy spread used on bread" },
+        { word: "mother", hint: "Another word for mom" },
+        { word: "father", hint: "Another word for dad" },
+        { word: "friend", hint: "Someone you like to play with" },
+        { word: "little", hint: "Another word for small" },
+        { word: "animal", hint: "A living creature" },
+        { word: "season", hint: "Spring, summer, fall, or winter" },
+        { word: "wonder", hint: "To think curiously about something" },
+        { word: "cheese", hint: "Yellow food on pizza" },
+        { word: "purple", hint: "A color made by mixing red and blue" },
+        { word: "yellow", hint: "Color of the sun" },
+        { word: "winter", hint: "A cold season with snow" },
+        { word: "summer", hint: "A hot season when kids play outside" },
+        { word: "spring", hint: "Season when flowers grow" },
+        { word: "autumn", hint: "Season when leaves fall" },
+        { word: "circle", hint: "A round shape" },
+        { word: "square", hint: "A shape with four equal sides" },
+        { word: "donkey", hint: "Animal that says hee-haw" },
+        { word: "monkey", hint: "Banana-loving tree climber" },
+        { word: "tomato", hint: "A red fruit used in salads" },
+        { word: "potato", hint: "Brown vegetable for fries" },
+        { word: "doctor", hint: "Helps sick people get better" },
+        { word: "kitten", hint: "A baby cat" },
+        { word: "pretty", hint: "Another word for beautiful" },
+        { word: "gentle", hint: "Soft and kind" },
+        { word: "pocket", hint: "Small space in clothes" },
+        { word: "memory", hint: "Something you remember" },
+        { word: "candle", hint: "Gives light when lit" },
+        { word: "farmer", hint: "Grows crops and animals" },
+        { word: "danger", hint: "Something not safe" },
+        { word: "sister", hint: "A girl sibling" },
+        { word: "brother", hint: "A boy sibling" },
+        { word: "button", hint: "You press it to start things" },
+        { word: "flower", hint: "Pretty plant with petals" },
+        { word: "smooth", hint: "Not rough" },
+        { word: "strong", hint: "Very powerful" },
+        { word: "market", hint: "A place where people buy food" },
+        { word: "cotton", hint: "Soft white plant fiber" },
+        { word: "helmet", hint: "Protects your head" },
+        { word: "wizard", hint: "Magic spell caster" },
+        { word: "pillow", hint: "Soft thing you sleep on" },
+        { word: "camera", hint: "Used to take pictures" },
+        { word: "bubble", hint: "Round ball of soap air" },
+        { word: "basket", hint: "Used to carry things" },
+        { word: "branch", hint: "Part of a tree" },
+        { word: "carpet", hint: "Soft floor covering" },
+        { word: "pepper", hint: "A spicy or crunchy vegetable" },
+        { word: "silver", hint: "Shiny gray metal color" },
+        { word: "helmet", hint: "Protects your head" },
+        { word: "shower", hint: "Where you wash with water" },
+        { word: "planet", hint: "A big ball in space" },
+        { word: "magnet", hint: "Sticks to metal" },
+        { word: "cuddle", hint: "Soft warm hug" },
+        { word: "sandal", hint: "Open shoe for summer" },
+        { word: "breeze", hint: "Soft gentle wind" },
+        { word: "stripe", hint: "A long thin line" },
+        { word: "fabric", hint: "Material used for clothes" },
+        { word: "shadow", hint: "Dark shape caused by blocking light" },
+        { word: "castle", hint: "Home of knights and kings" },
+        { word: "planet", hint: "Object that orbits a star" },
+        { word: "pirate", hint: "Treasure hunter at sea" },
+        { word: "author", hint: "A person who writes books" },
+        { word: "speech", hint: "Talking to a group of people" },
+        { word: "driver", hint: "Someone who drives a vehicle" },
+        { word: "hunter", hint: "Someone who looks for animals" },
+        { word: "market", hint: "Place to buy food" },
+        { word: "pepper", hint: "A spicy seasoning" },
+        { word: "silver", hint: "Shiny metal" },
+        { word: "throat", hint: "Part of your neck inside" },
+        { word: "planet", hint: "Ball in space" },
+        { word: "bridge", hint: "Connects two places" },
+        { word: "freeze", hint: "Turn to ice" },
+        { word: "charge", hint: "Power up a battery" },
+        { word: "castle", hint: "Where royalty lives" },
+        { word: "office", hint: "Place where grownups work" },
+        { word: "hunter", hint: "Someone who searches for animals" },
+        { word: "guitar", hint: "A musical instrument with strings" },
+        { word: "planet", hint: "Earth is one" },
+        { word: "cactus", hint: "A plant with spikes" },
+        { word: "rocket", hint: "Flies into space" },
+        { word: "silver", hint: "A shiny metal" },
+        { word: "animal", hint: "A living creature" },
+        { word: "anchor", hint: "Keeps a boat in place" },
+        { word: "planet", hint: "Object in the solar system" },
+        { word: "marble", hint: "A small round toy ball" },
+        { word: "engine", hint: "Makes cars or machines run" },
+        { word: "artist", hint: "Someone who paints or draws" },
+        { word: "couple", hint: "Two of something" },
+        { word: "copper", hint: "A reddish-brown metal" },
+        { word: "smooth", hint: "Not rough or bumpy" },
+        { word: "string", hint: "Thin rope" },
+        { word: "forest", hint: "Large group of trees" },
+        { word: "banana", hint: "Long yellow fruit" },
+        { word: "butter", hint: "Creamy spread" },
+      ];
+
+      const wordText = document.querySelector(".word"),
+        hintText = document.querySelector(".hint span"),
+        timeText = document.querySelector(".time b"),
+        inputField = document.querySelector("input"),
+        pauseBtn = document.querySelector(".pause-word"),
+        submitBtn = document.querySelector(".submit-word"),
+        messageDiv = document.getElementById("message");
+
+      let correctWord,
+        timer,
+        isPaused = false;
+
+      const initTimer = (maxTime) => {
+        clearInterval(timer);
+        timeText.innerText = maxTime;
+        timer = setInterval(() => {
+          if (!isPaused) {
+            if (maxTime > 0) {
+              maxTime--;
+              timeText.innerText = maxTime;
+            } else {
+              showMessage(
+                `Time's up! ${correctWord.toUpperCase()} was the correct word`,
+                "wrong"
+              );
+              initGame();
+            }
+          }
+        }, 1000);
+      };
+
+      const showMessage = (msg, type) => {
+        messageDiv.innerText = msg;
+        messageDiv.className = `game-message ${type}`;
+        setTimeout(() => {
+          messageDiv.innerText = "";
+        }, 3000);
+      };
+
+      let shuffledWords = [...words]; // copy original words
+      shuffleArray(shuffledWords); // shuffle once
+      let currentIndex = 0;
+
+      function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          let j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+      }
+
+      const initGame = () => {
+        isPaused = false;
+        pauseBtn.innerText = "Pause";
+        initTimer(30);
+
+        // When all words are used → reshuffle
+        if (currentIndex >= shuffledWords.length) {
+          shuffleArray(shuffledWords);
+          currentIndex = 0;
+        }
+
+        let randomObj = shuffledWords[currentIndex++];
+        let wordArray = randomObj.word.split("");
+
+        // scramble the word
+        for (let i = wordArray.length - 1; i > 0; i--) {
+          let j = Math.floor(Math.random() * (i + 1));
+          [wordArray[i], wordArray[j]] = [wordArray[j], wordArray[i]];
+        }
+
+        wordText.innerText = wordArray.join("");
+        hintText.innerText = randomObj.hint;
+
+        correctWord = randomObj.word.toLowerCase();
+        inputField.value = "";
+        inputField.maxLength = correctWord.length;
+      };
+
+      initGame();
+
+      const winSound = new Audio("assets/audios/arcade_win.wav");
+      const loseSound = new Audio("assets/audios/arcade_lose.mp3");
+
+      const checkWord = () => {
+        let userWord = inputField.value.toLowerCase();
+        if (!userWord) {
+          loseSound.play();
+          return showMessage("Please enter a word!", "wrong");
+        }
+        if (userWord !== correctWord) {
+          showMessage(`${userWord.toUpperCase()} is not correct`, "wrong");
+          loseSound.play();
+        } else {
+          showMessage(`Correct! ${correctWord.toUpperCase()}`, "correct");
+          initGame();
+          winSound.play();
+        }
+      };
+
+      inputField.addEventListener("keypress", function (event) {
+        if (event.key === "Enter") checkWord();
+      });
+
+      const togglePause = () => {
+        isPaused = !isPaused;
+        pauseBtn.innerText = isPaused ? "Resume" : "Pause";
+        showMessage(isPaused ? "Game Paused" : "Game Resumed", "correct");
+      };
+
+      document.querySelector(".next-word").addEventListener("click", initGame);
+      submitBtn.addEventListener("click", checkWord);
+      pauseBtn.addEventListener("click", togglePause);
+    </script>
+
+    <button class="exitButton" onclick="location.href='games.html'">
+      <img src="assets/web_back_button_arcade.png" />
+    </button>
+    <button id="muteBtn">
+      <img id="muteIcon" src="assets/voice_on_button_arcade.png" />
+    </button>
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", () => {
+        const backgroundMusic = document.querySelector("audio");
+        const muteBtn = document.getElementById("muteBtn");
+        const muteIcon = document.getElementById("muteIcon");
+
+        let isMuted = false;
+        let fadeTimeout;
+
+        muteBtn.addEventListener("click", () => {
+          isMuted = !isMuted;
+          backgroundMusic.muted = isMuted;
+          muteIcon.src = isMuted
+            ? "assets/voice_off_button_arcade.png"
+            : "assets/voice_on_button_arcade.png";
+        });
+      });
+      document.addEventListener("DOMContentLoaded", () => {
+        const buttons = document.querySelectorAll("button");
+
+        buttons.forEach((button) => {
+          button.addEventListener("mouseenter", () => {
+            const hoverSound = new Audio("assets/audios/select.ogg");
+            hoverSound.volume = 0.25;
+            hoverSound.play();
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

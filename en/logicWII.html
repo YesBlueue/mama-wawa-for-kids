@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Which Is It? - Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .vt323-regular {
+        font-family: "VT323", monospace;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        background-image: url("assets/arcade_background.jpg");
+        background-position: center 80px;
+        background-repeat: no-repeat;
+        background-size: 75%;
+        font-family: VT323;
+        overflow: hidden;
+        z-index: 10;
+      }
+
+      .background {
+        position: absolute;
+        top: 50vh;
+        left: 50vw;
+        transform: translate(-50%, -50%);
+        width: 120vw;
+        z-index: 5;
+        pointer-events: none;
+      }
+
+      .hidden {
+        display: none;
+      }
+      .container-box {
+        margin: 130px auto;
+        padding: 30px;
+        max-width: 600px;
+        border-radius: 20px;
+        text-align: center;
+        font-size: 30px;
+      }
+
+      .level-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        justify-items: center;
+      }
+      .level-btn {
+        display: inline-block;
+        padding: 12px 20px;
+        background-color: rgba(37, 65, 142, 0.3);
+        color: white;
+        border: 2px solid white;
+        text-decoration: none;
+        border-radius: 12px;
+        font-weight: bold;
+        transition: 0.2s ease;
+        cursor: pointer;
+        user-select: none;
+      }
+      .level-btn:hover {
+        background-color: white;
+        color: #3066be;
+      }
+      .level-btn.locked {
+        background-color: #b0bec5;
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+      .level-btn.locked:hover {
+        color: white;
+        animation: vibrate 0.2s linear;
+      }
+
+      @keyframes vibrate {
+        0% {
+          transform: translate(0);
+        }
+        20% {
+          transform: translate(-2px, 2px);
+        }
+        40% {
+          transform: translate(2px, -2px);
+        }
+        60% {
+          transform: translate(-2px, 2px);
+        }
+        80% {
+          transform: translate(2px, -2px);
+        }
+        100% {
+          transform: translate(0);
+        }
+      }
+
+      .quiz-container {
+        max-width: 850px;
+        margin: 150px auto;
+        position: relative;
+      }
+      .back-arrow {
+        position: absolute;
+        bottom: 0px;
+        left: 20px;
+        font-size: 1.2rem;
+        text-decoration: none;
+        color: rgb(255, 110, 97);
+        font-weight: bold;
+        background: #fff3cd;
+        padding: 5px 15px;
+        border-radius: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+      .back-arrow:hover {
+        color: #fff3cd;
+        background-color: rgb(255, 110, 97);
+      }
+      .question-title {
+        font-size: 2.5rem;
+        font-weight: normal;
+        color: white;
+        text-align: center;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+      }
+      .timer {
+        font-size: 2rem;
+        text-align: center;
+        margin-bottom: 20px;
+        color: #ff6f61;
+        font-weight: bold;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+      }
+      .option-grid {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .option-card {
+        background: linear-gradient(135deg, #f0f8ff, #ffe0f0);
+        border-radius: 25px;
+        padding: 15px;
+        width: 150px;
+        height: 175px;
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.3s ease, background 0.5s ease;
+        border: 4px solid transparent;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      }
+      .option-card:hover {
+        transform: scale(1.08);
+        box-shadow: 0 0 20px rgba(255, 193, 7, 0.4);
+      }
+      .option-card.selected {
+        border-color: orange;
+        box-shadow: 0 0 20px rgba(66, 165, 245, 0.6);
+      }
+      .option-img {
+        width: 100px;
+        height: auto;
+        margin-bottom: 10px;
+        animation: float 2s infinite ease-in-out;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+      .option-label {
+        font-size: 1.5rem;
+        color: #6a11cb;
+      }
+      .feedback {
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-align: center;
+        margin-top: 15px;
+        min-height: 40px;
+      }
+      .box-content h1 {
+        font-size: 4rem;
+        font-weight: bold;
+        color: white;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+      }
+      .scoreboard {
+        text-align: center;
+        font-size: 3rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: white;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+      }
+      #nextLevelBtn {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 2em;
+      }
+      .next-glow {
+        display: inline-block;
+        font-size: 2rem;
+        font-weight: bold;
+        background-color: rgba(25, 25, 112, 0.3);
+        padding: 8px 18px;
+        border-radius: 15px;
+        color: gold;
+        border: 2px solid gold;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.3s cubic-bezier(0.175, 2, 0.32, 1.275);
+      }
+      .next-glow:hover {
+        text-shadow: 0px 0px 15px rgba(255, 217, 0, 0.3);
+        box-shadow: 0px 0px 15px rgba(255, 217, 0, 0.3);
+      }
+      .pause-btn {
+        display: block;
+        margin: 0px auto;
+        padding: 0px 18px;
+        margin-top: -10px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        border-radius: 12px;
+        background-color: transparent;
+        border: 2px solid white;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        transition: background 0.2s ease;
+      }
+      .pause-btn:hover {
+        background-color: rgba(0, 102, 255, 0.3);
+      }
+
+      .quiz-complete-title {
+        margin-top: 225px;
+        margin-bottom: -50px;
+        font-size: 3.5rem;
+        color: #ff6f61;
+      }
+
+      .exitButton img {
+        position: absolute;
+        bottom: 10px;
+        left: 12vw;
+        z-index: 100;
+        width: 120px;
+        cursor: pointer;
+      }
+      #muteBtn {
+        position: absolute;
+        bottom: 10px;
+        left: 21vw;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        z-index: 100;
+      }
+      #muteBtn img {
+        z-index: 100;
+        width: 115px;
+        cursor: pointer;
+      }
+      #resetBtn {
+        position: absolute;
+        bottom: 6px;
+        left: 15vw;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        z-index: 100;
+      }
+      #resetBtn img {
+        z-index: 100;
+        width: 120px;
+        cursor: pointer;
+      }
+
+      .alert-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+      }
+      .alert-box {
+        background: #fff8dc;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        max-width: 500px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        animation: popIn 0.3s ease;
+      }
+      .alert-box h2 {
+        font-size: 3rem;
+        color: #ff6f61;
+        margin-bottom: 10px;
+        font-weight: bolder;
+      }
+      .alert-box p {
+        font-size: 1.5rem;
+        color: #555;
+        margin-bottom: 20px;
+      }
+      .alert-buttons {
+        display: flex;
+        justify-content: space-around;
+      }
+      .btn-nope,
+      .btn-yes {
+        padding: 10px 20px;
+        font-size: 1.25rem;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .btn-nope {
+        background: #b0bec5;
+        color: white;
+      }
+      .btn-yes {
+        background: #ef5350;
+        color: white;
+      }
+      .btn-nope:hover {
+        background: #90a4ae;
+      }
+      .btn-yes:hover {
+        background: #e53935;
+      }
+      .hidden {
+        display: none;
+      }
+
+      @keyframes popIn {
+        0% {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <audio src="assets/audios/background_sign.wav" autoplay loop></audio>
+
+    <img class="background" src="assets/background_logic.png" />
+
+    <div id="resetAlertBox" class="alert-overlay hidden">
+      <div class="alert-box">
+        <h2>Are you sure?</h2>
+        <p>
+          This will lock all your levels and reset your progress back to Level
+          1.
+        </p>
+        <div class="alert-buttons">
+          <button onclick="hideResetAlert()" class="btn-nope">Nope!</button>
+          <button onclick="confirmReset()" class="btn-yes">Yes!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Selection -->
+    <section id="gameSelection">
+      <div class="container-box">
+        <div class="box-content">
+          <h1>Which Is It?</h1>
+          <div class="scoreboard">Select Level</div>
+          <div class="level-grid" id="levelGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Level Play Area -->
+    <section id="levelContainer" class="hidden">
+      <div class="quiz-container">
+        <div class="back-arrow" onclick="showSelection()">← Back</div>
+        <div class="question-title" id="questionTitle"></div>
+        <div class="timer" id="timer"></div>
+        <div class="option-grid" id="options"></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="scoreboard" id="scoreboard"></div>
+        <div id="nextLevelBtn"></div>
+        <button id="pauseBtn" class="pause-btn" onclick="pauseQuiz()">
+          ⏸ Pause
+        </button>
+      </div>
+    </section>
+
+    <script>
+      // Shuffle helper
+      function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+      }
+
+      // All levels' questions (titles WITHOUT "Question X:")
+      const allLevelsOriginal = [
+        // Level 1
+        [
+          {
+            title: "Which fruit is yellow?",
+            options: {
+              A: { label: "Apple", image: "assets/level1image/apple.png" },
+              B: { label: "Banana", image: "assets/level1image/banana.png" },
+              C: { label: "Grapes", image: "assets/level1image/grape.png" },
+            },
+            answer: "B",
+          },
+          {
+            title: "Which fruit has seeds on the outside?",
+            options: {
+              A: {
+                label: "Strawberry",
+                image: "assets/level1image/strawberry.png",
+              },
+              B: { label: "Mango", image: "assets/level1image/mango.png" },
+              C: { label: "Orange", image: "assets/level1image/orange.png" },
+            },
+            answer: "A",
+          },
+          {
+            title: "Which fruit is green inside?",
+            options: {
+              A: {
+                label: "Watermelon",
+                image: "assets/level1image/watermelon.png",
+              },
+              B: { label: "Papaya", image: "assets/level1image/papaya.png" },
+              C: { label: "Guava", image: "assets/level1image/guava.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which fruit is the biggest?",
+            options: {
+              A: { label: "Cherry", image: "assets/level1image/cherry.png" },
+              B: {
+                label: "Watermelon",
+                image: "assets/level1image/watermelon.png",
+              },
+              C: { label: "Lemon", image: "assets/level1image/lemon.png" },
+            },
+            answer: "B",
+          },
+          {
+            title: "Which fruit is sour?",
+            options: {
+              A: { label: "Lemon", image: "assets/level1image/lemon.png" },
+              B: { label: "Banana", image: "assets/level1image/banana.png" },
+              C: { label: "Apple", image: "assets/level1image/apple.png" },
+            },
+            answer: "A",
+          },
+          {
+            title: "Which fruit grows in bunches?",
+            options: {
+              A: { label: "Grapes", image: "assets/level1image/grape.png" },
+              B: { label: "Mango", image: "assets/level1image/mango.png" },
+              C: {
+                label: "Pineapple",
+                image: "assets/level1image/pineapple.png",
+              },
+            },
+            answer: "A",
+          },
+        ],
+        // Level 2
+        [
+          {
+            title: "Which one is not a shape?",
+            options: {
+              A: { label: "Circle", image: "assets/level2images/circle.png" },
+              B: { label: "Square", image: "assets/level2images/square.png" },
+              C: { label: "Apple", image: "assets/level2images/apple.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a vehicle?",
+            options: {
+              A: { label: "Bus", image: "assets/level2images/bus.png" },
+              B: { label: "Train", image: "assets/level2images/train.png" },
+              C: { label: "Tree", image: "assets/level2images/tree.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a bird?",
+            options: {
+              A: { label: "Owl", image: "assets/level2images/owl.png" },
+              B: { label: "Sparrow", image: "assets/level2images/sparrow.png" },
+              C: { label: "Dog", image: "assets/level2images/dog.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a tool?",
+            options: {
+              A: { label: "Hammer", image: "assets/level2images/hammer.png" },
+              B: {
+                label: "Screwdriver",
+                image: "assets/level2images/screw.png",
+              },
+              C: { label: "Ball", image: "assets/level2images/ball.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a color?",
+            options: {
+              A: { label: "Red", image: "assets/level2images/red.png" },
+              B: { label: "Yellow", image: "assets/level2images/blue.png" },
+              C: { label: "Shoe", image: "assets/level2images/shoe.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a fruit?",
+            options: {
+              A: { label: "Mango", image: "assets/level2images/mango.png" },
+              B: {
+                label: "Pineapple",
+                image: "assets/level2images/pineapple.png",
+              },
+              C: { label: "Chair", image: "assets/level2images/chair.png" },
+            },
+            answer: "C",
+          },
+        ],
+        // Level 3
+        [
+          {
+            title: "Which one is a fruit?",
+            options: {
+              A: { label: "Apple", image: "assets/level3images/apple.png" },
+              B: { label: "Banana", image: "assets/level3images/table.png" },
+              C: { label: "Chair", image: "assets/level3images/chair.png" },
+            },
+            answer: "A",
+          },
+          {
+            title: "Which one is not a color?",
+            options: {
+              A: { label: "Red", image: "assets/level3images/red.png" },
+              B: { label: "Green", image: "assets/level3images/blue.png" },
+              C: { label: "Table", image: "assets/level3images/table.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a vehicle?",
+            options: {
+              A: { label: "Car", image: "assets/level3images/car.png" },
+              B: { label: "Bike", image: "assets/level3images/bike.png" },
+              C: { label: "Dog", image: "assets/level3images/dog.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a tool?",
+            options: {
+              A: { label: "Hammer", image: "assets/level3images/hammer.png" },
+              B: {
+                label: "Screwdriver",
+                image: "assets/level3images/screw.png",
+              },
+              C: { label: "Cup", image: "assets/level3images/cup.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a bird?",
+            options: {
+              A: { label: "Owl", image: "assets/level3images/owl.png" },
+              B: { label: "Parrot", image: "assets/level3images/parrot.png" },
+              C: { label: "Chair", image: "assets/level3images/chair.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a drink?",
+            options: {
+              A: { label: "Juice", image: "assets/level3images/juice.png" },
+              B: { label: "Water", image: "assets/level3images/water.png" },
+              C: { label: "Shoe", image: "assets/level3images/shoe.png" },
+            },
+            answer: "C",
+          },
+        ],
+        // Level 4
+        [
+          {
+            title: "Which one is not a musical instrument?",
+            options: {
+              A: { label: "Guitar", image: "assets/level4images/guitar.png" },
+              B: { label: "Piano", image: "assets/level4images/piano.png" },
+              C: { label: "Spoon", image: "assets/level4images/spoon.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a season?",
+            options: {
+              A: { label: "Summer", image: "assets/level4images/summer.png" },
+              B: { label: "Winter", image: "assets/level4images/winter.png" },
+              C: { label: "Chair", image: "assets/level4images/chair.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a mode of communication?",
+            options: {
+              A: { label: "Phone", image: "assets/level4images/phone.png" },
+              B: { label: "Letter", image: "assets/level4images/letter.png" },
+              C: { label: "Shoe", image: "assets/level4images/shoe.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a type of weather?",
+            options: {
+              A: { label: "Cloudy", image: "assets/level4images/cloudy.png" },
+              B: { label: "Sunny", image: "assets/level4images/sunny.png" },
+              C: { label: "Book", image: "assets/level4images/book.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a feeling?",
+            options: {
+              A: { label: "Happy", image: "assets/level4images/happy.png" },
+              B: { label: "Sad", image: "assets/level4images/sad.png" },
+              C: { label: "Table", image: "assets/level4images/table.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a type of clothing?",
+            options: {
+              A: { label: "Shirt", image: "assets/level4images/shirt.png" },
+              B: { label: "Pants", image: "assets/level4images/pants.png" },
+              C: { label: "Tree", image: "assets/level4images/tree.png" },
+            },
+            answer: "C",
+          },
+        ],
+        // Level 5
+        [
+          {
+            title: "Which one is not a sense?",
+            options: {
+              A: { label: "Sight", image: "assets/level5images/sight.png" },
+              B: { label: "Hearing", image: "assets/level5images/hearing.png" },
+              C: { label: "Running", image: "assets/level5images/running.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a shape?",
+            options: {
+              A: {
+                label: "Triangle",
+                image: "assets/level5images/triangle.png",
+              },
+              B: {
+                label: "Rectangle",
+                image: "assets/level5images/rectangle.png",
+              },
+              C: { label: "Tiger", image: "assets/level5images/tiger.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a type of home?",
+            options: {
+              A: { label: "House", image: "assets/level5images/house.png" },
+              B: { label: "Tent", image: "assets/level5images/tent.png" },
+              C: { label: "Ball", image: "assets/level5images/ball.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a mode of travel?",
+            options: {
+              A: { label: "Car", image: "assets/level5images/car.png" },
+              B: { label: "Boat", image: "assets/level5images/boat.png" },
+              C: { label: "Book", image: "assets/level5images/book.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a job?",
+            options: {
+              A: { label: "Doctor", image: "assets/level5images/doctor.png" },
+              B: { label: "Teacher", image: "assets/level5images/teacher.png" },
+              C: { label: "Tree", image: "assets/level5images/tree.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a pet?",
+            options: {
+              A: { label: "Cat", image: "assets/level5images/cat.png" },
+              B: { label: "Dog", image: "assets/level5images/dog.png" },
+              C: { label: "Laptop", image: "assets/level5images/laptop.png" },
+            },
+            answer: "C",
+          },
+        ],
+        // Level 6
+        [
+          {
+            title: "Which one is not a type of energy?",
+            options: {
+              A: { label: "Solar", image: "assets/level6images/solar.png" },
+              B: { label: "Wind", image: "assets/level6images/wind.png" },
+              C: { label: "Chair", image: "assets/level6images/chair.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a planet?",
+            options: {
+              A: { label: "Earth", image: "assets/level6images/earth.png" },
+              B: { label: "Venus", image: "assets/level6images/venus.png" },
+              C: { label: "Shoe", image: "assets/level6images/shoe.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a type of animal?",
+            options: {
+              A: {
+                label: "Elephant",
+                image: "assets/level6images/elephant.png",
+              },
+              B: { label: "Lion", image: "assets/level6images/lion.png" },
+              C: { label: "Laptop", image: "assets/level6images/laptop.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a type of weather?",
+            options: {
+              A: { label: "Cloudy", image: "assets/level6images/cloudy.png" },
+              B: { label: "Stormy", image: "assets/level6images/stormy.png" },
+              C: { label: "Book", image: "assets/level6images/book.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a body part?",
+            options: {
+              A: { label: "Hand", image: "assets/level6images/hand.png" },
+              B: { label: "Eye", image: "assets/level6images/eye.png" },
+              C: { label: "Car", image: "assets/level6images/car.png" },
+            },
+            answer: "C",
+          },
+          {
+            title: "Which one is not a type of food?",
+            options: {
+              A: { label: "Pizza", image: "assets/level6images/pizza.png" },
+              B: { label: "Rice", image: "assets/level6images/rice.png" },
+              C: { label: "Ball", image: "assets/level6images/ball.png" },
+            },
+            answer: "C",
+          },
+        ],
+      ];
+
+      // Working copy we can shuffle per level start
+      let allLevels = JSON.parse(JSON.stringify(allLevelsOriginal));
+
+      // State
+      let currentLevelIndex = 0;
+      let currentQuestion = 0;
+      let correctCount = 0;
+      let timerInterval;
+      let timeLeft = 10;
+      let answered = false;
+      let isPaused = false;
+
+      // Build/refresh level buttons with lock/unlock
+      const levelGrid = document.getElementById("levelGrid");
+      function buildLevelButtons() {
+        levelGrid.innerHTML = "";
+        const unlocked = parseInt(localStorage.getItem("userLevel")) || 1; // 1-based
+        for (let i = 0; i < allLevels.length; i++) {
+          const btn = document.createElement("div");
+          btn.textContent = `Level ${i + 1}`;
+          btn.className = "level-btn";
+          if (i + 1 > unlocked) {
+            btn.classList.add("locked");
+            btn.title = "Score 4+ on the previous level to unlock";
+          } else {
+            btn.onclick = () => startLevel(i);
+          }
+          levelGrid.appendChild(btn);
+        }
+      }
+
+      function showSelection() {
+        clearInterval(timerInterval);
+        document.getElementById("gameSelection").classList.remove("hidden");
+        document.getElementById("levelContainer").classList.add("hidden");
+        document.getElementById("questionTitle").textContent = "";
+        document.getElementById("timer").textContent = "";
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("feedback").textContent = "";
+        document.getElementById("scoreboard").textContent = "";
+        document.getElementById("nextLevelBtn").innerHTML = "";
+        const pauseBtn = document.getElementById("pauseBtn");
+        pauseBtn.style.display = "block";
+        pauseBtn.textContent = "⏸ Pause";
+        isPaused = false;
+        answered = false;
+        buildLevelButtons();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.body.style.background = "url('assets/arcade_background.jpg')";
+        document.body.style.backgroundSize = "75%";
+        document.body.style.backgroundPosition = "center 80px";
+        document.body.style.backgroundRepeat = "no-repeat";
+      }
+
+      function shuffleOptions(options) {
+        // Convert options object to array of [key, value] pairs
+        const entries = Object.entries(options);
+        // Shuffle the array
+        for (let i = entries.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [entries[i], entries[j]] = [entries[j], entries[i]];
+        }
+        // Reassign new keys A, B, C in shuffled order
+        const newOptions = {};
+        const labels = ["A", "B", "C"];
+        entries.forEach(([, value], idx) => {
+          newOptions[labels[idx]] = value;
+        });
+        return newOptions;
+      }
+
+      function startLevel(levelIndex) {
+        const pauseBtn = document.getElementById("pauseBtn");
+        pauseBtn.style.display = "block";
+        pauseBtn.textContent = "⏸ Pause";
+
+        currentLevelIndex = levelIndex;
+
+        document.body.style.background =
+          "url('assets/arcade_background_classroom.png') center/75% no-repeat fixed";
+
+        currentQuestion = 0;
+        correctCount = 0;
+        isPaused = false;
+        answered = false;
+
+        // Reset working copy of the level and shuffle its questions
+        allLevels[currentLevelIndex] = shuffleArray([
+          ...allLevelsOriginal[currentLevelIndex],
+        ]);
+
+        document.getElementById("gameSelection").classList.add("hidden");
+        document.getElementById("levelContainer").classList.remove("hidden");
+
+        loadQuestion();
+      }
+
+      function loadQuestion() {
+        answered = false;
+        timeLeft = 10;
+        document.getElementById("feedback").textContent = "";
+        document.getElementById("scoreboard").textContent = "";
+        document.getElementById("nextLevelBtn").innerHTML = "";
+
+        const q = allLevels[currentLevelIndex][currentQuestion];
+        const titleEl = document.getElementById("questionTitle");
+        titleEl.classList.remove("quiz-complete-title"); // remove special styling if it was applied
+        titleEl.textContent = `Question ${currentQuestion + 1}: ${q.title}`;
+        document.getElementById(
+          "timer"
+        ).textContent = `Time left: ${timeLeft}s`;
+
+        // Shuffle the options for display
+        const shuffledOptions = shuffleOptions(q.options);
+
+        // Store a mapping so we know which shuffled label is correct
+        let correctLabel = null;
+        for (const key in shuffledOptions) {
+          if (shuffledOptions[key].label === q.options[q.answer].label) {
+            correctLabel = key;
+            break;
+          }
+        }
+
+        // Replace the question's answer key with the shuffled one for this round
+        q.shuffledAnswer = correctLabel;
+
+        const optionsContainer = document.getElementById("options");
+        optionsContainer.innerHTML = "";
+
+        for (const key in shuffledOptions) {
+          const opt = shuffledOptions[key];
+          const card = document.createElement("div");
+          card.className = "option-card";
+          card.onclick = () => selectOption(card, key);
+          card.innerHTML = `
+          <img src="${opt.image}" alt="${opt.label}" class="option-img">
+          <div class="option-label">${opt.label}</div>
+        `;
+          optionsContainer.appendChild(card);
+        }
+
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          if (!isPaused) {
+            timeLeft--;
+            document.getElementById(
+              "timer"
+            ).textContent = `Time left: ${timeLeft}s`;
+            if (timeLeft <= 0) {
+              clearInterval(timerInterval);
+              if (!answered) {
+                showFeedback("Time's up!", false);
+                nextQuestion();
+              }
+            }
+          }
+        }, 1000);
+      }
+
+      function pauseQuiz() {
+        isPaused = !isPaused;
+        document.getElementById("pauseBtn").textContent = isPaused
+          ? "▶ Resume"
+          : "⏸ Pause";
+      }
+
+      function selectOption(card, key) {
+        if (answered) return;
+        answered = true;
+        clearInterval(timerInterval);
+
+        document
+          .querySelectorAll(".option-card")
+          .forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+
+        const isCorrect =
+          key === allLevels[currentLevelIndex][currentQuestion].shuffledAnswer;
+        showFeedback(isCorrect ? "Correct!" : "Incorrect!", isCorrect);
+        nextQuestion();
+      }
+
+      function showFeedback(message, isCorrect) {
+        const el = document.getElementById("feedback");
+        el.textContent = message;
+        el.style.color = isCorrect ? "#4aff68" : "#ff6f61";
+        el.style.textShadow = "0px 0px 5px rgba(0, 0, 0, 0.5)";
+        if (isCorrect) {
+          correctCount++;
+          const winSound = new Audio("assets/audios/arcade_win.wav");
+          winSound.play();
+        } else if (!isCorrect) {
+          const buzzSound = new Audio("assets/audios/arcade_lose.mp3");
+          buzzSound.play();
+        }
+      }
+
+      function nextQuestion() {
+        setTimeout(() => {
+          currentQuestion++;
+          if (currentQuestion < allLevels[currentLevelIndex].length) {
+            loadQuestion();
+          } else {
+            showScoreboard();
+          }
+        }, 1000);
+      }
+
+      function showScoreboard() {
+        const titleEl = document.getElementById("questionTitle");
+        titleEl.textContent = "Quiz Completed!";
+        titleEl.classList.add("quiz-complete-title");
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("timer").textContent = "";
+        document.getElementById("feedback").textContent = "";
+        document.getElementById(
+          "scoreboard"
+        ).textContent = `Your Score: ${correctCount} / ${allLevels[currentLevelIndex].length}`;
+        document.getElementById("pauseBtn").style.display = "none";
+
+        const thisLevel = currentLevelIndex + 1;
+
+        if (correctCount >= 4) {
+          const stored = parseInt(localStorage.getItem("userLevel")) || 1;
+          const nextLevel = thisLevel + 1;
+          if (stored <= thisLevel) localStorage.setItem("userLevel", nextLevel);
+
+          if (thisLevel < allLevels.length) {
+            document.getElementById("nextLevelBtn").innerHTML = `
+            <div class="next-glow" onclick="startLevel(${
+              currentLevelIndex + 1
+            })">
+              Next to Level ${thisLevel + 1} →
+            </div>
+          `;
+          } else {
+            document.getElementById("nextLevelBtn").innerHTML = `
+            <div class="next-glow">Congratulations, you finished all levels!</div>
+          `;
+          }
+        } else {
+          document.getElementById("nextLevelBtn").innerHTML = `
+          <div style="color:#ff6f61; font-weight:bold;">Try again to unlock the next level!</div>
+        `;
+        }
+      }
+
+      // Initialize
+      (function init() {
+        const stored = parseInt(localStorage.getItem("userLevel")) || 1;
+        if (stored < 1) localStorage.setItem("userLevel", 1);
+        buildLevelButtons();
+        document.getElementById("timer").textContent = "";
+      })();
+    </script>
+
+    <button class="exitButton" onclick="location.href='games.html'">
+      <img src="assets/web_back_button_arcade.png" />
+    </button>
+    <button id="muteBtn">
+      <img id="muteIcon" src="assets/voice_on_button_arcade.png" />
+    </button>
+    <button id="resetBtn">
+      <img
+        id="resetBtn"
+        onclick="showResetAlert()"
+        src="assets/reset_button_arcade.png"
+      />
+    </button>
+
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", () => {
+        const backgroundMusic = document.querySelector("audio");
+        const muteBtn = document.getElementById("muteBtn");
+        const muteIcon = document.getElementById("muteIcon");
+
+        let isMuted = false;
+        let fadeTimeout;
+
+        muteBtn.addEventListener("click", () => {
+          isMuted = !isMuted;
+          backgroundMusic.muted = isMuted;
+          muteIcon.src = isMuted
+            ? "assets/voice_off_button_arcade.png"
+            : "assets/voice_on_button_arcade.png";
+        });
+      });
+      document.addEventListener("DOMContentLoaded", () => {
+        const buttons = document.querySelectorAll("button");
+
+        buttons.forEach((button) => {
+          button.addEventListener("mouseenter", () => {
+            const hoverSound = new Audio("assets/audios/select.ogg");
+            hoverSound.volume = 0.25;
+            hoverSound.play();
+          });
+        });
+      });
+
+      function showResetAlert() {
+        document.getElementById("resetAlertBox").style.display = "flex";
+      }
+
+      function hideResetAlert() {
+        document.getElementById("resetAlertBox").style.display = "none";
+      }
+
+      function confirmReset() {
+        localStorage.removeItem("userLevel");
+        hideResetAlert();
+        showSelection(); // optional: return to selection screen
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arithmetic Quiz - Games</title>
+    <link rel="stylesheet" href="styles/numberAQ.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Patrick+Hand&family=Potta+One&family=Pangolin&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+
+</head>
+<body onload="generateQuestion()">
+    <div id="wrapper">
+        <div id="container">
+            <div class="backButtonWrapper">
+                <a href="games.html"><img src="assets/button_back_door.png" id="buttonBack"></a>
+                <a href="games.html"><img src="assets/button_back_door_open.png" id="buttonBackOpen"></a>
+            </div>
+            <h1>
+                +
+                <span id="arithmetic">Arithmetic</span> 
+                <Span id="quiz">Quiz</span>
+                ÷
+            </h1>
+            <div id="equation">
+                <div id="firstNum">x</div>&nbsp
+                <div id="operator">+</div>&nbsp
+                <div id="secondNum">y</div>
+            </div>
+            <div id="answer">
+                Write Your Answer&nbsp
+                <span style="color: white">:&nbsp</span>
+                <input type="text" id="yourResult" maxlength="4" placeholder="xxxx">
+            </div>
+            <button id="checkButton" onclick="checkQuestion()">
+                Check Your Answer
+            </button>
+            <div id="display">
+                <div class="scoreDisplay">Correct :
+                    <span id="correctDisplay">0</span>
+                </div>
+                |
+                <div class="scoreDisplay">Incorrect : 
+                    <span id="incorrectDisplay">0</span>
+                </div>
+                |
+                <div
+                <div class="scoreDisplay">
+                    <span id="skipQuestion" onclick="generateQuestion()" style="cursor: pointer; user-select: none;">NEXT QUESTION</span>
+                </div>
+            </div>
+            <script src="javascript/numberAQ.js"></script>
+        </div>
+    </div>
+</body>
+</html>

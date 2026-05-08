@@ -1,0 +1,212 @@
+.darumadrop-one-regular 
+{
+    font-family: "Darumadrop One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+.patrick-hand-regular 
+{
+    font-family: "Patrick Hand", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+.potta-one-regular 
+{
+    font-family: "Potta One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+.pangolin-regular 
+{
+  font-family: "Pangolin", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+.rubik-spray-paint-regular 
+{
+  font-family: "Rubik Spray Paint", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+* 
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.storyBackground
+{
+    background-image: url("../assets/story/story_background.png");
+    background-size: cover;
+}
+.storyBackground img
+{
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    object-fit: contain; 
+}
+
+.backButton
+{
+    position: absolute;
+    left: 5vw;
+    top: 40vh;
+    background-color: transparent;
+    border: none;
+    transition: 0.25s ease;
+}
+.nextButton
+{
+    position: absolute;
+    right: 5vw;
+    top: 40vh;
+    background-color: transparent;
+    border: none;
+    transition: 0.25s ease;
+}
+.exitButton
+{
+    position: absolute;
+    left: 0.5vw;
+    bottom: 0.5vh;
+    background-color: transparent;
+    border: none;
+    transition: 0.25s ease;
+}
+.voiceButton
+{
+    position: absolute;
+    left: 8vw;
+    bottom: 0.5vh;
+    background-color: transparent;
+    border: none;
+    transition: transform 0.25s ease;
+}
+.nextButton img, .backButton img
+{
+    width: 150px;
+    height: 150px;
+    cursor: pointer;
+}
+.exitButton img
+{
+    width: 120px;
+    height: 120px;
+    cursor: pointer;
+}
+.voiceButton img
+{
+    width: 120px;
+    height: 120px;
+    cursor: pointer;
+}
+.nextButton:hover, .backButton:hover, .exitButton:hover, .voiceButton:hover
+{
+    transform: translateY(-10px);
+}
+button.clicked 
+{
+    animation: clickFlash 0.25s ease;
+}
+@keyframes clickFlash 
+{
+    0%
+    {
+        transform: translateY(-10px);
+    }
+    50%
+    {
+        transform: translateY(-5px);
+    }
+    100%
+    {
+        transform: translateY(-10px);
+    }
+}
+
+.finishAlert
+{
+    overflow: visible;
+    z-index: 10;
+    position: absolute;
+    top: 150%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-image: url("../assets/background_story_seamless.jpg");
+    background-size: 50%;
+    background-color: rgb(52, 37, 29);
+    background-blend-mode: multiply;
+    padding-top: -100px;
+    border-radius: 80px;
+    border-bottom-left-radius: 180px;
+    border-bottom-right-radius: 180px;
+    border: 12px solid black;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.25);
+    transition: top 3s ease-in;
+}
+#theEnd
+{
+    position: absolute;
+    top: -75px;
+    width: 400px;
+}
+.finishAlert p
+{
+    font-family: Potta One;
+    background: linear-gradient(180deg, yellow, rgb(255, 142, 21));
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+    font-size: 25px;
+    padding: 80px 50px;
+    padding-bottom: 120px;
+    cursor: default;
+}
+.finishAlert span
+{
+    position: absolute;
+    display: flex;
+    gap: 30px;
+    bottom: -50px;
+}
+.finishAlert img
+{
+    padding-top: 10px;
+    padding-bottom: 5px;
+    z-index: 100;
+    width: 110px;
+    cursor: pointer;
+    transition: 0.5s cubic-bezier(0.175, 3, 1, 1);
+}
+.finishAlert img:hover
+{
+    transform:translateY(-5px);
+}
+
+#blackDIV
+{
+    pointer-events: none;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.7); 
+    position: absolute;
+    opacity: 0%;
+    top: 0;
+    left: 0;
+    z-index: 9;
+    transition: 3s ease-in;
+}
+#blackDIV.show
+{
+    opacity: 100%;
+    pointer-events: auto;
+}
+
+

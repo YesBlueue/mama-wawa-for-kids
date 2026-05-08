@@ -1,0 +1,1194 @@
+.potta-one-regular 
+{
+    font-family: "Potta One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+.rubik-spray-paint-regular 
+{
+  font-family: "Rubik Spray Paint", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face 
+{
+    font-family: 'Potta One';
+    src: url("../../fonts/WaTokeLay.ttf") format('truetype'); 
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face 
+{
+    font-family: 'Pangolin';
+    src: url("../../fonts/BeeZee.ttf") format('truetype'); 
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face 
+{
+    font-family: 'Darumadrop One';
+    src: url("../../fonts/KanBaung.ttf") format('truetype'); 
+    font-weight: lighter;
+    font-style: normal;
+}
+
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+* 
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html
+{
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+#directHome, #directBrain, #directNumber, #directRiddle, #directRPS
+{
+    scroll-margin-top: 100px;
+}
+#wrapper
+{
+    background-image: #B6D4EE;
+    background-repeat: repeat;
+    background-size: 25%;
+    clear: left;
+}
+#wrapper2
+{
+    background-color: #E8F5FE;
+    overflow-x: hidden;
+}
+#wrapper3
+{
+    background-color: #001220;
+}
+header h1
+{
+    font-family: Darumadrop One;
+    font-size: 500%;
+    margin: 0;
+    line-height: 0.75;
+}
+header h2
+{
+    font-family: Darumadrop One;
+    font-size: 300%;
+    margin: 0;
+    color: rgb(172, 100, 49);
+}
+header img
+{
+    float: left;
+    width: 220px;
+    margin: 30px 30px 20px 30px;
+}
+header
+{
+    display: flex;
+    align-items: center;
+    background-color: rgb(255, 237, 178);
+    color: rgb(54, 38, 38);
+    border: 5px dashed rgb(219, 177, 114);
+    border-bottom-style: none;
+    max-height: 200px;
+}
+#navHead 
+{
+    font-family: Darumadrop One;
+    font-size: 120%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-image: url("../assets/background_blackboard.jpeg");
+    background-size: cover;
+    border: 8px ridge rgb(116, 94, 81);
+    padding: 15px 40px;
+    padding-top: 8px;
+    text-transform: uppercase;
+    box-shadow: 0px 2px 5px black;
+    position: sticky; 
+    top: 0px; 
+    z-index: 1000;
+    transition: top 0.3s ease;
+}
+#navHead ul 
+{
+    list-style-type: none;
+    display: flex;
+    gap: 60px;
+    margin: 0;
+    padding: 0;
+}
+#navHead a
+{
+    text-decoration: none;
+    color: #FFF3E2;
+    transition: 0.5s ease;
+}
+#navHead a:link, #navHead a:visited
+{
+    color: rgb(255, 248, 230);
+}
+#navHead a:hover
+{
+    color: #FEC15A;
+    letter-spacing: 3px;
+}
+#navHead a:active
+{
+    color: rgb(116, 94, 81);
+}
+
+#headContainer
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url("../assets/background_home.png");
+    background-color: #FEC15A;
+    background-blend-mode: multiply;
+    gap: 20px;
+    padding-bottom: 30px;
+    border-bottom: 20px ridge rgb(145, 82, 46);
+}
+#headContainer #mamaIMG
+{
+    width: 400px;
+}
+#headContainer span
+{
+    margin-top: -50px;
+}
+#headContainer h1
+{
+    font-family: Darumadrop One;
+    font-size: 120px;
+    line-height: 80px;
+    margin-left: 100px;
+    color: #412d1b;
+}
+#headContainer p
+{
+    font-family: Potta One;
+    font-size: 60px;
+    margin-left: 40px;
+    font-weight: bolder;
+    color: #743B48;
+}
+#headContainer b
+{
+    font-family: Pangolin;
+    margin: 12px 0px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    font-size: 20px;
+    color: rgb(29, 29, 56);
+    line-height: 30px;
+    margin-left: -15px;
+}
+#headContainer button
+{
+    color: #b57b34;;
+    margin-top: 15px;
+    font-family: Potta One;
+    font-size: 50px;
+    width: 300px;
+    height: 60px;
+    border-color: green;
+    color: darkgreen;
+    text-shadow: -2px -2px 0px rgb(179, 255, 103), 2px 2px 0px rgb(67, 161, 67);
+    box-shadow: 0px 5px 0px rgb(204, 255, 167) inset, 0 -4px 0px forestgreen inset;
+    transform-origin: center center;
+    background-image: url("../assets/background_button_RPS.png");
+    background-size: cover;
+    background-color: greenyellow;
+    background-blend-mode: multiply;
+    border-width: 5px;
+    border-radius: 100px;
+    padding-bottom: 100px;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 2.275), border 0.1s ease;
+}
+#headContainer button:hover
+{
+    border-color: white;
+    border-style: solid;
+    transform: scale(1.25) translateY(-4px);
+    box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.25), 0 -4px 0px forestgreen inset;
+}
+#headContainer span span
+{
+    margin-top: 5px;
+    display: flex;
+    gap: 30px;
+}
+#headContainer button:hover
+{
+    transform: translateY(-5px);
+}
+
+#gradientDIV
+{
+    display: flex;
+    flex-direction: column;
+}
+#gradientBackground1
+{
+    background-image: url("../assets/background_home.png");
+    background-color: rgba(254, 193, 88, 0.75);
+    background-blend-mode: multiply;
+    height: 50px;
+    background-position: -100px -25px;
+    color: transparent;
+}
+#gradientBackground2
+{
+    background-image: url("../assets/background_home.png");
+    background-color: rgba(254, 193, 88, 0.5);
+    background-blend-mode: multiply;
+    height: 50px;
+    background-position: 50px 100px;
+    color: transparent;
+}
+#gradientBackground3
+{
+    background-image: url("../assets/background_home.png");
+    background-color: rgba(254, 193, 88, 0.25);
+    background-blend-mode: multiply;
+    height: 50px;
+    background-position: 200px -100px;
+    color: transparent;
+}
+#welcomeContent
+{
+    background-image: url("../assets/arcade_background.jpg");
+    background-position: center;
+    background-size: 115%;
+    padding-top: 50px;
+    padding-bottom: 30px;
+    background-image: cover;
+    display: flex;
+    flex-direction: column;
+    font-size: 20px;
+    align-items: center;
+    text-align: center;
+}
+#welcomeContent h1
+{
+    font-family: Darumadrop One;
+    color: rgb(35, 35, 56);
+    text-align: center;
+    line-height: 80px;
+}
+#welcomeContent p
+{
+    font-family: Pangolin;
+    color: rgb(35, 35, 56);
+    font-weight: bolder;
+    text-align: center;
+    line-height: 40px;
+    margin-bottom: 50px;
+}
+#welcomeContent h1 span 
+{
+    background: linear-gradient(180deg, rgb(161, 9, 47), rgb(201, 81, 26));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+#welcomeContent h1 #span1
+{
+    background: linear-gradient(180deg, midnightblue, rgb(19, 135, 198));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 10px;
+}
+#welcomeContent #icons
+{
+    margin-top: 10px;
+    margin-bottom: -20px;
+    display: flex;
+    align-items: center;
+    gap: 150px;
+}
+#welcomeContent #icons span
+{
+    display: flex;
+    flex-direction: column;
+    font-family: Potta One;
+    font-size: 30px;
+    align-items: center;
+    margin-bottom: 50px;
+}
+#welcomeContent #icons span img
+{
+    width: 175px;
+}
+
+.flower
+{
+    z-index: 100;
+    position:absolute;
+    left:50%;
+    top: 1000px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0.95;
+    transform-origin: center;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.05);
+    pointer-events: none;
+}
+@keyframes fall 
+{
+    0%   { transform: translate3d(var(--x,0), -10vh, 0) rotate(var(--r0,0)); opacity: 1; }
+    100% { transform: translate3d(calc(var(--x,0) + var(--sway, 0px)), 110vh, 0) rotate(calc(var(--r0,0) + var(--rot,360deg))); opacity: 0.9; }
+}
+@keyframes sway 
+{
+    0%   { transform: translateX(0) }
+    50%  { transform: translateX(var(--sway, 20px)) }
+    100% { transform: translateX(0) }
+}
+.flower .petal 
+{
+    display:inline-block;
+    animation: sway var(--swayDur,4s) ease-in-out infinite;
+    pointer-events: none;
+}
+
+.flower .petal img
+{
+    display: block;
+    width: 50px;
+    pointer-events: none;
+    user-select: none;
+}
+.flower 
+{
+    animation: fall var(--dur, 12s) linear infinite;
+    pointer-events: none;
+}
+.f1 { left: 10%; --x: 0px; --sway: 30px; --dur: 16s; --swayDur: 4s; --rot: 360deg; --r0: 0deg; font-size:44px; }
+.f2 { left: 30%; --x: 0px; --sway: 50px; --dur: 18s; --swayDur: 5s; --rot: 420deg; --r0: -30deg; font-size:36px; animation-delay: 2s; }
+.f3 { left: 50%; --x: -10px; --sway: 40px; --dur: 20s; --swayDur: 6s; --rot: 300deg; --r0: 20deg; font-size:30px; animation-delay: 1s; }
+.f4 { left: 70%; --x: 10px; --sway: 60px; --dur: 14s; --swayDur: 3.5s; --rot: 380deg; --r0: -10deg; font-size:48px; animation-delay: 3s; }
+.f5 { left: 85%; --x: -5px; --sway: 35px; --dur: 22s; --swayDur: 5.5s; --rot: 330deg; --r0: 40deg; font-size:28px; animation-delay: 4s; }
+
+.skyBG
+{
+    background-color: #B6D4EE;
+    border-bottom: 10px dotted white;
+}
+.content1
+{
+    background-image: url("../assets/background_blackboard.jpeg");
+    background-color: rgba(25, 25, 112, 0.3);
+    background-blend-mode: multiply;
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 0px;
+    gap: 60px;
+    margin: auto;
+    border-radius: 10px;
+    width: 80vw;
+    border: 25px ridge rgb(145, 82, 46);
+    box-shadow: 0px 10px 30px black;
+    margin-bottom: 100px;
+}
+.content1 img
+{
+    width: 600px;
+    margin-left: 80px;
+    border-radius: 25px;
+    border: 2px dashed white;
+    background-clip: padding-box;
+}
+.content1 p
+{
+    font-size: 20px;
+    font-family: Pangolin;
+    color: white;
+    font-weight: bolder;
+    margin-right: 80px;
+    line-height: 30px;
+}
+.content1 span
+{
+    font-family: Darumadrop One;
+    font-size: 25px;
+    font-weight: normal;
+}
+.content1 span:nth-of-type(1)
+{
+    background: linear-gradient(180deg, rgb(220, 255, 47), green);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+.content1 span:nth-of-type(2)
+{
+    background: linear-gradient(180deg, rgb(93, 255, 239), rgb(64, 61, 223));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+.content1 span:nth-of-type(3)
+{
+    background: linear-gradient(180deg, rgb(255, 157, 188), rgb(162, 0, 212));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+.content1 span:nth-of-type(4)
+{
+    background: linear-gradient(180deg, yellow, orangered);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+#gradientDIV1
+{
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+}
+#gradientBackground11
+{
+    background-color: rgba(255, 255, 255, 0.33);
+    height: 50px;
+    background-position: -100px -25px;
+    color: transparent;
+}
+#gradientBackground21
+{
+    background-color: rgba(255, 255, 255, 0.66);
+    height: 50px;
+    background-position: 50px 100px;
+    color: transparent;
+}
+#gradientBackground31
+{
+    background-color: rgba(255, 255, 255, 1);
+    background-blend-mode: multiply;
+    height: 50px;
+    background-position: 200px -100px;
+    color: transparent;
+}
+#gradientDIV2
+{
+    margin-bottom: 80px;
+    display: flex;
+    flex-direction: column;
+}
+#secondBody
+{
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+#secondBodyEdit
+{
+    margin-top: 100px;
+    background-color: #B6D4EE;
+}
+#secondBody div
+{
+    margin-top: -100px;
+}
+
+#varietyContent
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+    margin: 100px;
+    margin-top: -220px;
+}
+#varietyContent h1
+{
+    font-family: Potta One;
+    color: white;
+    font-size: 50px;
+}
+#varietyContent h1 span
+{
+    background: linear-gradient(60deg, violet, red, orange, gold, lime, teal);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    animation: textColor 15s ease-in-out infinite;
+    background-size: 600%;
+}
+@keyframes textColor
+{
+    0%
+    {
+        background-position: 0% 0%;
+    }
+    50%
+    {
+        background-position: 100% 0%;
+    }
+    100%
+    {
+        background-position: 0% 0;
+    }
+}
+
+#varietyBG
+{
+    background-image: url("../assets/arcade_background_classroom.png");
+    background-color: rgba(0, 0, 0, 0.5);
+    background-blend-mode: multiply;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding-top: 300px;
+    padding-bottom: 1px;
+    border-bottom: 5px dashed #412d1b;
+    border-top: 5px dashed #412d1b;
+    background-clip: padding-box;
+}
+#varietyContent img
+{
+    width: 450px;
+}
+#varietyContent p
+{
+    color: white;
+    font-family: Pangolin;
+    font-weight: bolder;
+    font-size: 18px;
+    text-align: center;
+    line-height: 30px;
+}
+#laptop
+{
+    z-index: 10;
+    margin-top: -20px;
+    margin-bottom: -50px;
+}
+
+#laptopContainer
+{
+    display: flex;
+    gap: 60px;
+    animation: laptopSlide 35s ease-in-out infinite; 
+}
+@keyframes laptopSlide
+{
+    0%   { transform: translateX(0px); }
+    12%  { transform: translateX(0px); }
+    17%  { transform: translateX(-390px); }
+    24%  { transform: translateX(-390px); }
+    29%  { transform: translateX(-780px); }
+    48%  { transform: translateX(-780px); }
+    53%  { transform: translateX(-1170px); }
+    60%  { transform: translateX(-1170px); }
+    65%  { transform: translateX(-1560px); }
+    72%  { transform: translateX(-1560px); }
+    77%  { transform: translateX(-1950px); }
+    84%  { transform: translateX(-1950px); }
+    89%  { transform: translateX(-2340px); }
+    96%  { transform: translateX(-2340px); }
+    100%  { transform: translateX(-2730px); }
+}
+#laptopContent
+{
+    position: relative;
+    margin-top: -272px;
+    width: 330px !important;
+    height: 190px !important;
+    box-shadow: 0px 0px 10px black;
+}
+
+.contentStories
+{
+    display: flex;
+    padding: 150px;
+    gap: 100px;
+    padding-top: 50px;
+    align-items: center;
+    background-image: url("../assets/blob-haikei.svg");
+    background-repeat: no-repeat;
+}
+#contentText
+{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+}
+.contentStories #contentText h1
+{
+    font-family: Potta One;
+    font-size: 80px;
+    background: linear-gradient(180deg, lime, green);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+#contentText p
+{
+    font-family: Pangolin;
+    font-weight: bolder;
+    font-size: 20px;
+    line-height: 40px;
+    text-align: center;
+}
+.contentStories img
+{
+    width: 600px;
+}
+
+.contentActivities
+{
+    display: flex;
+    padding: 150px;
+    gap: 100px;
+    padding-top: 50px;
+    align-items: center;
+    background-image: url("../assets/blob_haikei_2.svg");
+    background-repeat: no-repeat;
+    background-position-x: 45vw;
+}
+.contentActivities img
+{
+    width: 600px;
+}
+.contentActivities #contentText h1
+{
+    font-family: Potta One;
+    font-size: 80px;
+    background: linear-gradient(180deg, turquoise, midnightblue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+
+}
+
+.contentMinigames
+{
+    display: flex;
+    padding: 150px;
+    gap: 100px;
+    padding-top: 50px;
+    align-items: center;
+    background-image: url("../assets/blob-haikei_1.svg");
+    background-repeat: no-repeat;
+}
+.contentMinigames img
+{
+    width: 600px;
+}
+.contentMinigames #contentText h1
+{
+    font-family: Potta One;
+    font-size: 80px;
+    background: linear-gradient(180deg, yellow, red);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+#childrenContainer
+{
+    background-image: url("../assets/background_blackboard.jpeg");
+    background-size: cover;
+    border: 20px ridge rgb(117, 76, 52);
+    background-color: rgba(25, 25, 112, 0.3);
+    border-radius: 10px;
+    background-blend-mode: multiply;
+    display: flex;
+    gap: 50px;
+    padding: 60px 80px;
+    align-items: center;
+    margin: 50px 100px;
+    box-shadow: 0px 0px 30px black;
+    
+}
+#childrenContainer img
+{
+    width: 600px;
+    border-radius: 10px;
+    border: 2px dashed white;
+    margin-left: 20px;
+}
+#childrenContainer h1
+{
+    font-family: Potta One;
+    font-size: 50px;
+    color: white;
+    text-align: center
+}
+#childrenContainer h1 span
+{
+    background: linear-gradient(0deg, rgb(10, 251, 255), rgb(123, 255, 0));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+#childrenContainer p
+{
+    font-family: Pangolin;
+    font-size: 20px;
+    color: white;
+    text-align: left;
+    line-height: 50px;
+}
+#childrenContainer p i:nth-of-type(1)
+{
+    color: crimson;
+}
+#childrenContainer p i:nth-of-type(2)
+{
+    color: orangered;
+}
+#childrenContainer p i:nth-of-type(3)
+{
+    color: goldenrod;
+}
+#childrenContainer p i:nth-of-type(4)
+{
+    color: limegreen;
+}
+
+#uitContainer
+{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    background-image: url("../assets/background_city.jpg");
+    background-size: 121%;
+    background-position: center;
+    background-color: rgba(0, 0, 0, 0.85);
+    background-blend-mode: multiply;
+    padding: 60px 0px;
+    align-items: center;
+    border-radius: 100px;
+    margin: 0px 30px;
+    margin-top: 60px;
+}
+#uitContainer h1
+{
+    font-family: Potta One;
+    background: linear-gradient(180deg, rgb(167, 255, 255), darkturquoise);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+#uitContainer p
+{
+    color: white;
+    margin-top: 20px;
+    font-family: Pangolin;
+    font-weight: bolder;
+    font-size: 20px;
+    line-height: 40px;
+}
+#uitContainer img
+{
+    margin-top: 50px;
+    width: 500px;
+    transform: translateX(-10px);
+}
+#uitContainer button
+{
+    font-family: Potta One;
+    color: white;
+    margin-top: 50px;
+    background-color: #017E8B;
+    font-size: 50px;
+    padding: 0px 50px;
+    padding-bottom: 25px;;
+    border: none;
+    border-radius: 100px;
+    transition: 0.25s ease;
+    cursor: pointer;
+}
+#uitContainer button:hover
+{   
+    box-shadow: 0px 3px 5px rgb(0, 0, 0, 0.25);
+    background-color: rgb(0, 163, 166);
+    letter-spacing: 2px;
+}
+
+.reviewContent
+{
+    border-top: 8px dotted #54C7FF;
+    margin-top: 50px;
+    background-image: url("../assets/background_beach.svg");
+    background-size: 135%;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.reviewText
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.reviewText h1
+{
+    font-family: Darumadrop One;
+    line-height: 70px;
+    font-size: 40px;
+    padding-bottom: 5px;
+}
+.reviewText h1:first-of-type
+{
+    background: linear-gradient(10deg, midnightblue, turquoise);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    transform: rotate(-3deg);
+}
+.reviewText h1:nth-of-type(2)
+{
+    background: linear-gradient(10deg, rgb(0, 128, 83), rgb(136, 255, 0));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    transform: rotate(-2deg);
+}
+.reviewText p
+{
+    text-align: center;
+    font-size: 20px;
+    margin-top: 20px;
+    color: rgb(71, 40, 13);
+    font-family: Pangolin;
+    font-weight: bolder;
+    transform: rotate(-1deg);
+}
+.reviewCard
+{
+    margin: 30px;
+    display: flex;
+    flex-direction: column;
+    width: 480px;
+    transition: 1s ease;
+}
+.reviewCard:hover
+{
+    width: 500px;
+    transform: rotate(2deg)
+}
+
+
+
+.footerContent
+{
+    display: flex;
+    justify-content: center;
+}
+.footerColumn
+{
+    padding: 20px 25px;
+}
+.footerHeader
+{
+    display: flex;
+    padding: 20px;
+    padding-bottom: 10px;
+    gap: 26vw;
+}
+.footerLogo
+{
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+.footerLogo
+{
+    font-family: Darumadrop One;
+    font-size: 30px;
+}
+.footerLogo img
+{
+    width: 100px;
+}
+.footerSubscribe
+{
+    display: flex;
+    align-items: center;
+    margin-top: 7.5px;
+    gap: 4px;
+}
+.footerSubscribe input
+{
+    font-size: 15px;
+    font-family: "Pangolin", cursive;
+    padding: 7.5px;
+    background-color: white;
+    border: none;
+    font-weight: bolder;
+    width: 250px;
+}
+.footerSubscribe input:focus
+{
+    outline: 2px solid cornflowerblue;
+}
+.footerSubscribe button
+{
+    font-size: 17px;
+    font-family: Darumadrop One;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 6px 7px 6px;
+    text-align: center;
+    border: none;
+    color: crimson;
+    cursor: pointer;
+    background: linear-gradient(45deg, gold, yellow);
+    background-color: yellow;
+    box-shadow: 0px 3px 0 rgb(239, 255, 159) inset, 3px 0px 0 yellow inset, -3px 0px 0 orange inset, 0px -2px 0 orangered inset;
+    transition: 0.25s ease;
+}
+.footerSubscribe button:hover
+{
+    transform: translateY(-1.5px);
+    background: linear-gradient(45deg, gold, yellow);
+}
+footer
+{
+    background-image: linear-gradient(45deg, rgb(27, 52, 86), rgb(8, 8, 40)), url("../assets/background_footer.jpg");
+    background-size: 400% 400%, cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    animation: footerBackground 10s ease infinite, footerImage 10s ease infinite;
+    padding: 30px;
+    color: white;
+    font-family: "Pangolin", cursive;
+    border-color: cornflowerblue;
+    border-width: 2px;
+    border-top-style: solid;
+    line-height: 1;
+}
+footer h1
+{
+    font-family: Darumadrop One;
+    border-bottom: 1px solid cornflowerblue;
+    padding-bottom: 7px;
+    line-height: normal;
+    color: white;
+}
+footer span
+{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 1px;
+}
+@keyframes footerBackground 
+{
+    0% 
+    {
+        background-position: 0% 0%, center;
+    }
+    25% 
+    {
+        background-position: 50% 25%, center;
+    }
+    50% 
+    {
+        background-position: 100% 50%, center;
+    }
+    75% 
+    {
+        background-position: 50% 75%, center;
+    }
+    100% 
+    {
+        background-position: 0% 0%, center;
+    }
+}
+#footerSocial
+{
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 5px;
+}
+#footerSocial i
+{
+    font-size: 2.25rem;
+}
+.footerColumn a
+{
+    text-decoration: none;
+    color: white;
+    transition: 0.15s ease;
+}
+.footerColumn a:link, .footerColumn a:active
+{
+    color: white;
+}
+.footerColumn a:hover
+{
+    color: rgba(255, 255, 255, 0.75);
+}
+.footerColumn a:visited 
+{
+    color: white;
+}
+.footerColumnAbout
+{
+    width: 30%;
+    padding: 20px 25px;
+}
+.footerColumnAbout p
+{
+    letter-spacing: 1px;
+    line-height: 25px;
+    text-align: justify;
+}
+.footerFooter
+{
+    font-family: "Pangolin", cursive;
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5));
+    padding: 40px 10px;
+    padding-top: 10px;
+    width: 100vw;
+    margin-left: -30px;
+    margin-bottom: -60px;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+.footerFooter div
+{
+    display: flex;
+}
+.footerFooter p
+{
+    border-right: none;
+}
+.footerFooter a
+{
+    color: rgb(74, 89, 119);
+    text-decoration: none;
+    transition: 0.15s ease;
+}
+.footerFooter a:link, .footerColumn a:active
+{
+    color: rgb(74, 89, 119);
+}
+.footerFooter a:hover
+{
+    color: rgba(74, 89, 119, 0.8);
+}
+.footerFooter a:visited 
+{
+    color: rgb(74, 89, 119);
+}
+.footerFooter span, .footerFooter p
+{
+    border-right: 1px solid rgb(74, 89, 119);
+    padding-right: 50px;
+    padding-left: 50px;
+    color: rgb(74, 89, 119);
+}
+#footerCopyright
+{
+    display: flex;
+    align-items: center;
+    color: rgb(74, 89, 119);
+}
+
+
+#license a
+{
+    color: cornflowerblue;
+}
+#license a:visited
+{
+    color: cornflowerblue;
+}
+
+.custom-alert {
+    position: fixed;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    padding: 8px 20px;
+    padding-bottom: 12px;
+    color: #fff;
+    font-family: Darumadrop One;
+    font-size: 20px;
+    z-index: 1000;
+    box-shadow: 0px 0px 10px black;
+    transition: top 0.4s ease, opacity 0.4s ease;
+    border-top: 4px dashed rgba(0, 0, 0, 0.25);
+    border-bottom: 4px dashed rgba(0, 0, 0, 0.25);
+}
+.custom-alert.show {
+    top: 0;
+}
+.custom-alert.error {
+    background: #e74c3c;
+}
+.custom-alert.success {
+    background: #27ae60;
+}
+
+#goTopBtn 
+{
+    position: fixed;
+    bottom: -200px; 
+    right: 20px;
+    z-index: 100;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: bottom 1s cubic-bezier(0.65, -0.25, 0.35, 1.25);
+}
+#goTopBtn img 
+{
+    width: 120px;
+    height: auto;
+    transition: 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+#goTopBtn img:hover
+{
+    transform: translateY(-15px);
+}
+#goTopBtn.show 
+{
+    bottom: 5px;
+    opacity: 1;
+}

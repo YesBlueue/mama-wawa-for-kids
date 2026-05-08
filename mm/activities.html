@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activities - MaMa WaWa</title>
+    <link rel="stylesheet" href="styles/activities.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Patrick+Hand&family=Potta+One&family=Pangolin&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", () => {
+        let lastScrollY = window.scrollY;
+        const navHead = document.getElementById("navHead");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > lastScrollY && window.scrollY > 100) {
+            navHead.style.top = "-150px";
+            } else {
+            navHead.style.top = "0";
+            }
+            lastScrollY = window.scrollY;
+        });
+        });
+        window.addEventListener('load', () => {
+        AOS.refresh();
+        }); 
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const storyRows = document.querySelectorAll(".storyRow");
+
+            storyRows.forEach(row => {
+                const cards = row.querySelectorAll(".storyCard");
+
+                const storyCategory = row.parentElement;
+                const bubble = storyCategory.nextElementSibling?.querySelector('.bubble');
+                if (!bubble) return;
+                const bullets = bubble.querySelectorAll('a');
+
+                function updateBullets() {
+                    const rowLeft = row.scrollLeft;
+                    const rowRight = row.scrollLeft + row.clientWidth;
+
+                    cards.forEach((card, index) => {
+                        const cardLeft = card.offsetLeft;
+                        const cardRight = card.offsetLeft + card.offsetWidth;
+
+                        const inView = cardRight > rowLeft && cardLeft < rowRight;
+
+                        if (bullets[index]) {
+                            bullets[index].classList.toggle("active", inView);
+                        }
+                    });
+                }
+
+                row.addEventListener("scroll", updateBullets);
+
+                updateBullets();
+            });
+        });
+        
+        document.addEventListener("DOMContentLoaded", () => 
+        {
+            const rows = document.querySelectorAll(".storyRow");
+
+            const observer = new IntersectionObserver(entries => 
+            {
+                entries.forEach(entry => 
+                {
+                    if (entry.isIntersecting)
+                    {
+                        const row = entry.target;
+                        row.scrollTo
+                        ({
+                            left: row.scrollWidth,
+                            behavior: "smooth"
+                        });
+                        setTimeout(() =>
+                        {
+                            row.scrollTo({
+                                left: 0,
+                                behavior: "smooth"
+                            });
+                        }, 1500);
+                        observer.unobserve(row);
+                    }
+                });
+            }, { threshold: 0.3 });
+            rows.forEach(row => observer.observe(row));
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const buttons = document.querySelectorAll('button');
+
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', () => {
+                    const hoverSound = new Audio('assets/audios/select.ogg');
+                    hoverSound.volume = 0.25;
+                    hoverSound.play();
+                });
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+        const signupLink = document.getElementById("navSignup");
+        const isLoggedIn = localStorage.getItem("mamaLoggedIn") === "true";
+        const currentUser = JSON.parse(localStorage.getItem("mamaCurrentUser"));
+
+        if (isLoggedIn && signupLink && currentUser) {
+            signupLink.innerHTML = `<i class="bi bi-person-circle"></i>&nbsp ${currentUser}`;
+            signupLink.href = "account.html";
+        }
+        });
+    </script>
+</head>
+<body>
+    <audio src="assets/audios/background_default.wav" autoplay loop></audio>
+        <header>
+                <img src="assets/mama_wawa_logo.png">
+                <div>
+                    <h1>မမ ဝဝ</h1>
+                    <h2>ကလေးများအတွက် သင်ကြားရေး</h2>
+                </div>
+        </header>
+        <nav id="navHead">
+        <ul>
+            <li><a href="home.html">ပင်မစာမျက်နှာ</a></li>
+            <li><a href="activities.html">ပုံပြင်များ</a></li>
+            <li><a href="games.html">ဂိမ်းများ</a></li>
+            <li><a href="about.html">အကြောင်းအရာ</a></li>
+        </ul>
+        <ul>
+            <li><a href="../en/activities.html" style="text-decoration: underline;">အင်္ဂလိပ်</a></li>
+            <li><a href="login.html" id="navSignup">စာရင်းသွင်းရန်</a></li>
+        </ul>
+        </nav>
+    <div id="wrapper">
+        
+        <!-- Aesop Fables -->
+
+    <div class="storyCategory">
+        <h1 id="directAesop">ကလေးများအတွက် အီစွပ်ပုံပြင်များ</h1>
+        <div class="storyRow">
+            <div class="storyCard" id="card1">
+            <a>
+                <img src="assets/story_tnh.png" onclick="location.href='storyTAH.html'">
+            </a>
+            လိပ်နှင့် ယုန်
+            <p>
+                မျှတသော်လည်း နှေးကွေးသော လိပ်က အမြန်ဆုံး ယုန်နှင့် ပြိုင်ပွဲတွင် အံ့သြဖွယ်အောင်မြင်မှုရရှိသော ရိုးရာပုံပြင်တစ်ပုဒ်။
+            </p>
+            <br>
+            <button id="cardButton" onclick="location.href='storyTAH.html'">အခုဖတ်ပါ!</button>
+            </div>
+
+            <div class="storyCard" id="card2">
+            <a>
+                <img src="assets/story_ttlp.png" onclick="location.href='storyTLp.html'">
+            </a>
+            ဝက်ကလေးသုံးကောင်
+            <br>
+            <p>
+                ဝက်လေးကလေးသုံးကောင်က ချည်၊ တုတ်၊ နှင့် အုတ်ဖြင့် အိမ်ဆောက်ပြီး အတူတကွ မကောင်းတဲ့ ဝံကို ဉာဏ်ဖြင့် ရှောင်ကြဉ်နိုင်တဲ့ ရိုးရာပုံပြင်။
+            </p>
+            <button id="cardButton" onclick="location.href='storyTLP.html'">အခုဖတ်ပါ!</button>
+            </div>
+
+            <div class="storyCard" id="card3">
+            <a>
+                <img src="assets/story_fag.png">
+            </a>
+            မြေခွေးနှင့် စပျစ်သီး
+            <p>
+                မြေခွေးတစ်ကောင်က စပျစ်သီးအချို့ကို ရယူဖို့ ကြိုးစားပြီး နောက်ဆုံးမှာ မရနိုင်တဲ့အရာကို စိတ်မပူဖို့ သင်ယူရတဲ့ ပုံပြင်။
+            </p>
+            <button id="cardButton">အခုဖတ်ပါ!</button>
+            </div>
+
+            <div class="storyCard" id="card4">
+            <a>
+                <img src="assets/story_aag.png">
+            </a>
+            ပုရွက်ဆိတ်နှင့် နှံကောင်
+            <p>
+                ဆောင်းရာသီအတွက် အစားအစာစုဆောင်းနေတဲ့ ပုရွက်ဆိတ်နှင့် စိတ်အေးအေးဖြစ်နေတဲ့ နှံကောင်က ကြိုတင်စီစဉ်မှုအရေးကြီးမှုကို သင်ယူရတဲ့ ပုံပြင်။
+            </p>
+            <button id="cardButton">အခုဖတ်ပါ!</button>
+            </div>
+
+            <div class="storyCard" id="card5">
+            <a>
+                <img src="assets/story_tgg.png">
+            </a>
+            ရွှေဥပေးတဲ့ ငှက်
+            <p>
+                ရွှေဥပေးတဲ့ ငှက်ကို ပိုင်ဆိုင်တဲ့ စိုက်ပျိုးသူတစ်ဦးက မိမိ၏ လောဘကြောင့် အားလုံးကို ဆုံးရှုံးသွားတဲ့ ပုံပြင်။
+            </p>
+            <button id="cardButton">အခုဖတ်ပါ!</button>
+            </div>
+        </div>
+        </div>
+
+        <div class="storyCategory">
+            <div class="bubble">
+                <a href="#card1" id="bub1">⏺</a>
+                <a href="#card2" id="bub2">⏺</a>
+                <a href="#card3" id="bub3">⏺</a>
+                <a href="#card4" id="bub4">⏺</a>
+                <a href="#card5" id="bub5">⏺</a>
+            </div>
+        </div>
+
+        <!-- Adapted Novels -->
+
+        <div class="storyCategory">
+        <h1 id="directNovel">ကလေးများအတွက် ဝတ္ထုအခြေခံ ပုံပြင်များ</h1>
+        <div class="storyRow">
+            <div class="storyCard" id="cardA">
+            <a>
+                <img src="assets/story_af.png" onclick="location.href='storyAF.html'">
+            </a>
+            တိရစ္ဆာန်လယ်ယာ
+            <p>
+                လယ်ယာရှိ တိရစ္ဆာန်များက မိမိတို့လယ်သမားကို ဖယ်ရှားပြီး တရားမျှတသော လူ့အဖွဲ့အစည်းတစ်ခုကို တည်ဆောက်ကြသည်။ 
+                သို့သော် နောက်ဆုံးမှာ ဝက်များက အုပ်ချုပ်မှုကို သိမ်းပိုက်သွားသော ရိုးရာပုံပြင်တစ်ပုဒ်။
+            </p>
+            <button id="cardButton" onclick="location.href='storyAF.html'">အခုဖတ်ပါ!</button>
+            </div>
+
+            <div class="storyCard" id="cardB">
+            <a>
+                <img src="assets/story_pnp.png" onclick="location.href='storyPNP.html'">
+            </a>
+            မာနနှင့် မကျေနပ်မှု
+            <p>
+                အဲလစ်ဇဘက်နှင့် မစ္စတာဒါစီ တို့အကြား မာနကို ကျော်လွှားပြီး တစ်ဦးနှင့်တစ်ဦးကို နားလည်မှုက ပိုအရေးကြီးကြောင်း သင်ယူကြသော ချစ်ခြင်းမေတ္တာပုံပြင်။
+            </p>
+            <button id="cardButton" onclick="location.href='storyPNP.html'">အခုဖတ်ပါ!</button>
+            </div>
+
+            <div class="storyCard" id="cardC">
+            <a>
+                <img src="assets/story_tl.png">
+            </a>
+            လိုရက်စ်
+            <br>
+            <p>
+                သစ်ပင်များအတွက် အသံပြောသော လိုရက်စ်က သဘာဝပတ်ဝန်းကျင်ကို ထိန်းသိမ်းဖို့ အရေးကြီးမှုကို ပြသသော အရောင်စုံပုံပြင်။
+                ရွေးချယ်မှုအသေးစားတစ်ခုက သဘာဝကို ပြန်လည်တိုးတက်စေနိုင်ကြောင်း ပြသသည်။
+            </p>
+            <button id="cardButton">အခုဖတ်ပါ!</button>
+            </div>
+
+            <div class="storyCard" id="cardD">
+            <a>
+                <img src="assets/story_gt.png">
+            </a>
+            ဂါလီဗာ၏ ခရီးသွားမှုများ
+            <p>
+                ဂါလီဗာသည် သေးငယ်သောလူမျိုးများ၊ ရှည်လျားသောမုန်းတီးများနှင့် မာဂျစ်မြို့များကို သွားရောက်ပြီး ကမ္ဘာကို အသစ်အနည်းငယ်ကနေ ကြည့်နိုင်သော ပုံပြင်။
+            </p>
+            <br>
+            <button id="cardButton">အခုဖတ်ပါ!</button>
+            </div>
+
+            <div class="storyCard" id="cardE">
+            <a>
+                <img src="assets/story_rh.png">
+            </a>
+            ရောဘင်ဟုဒ်
+            <p>
+                ရောဘင်ဟုဒ်သည် ဉာဏ်ရှိပြီး သတ္တိရှိသော မဟုတ်သောသူတစ်ဦးဖြစ်ပြီး ချမ်းသာသူများထံမှ ခိုးယူကာ ဆင်းရဲသူများကို ကူညီသော စွန့်စားမှုများအကြောင်း ပုံပြင်။
+            </p>
+            <button id="cardButton">အခုဖတ်ပါ!</button>
+            </div>
+        </div>
+        </div>
+
+        <div class="storyCategory">
+            <div class="bubble">
+                <a href="#cardA" id="bub1">⏺</a>
+                <a href="#cardB" id="bub2">⏺</a>
+                <a href="#cardC" id="bub3">⏺</a>
+                <a href="#cardD" id="bub4">⏺</a>
+                <a href="#cardE" id="bub5">⏺</a>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footerHeader">
+                <div class="footerLogo">
+                    <img src="assets/mama_wawa_logo_outline_white.png">
+                    MaMa WaWa - Learning Platform For Kids
+                </div>
+            </div>
+            <div class="footerContent">
+                <div class="footerColumn">
+                    <h1>Contact Us</h1>
+                    <br>
+                    <span>
+                        <i class="bi bi-buildings"></i>
+                        <a href="https://www.uit.edu.mm/">University of Information Technology</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-geo-alt"></i>
+                        <a href="https://maps.app.goo.gl/aDjdwW8xFMZPv8Zo9">Parami Road, Hlaing Campus, Yangon, Myanmar</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-envelope"></i>
+                        <a href="mailto:thawthawtun@uit.edu.mm">mamawawa.kids@gmail.com</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-telephone"></i>
+                        <a href="tel:+959789766796">+95-9-789766796</a>
+                    </span>
+                </div>
+                <div class="footerColumn">
+                    <h1>Quick Links</h1>
+                    <br>
+                    <span>
+                        <i class="bi bi-house"></i>
+                        <a href="home.html">Home</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-book"></i>
+                        <a href="activities.html#directAesop">Aesop's Fables</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-journals"></i>
+                        <a href="activities.html#directNovel">Novel Adaptations</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-joystick"></i>
+                        <a href="games.html#directBrain">Brain Games</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-dice-5"></i>
+                        <a href="games.html#directNumber">Number Games</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-patch-question"></i>
+                        <a href="games.html#directRiddle">Riddles</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-scissors"></i>
+                        <a href="games.html#directRPS">Rock, Paper, Scissors</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-info-circle"></i>
+                        <a href="about.html">About</a>
+                    </span>
+                </div>
+                <div class="footerColumn">
+                    <h1>Newsletter</h1>
+                    <div class="footerSubscribe">
+                        <input type="email" id="newsEmail" placeholder="Enter Your Email For Updates!">
+                        <button type="submit" onclick="checkNewsEmail()">&nbsp<i class="bi bi-send-fill"></i>&nbsp</button>
+                    </div>
+    <script type="text/javascript">
+        function checkNewsEmail() {
+            const email = document.getElementById("newsEmail").value.trim();
+            const emailRegExp = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+            if (email === "") {
+                showAlert("✉️ Uh-oh! We need your email so the updates can find you!", "error");
+                return false;
+            }
+
+            if (!emailRegExp.test(email)) {
+                showAlert("📧 Hmm… that doesn't look like a valid email!", "error");
+                return false;
+            }
+
+            showAlert("🚀 Yay! Your magic email is flying to us right now!", "success");
+
+            document.getElementById("newsEmail").value = "";
+            return true;
+        }
+
+        function showAlert(message, type = "error") {
+            const existing = document.querySelector(".custom-alert");
+            if (existing) {
+                existing.remove();
+            }
+
+            const alertBar = document.createElement("div");
+            alertBar.className = "custom-alert " + type;
+            alertBar.textContent = message;
+
+            document.body.appendChild(alertBar);
+
+            setTimeout(() => alertBar.classList.add("show"), 50);
+
+            setTimeout(() => {
+                alertBar.classList.remove("show");
+                setTimeout(() => alertBar.remove(), 500);
+            }, 5000);
+        }
+    </script>
+                    <br>
+                    <h1>Follow Us</h1>
+                    <br>
+                    <div id="footerSocial">
+                        <a href=""><i class="bi bi-facebook"></i></a>
+                        <a href=""><i class="bi bi-youtube"></i></a>
+                        <a href=""><i class="bi bi-instagram"></i></a>
+                        <a href=""><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footerColumnAbout">
+                    <h1>About Us</h1>
+                    <br>
+                    <p>
+                        MaMa WaWa is an educational platform developed by students 
+                        of the <b>University of Information Technology</b>, Yangon. It combines 
+                        classic stories, interactive games, and creative activities to 
+                        make learning engaging, safe, and fun for kids.
+                    </p>
+                </div>
+            </div>
+            <br><br><br>
+            <div class="footerFooter">
+                <div>
+                    <span>
+                        <a href="">Privacy Policy</a>
+                    </span>
+                    <span>
+                        <a href="">Terms & Conditions</a>
+                    </span>
+                    <span>
+                        <a href="">FAQ</a>
+                    </span>
+                    <p>
+                        <a href="">Parent's Guide</a>
+                    </p>
+                </div>
+                <div id="footerCopyright">
+                    Copyright © 2025 - University of Information Technology
+                </div>
+            </div>
+            <br><br>
+            <!--
+            <div id="license"><a href="http://www.freepik.com">Background Image Designed By upklyak / Freepik</a></div>
+            -->
+        </footer>
+    </div>
+
+    <button id="muteBtn">
+        <img id="muteIcon" src="assets/voice_on_button.png">
+    </button>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", () => {
+            const backgroundMusic = document.querySelector('audio');
+            const muteBtn = document.getElementById("muteBtn");
+            const muteIcon = document.getElementById("muteIcon");
+
+            let isMuted = false;
+            let fadeTimeout;
+
+            muteBtn.addEventListener("click", () => {
+                isMuted = !isMuted;
+                backgroundMusic.muted = isMuted;
+                muteIcon.src = isMuted 
+                    ? "assets/voice_off_button.png" 
+                    : "assets/voice_on_button.png";
+            });
+
+            function startFadeTimer() {
+                clearTimeout(fadeTimeout);
+                fadeTimeout = setTimeout(() => {
+                    muteBtn.style.opacity = "0.1";
+                }, 3000);
+            }
+
+            muteBtn.addEventListener("mouseenter", () => {
+                muteBtn.style.opacity = "1";
+                clearTimeout(fadeTimeout);
+            });
+
+            muteBtn.addEventListener("mouseleave", () => {
+                startFadeTimer();
+            });
+
+            startFadeTimer();
+        });
+    </script>
+
+    <button id="goTopBtn" title="To The Above!"><img src="assets/phoe_thar_htoo_superman.png"></button>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", () => {
+            const goTopBtn = document.getElementById("goTopBtn");
+
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 500) {
+                    goTopBtn.classList.add("show");
+                } else {
+                    goTopBtn.classList.remove("show");
+                }
+            });
+
+            goTopBtn.addEventListener("click", () => {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                const wooshSuperman = new Audio('assets/audios/woosh.wav');
+                wooshSuperman.play();
+            });
+        });
+    </script>
+</body>
+</html>

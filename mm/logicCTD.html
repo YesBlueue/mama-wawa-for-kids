@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Connect The Dots - Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fffbf0;
+        --panel: #fff;
+        --accent: #ff6f61;
+        --muted: #666;
+      }
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+      .vt323-regular {
+        font-family: "VT323", monospace;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        background-image: url("assets/arcade_background_paper.jpg");
+        background-position: center -80px;
+        background-repeat: no-repeat;
+        background-size: 80%;
+        font-family: VT323;
+        overflow: hidden;
+        z-index: 10;
+        font-size: 25px;
+      }
+
+      .background {
+        position: absolute;
+        top: 50vh;
+        left: 50vw;
+        transform: translate(-50%, -50%);
+        width: 120vw;
+        z-index: 5;
+        pointer-events: none;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 16px;
+        margin-top: 110px;
+      }
+
+      .app {
+        width: 80%;
+        max-width: 980px;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      header {
+        display: flex;
+        justify-content: right;
+        padding: 12px 18px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        margin-bottom: -30px;
+      }
+
+      header h1 {
+        font-size: 18px;
+        margin: 0;
+      }
+
+      header .controls {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      button {
+        background: var(--accent);
+        border: none;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button.secondary {
+        background: #e6e6ea;
+        color: #222;
+      }
+
+      button.ghost {
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+      }
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        font-family: VT323;
+      }
+
+      .main {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        min-height: 480px;
+      }
+
+      .stage {
+        position: relative;
+        background-image: url(image.jpg);
+        padding: 10px;
+        border-radius: "10px";
+        margin-top: -30px;
+      }
+
+      canvas {
+        width: 600px;
+        height: 500px;
+        display: block;
+        border-radius: 8px;
+        background: transparent;
+      }
+
+      .side {
+        padding: 14px;
+        border-left: 1px solid rgba(0, 0, 0, 0.04);
+      }
+
+      .puzzle-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .puzzle-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px;
+        border-radius: 8px;
+        background: linear-gradient(180deg, #fff, #fbfbff);
+        box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.02);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 6px;
+      }
+
+      .footer {
+        padding: 10px;
+        text-align: center;
+        color: #8b8b9a;
+        font-size: 13px;
+      }
+
+      .big-number {
+        font-size: 28px;
+        font-weight: 700;
+      }
+
+      .hint-dot {
+        outline: 3px dashed rgba(255, 111, 97, 0.5);
+        border-radius: 50%;
+      }
+
+      .celebrate {
+        position: absolute;
+        left: 47.3%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        font-weight: 800;
+        color: white;
+        background: linear-gradient(
+          135deg,
+          hsla(226, 46%, 39%, 0.5),
+          hsla(194, 63%, 46%, 0.5)
+        );
+        padding: 20px 30px;
+        border-radius: 16px;
+        z-index: 100;
+        text-align: center;
+        font-size: 24px;
+        animation: bounce 0.8s ease infinite alternate;
+      }
+
+      .current-puzzle {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 8px;
+        font-style: italic;
+      }
+
+      .difficulty-selector {
+        display: flex;
+        gap: 6px;
+        margin: 12px 0 -12px 0;
+      }
+
+      .difficulty-btn {
+        flex: 1;
+        padding: 4px 6px;
+        font-size: 20px;
+        border-radius: 6px;
+        background: #f0f0f5;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        cursor: pointer;
+        font-family: VT323;
+        font-weight: normal;
+      }
+
+      .difficulty-btn.active {
+        background: var(--accent);
+        color: white;
+        font-weight: 600;
+      }
+
+      .level-indicator {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: 600;
+        margin-left: 6px;
+      }
+
+      .level-easy {
+        background: #a3e4b0;
+        color: #1a5c2a;
+      }
+      .level-medium {
+        background: #ffc857;
+        color: #7a4f00;
+      }
+      .level-hard {
+        background: #ff6f61;
+        color: #7a1c13;
+      }
+
+      .timer-container {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+        padding: 8px 12px;
+        background: #f8f8fa;
+        border-radius: 8px;
+      }
+      .timer-label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .timer-display {
+        font-weight: 700;
+        font-size: 16px;
+        color: #333;
+      }
+      .timer-warning {
+        color: #ff6f61;
+        animation: pulse 1s infinite;
+      }
+
+      /* Alert styles */
+      .alert-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+      }
+      .alert-box {
+        background: white;
+        padding: 24px;
+        border-radius: 16px;
+        max-width: 320px;
+        width: 90%;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      .alert-title {
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #ff6f61;
+      }
+      .alert-message {
+        margin-bottom: 20px;
+        color: #555;
+      }
+      #alertButton {
+        font-family: VT323;
+        font-size: 30px;
+      }
+
+      @keyframes bounce {
+        from {
+          transform: translate(-50%, -50%) scale(0.95);
+        }
+        to {
+          transform: translate(-50%, -50%) scale(1.05);
+        }
+      }
+      @keyframes pulse {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.7;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+      @media (max-width: 900px) {
+        .main {
+          grid-template-columns: 1fr;
+        }
+        .side {
+          border-left: none;
+          border-top: 1px solid rgba(0, 0, 0, 0.04);
+        }
+      }
+
+      .toolbar button {
+        font-family: VT323;
+        font-size: 18px;
+        padding: 6px 12px;
+      }
+
+      .exitButton {
+        position: absolute;
+        bottom: 10px;
+        left: 12vw;
+        z-index: 100;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+      }
+      .exitButton img {
+        width: 120px;
+      }
+
+      #muteBtn {
+        position: absolute;
+        bottom: 10px;
+        left: 21vw;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        z-index: 100;
+      }
+      #muteBtn img {
+        z-index: 100;
+        width: 115px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <audio src="assets/audios/background_sign.wav" autoplay loop></audio>
+
+    <img class="background" src="assets/background_logic.png" />
+
+    <div class="app" role="application">
+      <header>
+        <div class="controls">
+          <div class="toolbar">
+            <button id="restart">Restart</button>
+            <button id="next" class="secondary">Next</button>
+            <button id="hint" class="ghost">Hint</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="main">
+        <div class="stage">
+          <div id="celebrate" class="celebrate" style="display: none">
+            Great job!
+          </div>
+          <canvas id="canvas"></canvas>
+        </div>
+
+        <aside class="side">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <div>
+              <div class="big-number" id="progress">0 / 0</div>
+              <div class="meta" id="puzzlename">Choose a puzzle</div>
+              <div class="current-puzzle" id="currentPuzzle"></div>
+            </div>
+            <div style="text-align: right">
+              <label style="font-size: 12px; color: var(--muted)"
+                >Show numbers</label
+              ><br />
+              <input type="checkbox" id="toggleNumbers" />
+            </div>
+          </div>
+
+          <div class="timer-container">
+            <div class="timer-label">Time left:</div>
+            <div class="timer-display" id="timerDisplay">--:--</div>
+          </div>
+
+          <div class="difficulty-selector">
+            <button class="difficulty-btn active" data-level="easy">
+              Easy
+            </button>
+            <button class="difficulty-btn" data-level="medium">Medium</button>
+            <button class="difficulty-btn" data-level="hard">Hard</button>
+          </div>
+
+          <hr
+            style="
+              margin: 12px 0;
+              border: none;
+              border-top: 1px solid rgba(0, 0, 0, 0.04);
+            "
+          />
+
+          <div class="puzzle-list" id="puzzles"></div>
+
+          <hr
+            style="
+              margin: 12px 0;
+              border: none;
+              border-top: 1px solid rgba(0, 0, 0, 0.04);
+            "
+          />
+        </aside>
+      </div>
+    </div>
+
+    <div id="alertOverlay" class="alert-overlay" style="display: none">
+      <div class="alert-box">
+        <div class="alert-title" id="alertTitle">Time's Up!</div>
+        <div class="alert-message" id="alertMessage">
+          You didn't finish in time. Try again!
+        </div>
+        <button id="alertButton">OK</button>
+      </div>
+    </div>
+
+    <script>
+      const rand = (a, b) => a + Math.random() * (b - a);
+
+      const PUZZLES_BY_LEVEL = {
+        easy: [
+          {
+            name: "Simple House",
+            points: [
+              [0.3, 0.7],
+              [0.7, 0.7],
+              [0.7, 0.3],
+              [0.5, 0.1],
+              [0.3, 0.3],
+            ],
+            color: "#6EC6FF",
+            description: "Connect the dots to build a cozy house!",
+          },
+          {
+            name: "Smiling Star",
+            points: [
+              [0.5, 0.1],
+              [0.63, 0.35],
+              [0.9, 0.35],
+              [0.67, 0.55],
+              [0.77, 0.85],
+              [0.5, 0.65],
+              [0.23, 0.85],
+              [0.33, 0.55],
+              [0.1, 0.35],
+              [0.37, 0.35],
+            ],
+            color: "#FFC857",
+            description: "Create a bright, smiling star in the sky!",
+          },
+          {
+            name: "Little Boat",
+            points: [
+              [0.25, 0.6],
+              [0.75, 0.6],
+              [0.65, 0.8],
+              [0.35, 0.8],
+            ],
+            color: "#FF9666",
+            description: "Sail the seas with this little boat!",
+          },
+          {
+            name: "Big Heart",
+            points: [
+              [0.5, 0.25],
+              [0.6, 0.1],
+              [0.75, 0.2],
+              [0.75, 0.4],
+              [0.5, 0.75],
+              [0.25, 0.4],
+              [0.25, 0.2],
+              [0.4, 0.1],
+            ],
+            color: "#FF6F61",
+            description: "Draw a big heart full of love!",
+          },
+        ],
+        medium: [
+          {
+            name: "Dog Face",
+            points: [
+              [0.5, 0.2],
+              [0.65, 0.25],
+              [0.75, 0.35],
+              [0.7, 0.5],
+              [0.6, 0.6],
+              [0.5, 0.65],
+              [0.4, 0.6],
+              [0.3, 0.5],
+              [0.25, 0.35],
+              [0.35, 0.25],
+            ],
+            color: "#A3E4B0",
+            description: "Meet your new furry friend!",
+          },
+          {
+            name: "Cute Heart",
+            points: [
+              [0.5, 0.2],
+              [0.65, 0.1],
+              [0.8, 0.2],
+              [0.8, 0.4],
+              [0.65, 0.55],
+              [0.5, 0.6],
+              [0.35, 0.55],
+              [0.2, 0.4],
+              [0.2, 0.2],
+              [0.35, 0.1],
+            ],
+            color: "#FF6F61",
+            description: "A cute heart with lovely curves!",
+          },
+          {
+            name: "Rocket Ship",
+            points: [
+              [0.5, 0.8],
+              [0.4, 0.65],
+              [0.35, 0.5],
+              [0.4, 0.35],
+              [0.5, 0.2],
+              [0.6, 0.35],
+              [0.65, 0.5],
+              [0.6, 0.65],
+            ],
+            color: "#FF9666",
+            description: "Blast off to space with this rocket!",
+          },
+          {
+            name: "Castle",
+            points: [
+              [0.2, 0.7],
+              [0.2, 0.4],
+              [0.35, 0.4],
+              [0.35, 0.25],
+              [0.45, 0.25],
+              [0.45, 0.4],
+              [0.55, 0.4],
+              [0.55, 0.25],
+              [0.65, 0.25],
+              [0.65, 0.4],
+              [0.8, 0.4],
+              [0.8, 0.7],
+            ],
+            color: "#D9A0F9",
+            description: "Build your very own castle!",
+          },
+        ],
+        hard: [
+          {
+            name: "Butterfly",
+            points: [
+              [0.5, 0.5],
+              [0.6, 0.35],
+              [0.7, 0.4],
+              [0.8, 0.35],
+              [0.75, 0.5],
+              [0.8, 0.65],
+              [0.7, 0.6],
+              [0.6, 0.65],
+              [0.4, 0.65],
+              [0.3, 0.6],
+              [0.2, 0.65],
+              [0.25, 0.5],
+              [0.2, 0.35],
+              [0.3, 0.4],
+              [0.4, 0.35],
+            ],
+            color: "#D9A0F9",
+            description: "A beautiful butterfly with elegant wings!",
+          },
+          {
+            name: "Dolphin",
+            points: [
+              [0.2, 0.5],
+              [0.3, 0.4],
+              [0.4, 0.35],
+              [0.5, 0.35],
+              [0.6, 0.4],
+              [0.7, 0.5],
+              [0.65, 0.6],
+              [0.55, 0.65],
+              [0.45, 0.65],
+              [0.35, 0.6],
+              [0.3, 0.55],
+              [0.25, 0.6],
+              [0.2, 0.55],
+            ],
+            color: "#6EC6FF",
+            description: "Swim with this graceful dolphin!",
+          },
+          {
+            name: "Flower",
+            points: [
+              [0.5, 0.5],
+              [0.45, 0.35],
+              [0.5, 0.3],
+              [0.55, 0.35],
+              [0.65, 0.35],
+              [0.7, 0.4],
+              [0.65, 0.45],
+              [0.7, 0.55],
+              [0.65, 0.6],
+              [0.55, 0.65],
+              [0.5, 0.7],
+              [0.45, 0.65],
+              [0.35, 0.6],
+              [0.3, 0.55],
+              [0.35, 0.45],
+              [0.3, 0.4],
+              [0.35, 0.35],
+            ],
+            color: "#FFC857",
+            description: "A beautiful blooming flower!",
+          },
+          {
+            name: "Dragon",
+            points: [
+              [0.2, 0.5],
+              [0.25, 0.4],
+              [0.35, 0.35],
+              [0.45, 0.4],
+              [0.5, 0.35],
+              [0.55, 0.4],
+              [0.65, 0.35],
+              [0.75, 0.4],
+              [0.8, 0.5],
+              [0.75, 0.6],
+              [0.65, 0.65],
+              [0.55, 0.6],
+              [0.5, 0.65],
+              [0.45, 0.6],
+              [0.35, 0.65],
+              [0.25, 0.6],
+            ],
+            color: "#FF6F61",
+            description: "A mythical dragon awaits!",
+          },
+        ],
+      };
+
+      const DIFFICULTY_SETTINGS = {
+        easy: {
+          dotSize: 24,
+          snapDistance: 60,
+          showHintDuration: 2500,
+          showNumbers: false,
+          dotStyle: "filled",
+          lineWidth: 10,
+          showPreview: true,
+          highlightNext: true,
+          maxPoints: 10,
+          timeLimit: 8,
+        },
+        medium: {
+          dotSize: 18,
+          snapDistance: 35,
+          showHintDuration: 1500,
+          showNumbers: false,
+          dotStyle: "outlined",
+          lineWidth: 6,
+          showPreview: false,
+          highlightNext: false,
+          maxPoints: 12,
+          timeLimit: 15,
+        },
+        hard: {
+          dotSize: 14,
+          snapDistance: 20,
+          showHintDuration: 800,
+          showNumbers: false,
+          dotStyle: "minimal",
+          lineWidth: 4,
+          showPreview: false,
+          highlightNext: false,
+          maxPoints: 16,
+          timeLimit: 20,
+        },
+      };
+
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+      let cw = 0,
+        ch = 0,
+        scale = 1;
+
+      let state = {
+        puzzleIndex: 0,
+        dots: [],
+        nextIndex: 0,
+        lines: [],
+        showNumbers: false,
+        isDrawing: false,
+        lastPos: null,
+        difficulty: "easy",
+        settings: DIFFICULTY_SETTINGS.easy,
+        timer: null,
+        timeLeft: 0,
+        timerRunning: false,
+      };
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        cw = Math.floor(rect.width);
+        ch = Math.floor(window.innerHeight * 0.64);
+        canvas.width = cw * devicePixelRatio;
+        canvas.height = ch * devicePixelRatio;
+        canvas.style.height = ch + "px";
+        canvas.style.width = rect.width + "px";
+        ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+        draw();
+      }
+      window.addEventListener("resize", resize);
+
+      function setDifficulty(level) {
+        state.difficulty = level;
+        state.settings = DIFFICULTY_SETTINGS[level];
+        state.showNumbers = state.settings.showNumbers;
+        document.getElementById("toggleNumbers").checked = state.showNumbers;
+
+        // Update UI
+        document.querySelectorAll(".difficulty-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.level === level);
+        });
+
+        // Update puzzle list and load first puzzle of new difficulty
+        renderPuzzleList();
+        loadPuzzle(0);
+      }
+
+      function loadPuzzle(index) {
+        stopTimer();
+
+        const puzzles = PUZZLES_BY_LEVEL[state.difficulty];
+        const p = puzzles[index % puzzles.length];
+        state.puzzleIndex = index % puzzles.length;
+
+        const baseSize = state.settings.dotSize;
+
+        state.dots = p.points.map((pt, i) => ({
+          x: pt[0],
+          y: pt[1],
+          r: baseSize,
+          connected: false,
+          i: i,
+        }));
+
+        state.nextIndex = 0;
+        state.lines = [];
+        document.getElementById("puzzlename").innerHTML = `${
+          p.name
+        } <span class="level-indicator level-${
+          state.difficulty
+        }">${state.difficulty.toUpperCase()}</span>`;
+        document.getElementById("currentPuzzle").textContent = p.description;
+        document.getElementById(
+          "progress"
+        ).textContent = `${state.nextIndex} / ${state.dots.length}`;
+
+        startTimer();
+
+        draw();
+      }
+
+      function toCanvas(pt) {
+        return { x: pt.x * cw, y: pt.y * ch };
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, cw, ch);
+        const puzzles = PUZZLES_BY_LEVEL[state.difficulty];
+        const p = puzzles[state.puzzleIndex];
+
+        if (state.difficulty === "easy") {
+          ctx.save();
+          ctx.globalAlpha = 0.08;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          state.dots.forEach((d, i) => {
+            const c = toCanvas(d);
+            if (i === 0) ctx.moveTo(c.x, c.y);
+            else ctx.lineTo(c.x, c.y);
+          });
+          const firstDot = toCanvas(state.dots[0]);
+          ctx.lineTo(firstDot.x, firstDot.y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = state.settings.lineWidth;
+        ctx.strokeStyle = state.difficulty === "hard" ? "#555" : "#333";
+        ctx.globalAlpha = 0.85;
+        for (const L of state.lines) {
+          ctx.beginPath();
+          ctx.moveTo(L[0].x * cw, L[0].y * ch);
+          ctx.lineTo(L[1].x * cw, L[1].y * ch);
+          ctx.stroke();
+        }
+
+        if (state.isDrawing && state.lastPos && state.nextIndex > 0) {
+          const from = toCanvas(state.dots[state.nextIndex - 1]);
+          ctx.beginPath();
+          ctx.moveTo(from.x, from.y);
+          ctx.lineTo(state.lastPos.x, state.lastPos.y);
+          ctx.stroke();
+        }
+
+        for (let i = 0; i < state.dots.length; i++) {
+          const d = state.dots[i];
+          const c = toCanvas(d);
+          const radius = d.r;
+
+          switch (state.settings.dotStyle) {
+            case "filled":
+              ctx.beginPath();
+              ctx.fillStyle = i < state.nextIndex ? p.color : "#fff";
+              ctx.strokeStyle = p.color;
+              ctx.lineWidth = 4;
+              ctx.arc(c.x, c.y, radius, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+              break;
+
+            case "outlined":
+              ctx.beginPath();
+              ctx.fillStyle = "#fff";
+              ctx.strokeStyle = i < state.nextIndex ? p.color : "#999";
+              ctx.lineWidth = 3;
+              ctx.arc(c.x, c.y, radius, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+              break;
+
+            case "minimal":
+              ctx.beginPath();
+              ctx.fillStyle = i < state.nextIndex ? p.color : "#777";
+              ctx.arc(c.x, c.y, radius, 0, Math.PI * 2);
+              ctx.fill();
+              break;
+          }
+
+          if (i === state.nextIndex && state.settings.highlightNext) {
+            ctx.beginPath();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = "rgba(255,111,97,0.9)";
+            ctx.arc(c.x, c.y, radius + 8, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          if (state.showNumbers) {
+            ctx.fillStyle = state.difficulty === "hard" ? "#555" : "#333";
+            ctx.font = `bold ${
+              state.difficulty === "hard" ? "10px" : "14px"
+            } Inter, Arial`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(String(i + 1), c.x, c.y);
+          }
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+
+        state.timeLeft = state.settings.timeLimit;
+        updateTimerDisplay();
+
+        state.timerRunning = true;
+        state.timer = setInterval(() => {
+          state.timeLeft--;
+          updateTimerDisplay();
+
+          const timerDisplay = document.getElementById("timerDisplay");
+          if (state.timeLeft <= 5) {
+            timerDisplay.classList.add("timer-warning");
+          }
+
+          if (state.timeLeft <= 0) {
+            timeUp();
+          }
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (state.timer) {
+          clearInterval(state.timer);
+          state.timer = null;
+        }
+        state.timerRunning = false;
+        document
+          .getElementById("timerDisplay")
+          .classList.remove("timer-warning");
+      }
+
+      function updateTimerDisplay() {
+        const minutes = Math.floor(state.timeLeft / 60);
+        const seconds = state.timeLeft % 60;
+        const display = `${minutes.toString().padStart(2, "0")}:${seconds
+          .toString()
+          .padStart(2, "0")}`;
+        document.getElementById("timerDisplay").textContent = display;
+      }
+
+      function timeUp() {
+        stopTimer();
+
+        if (state.nextIndex < state.dots.length) {
+          showAlert("Time's Up!", "You didn't finish in time. Try again!");
+        }
+      }
+
+      function showAlert(title, message) {
+        document.getElementById("alertTitle").textContent = title;
+        document.getElementById("alertMessage").textContent = message;
+        document.getElementById("alertOverlay").style.display = "flex";
+      }
+
+      function hideAlert() {
+        document.getElementById("alertOverlay").style.display = "none";
+        loadPuzzle(state.puzzleIndex);
+      }
+
+      function getPointerPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        let clientX, clientY;
+        if (e.touches && e.touches[0]) {
+          clientX = e.touches[0].clientX;
+          clientY = e.touches[0].clientY;
+        } else {
+          clientX = e.clientX;
+          clientY = e.clientY;
+        }
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function findNearestDot(pos) {
+        const threshold = state.settings.snapDistance;
+        for (let i = 0; i < state.dots.length; i++) {
+          const d = toCanvas(state.dots[i]);
+          const dx = d.x - pos.x;
+          const dy = d.y - pos.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist <= threshold) return i;
+        }
+        return -1;
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        const pos = getPointerPos(e);
+        const idx = findNearestDot(pos);
+        if (idx === state.nextIndex) {
+          state.isDrawing = true;
+          state.lastPos = pos;
+        } else if (idx === state.nextIndex - 1) {
+          state.isDrawing = true;
+          state.lastPos = pos;
+        } else {
+          animatePulseAt(pos);
+        }
+      }
+      function moveDraw(e) {
+        if (!state.isDrawing) return;
+        const pos = getPointerPos(e);
+        state.lastPos = pos;
+        draw();
+      }
+      function endDraw(e) {
+        if (!state.isDrawing) return;
+        state.isDrawing = false;
+        const pos = getPointerPos(e);
+        const idx = findNearestDot(pos);
+        if (idx === state.nextIndex) {
+          if (state.nextIndex > 0) {
+            state.lines.push([
+              state.dots[state.nextIndex - 1],
+              state.dots[state.nextIndex],
+            ]);
+          }
+          state.nextIndex++;
+          document.getElementById(
+            "progress"
+          ).textContent = `${state.nextIndex} / ${state.dots.length}`;
+          playClickTone();
+
+          if (state.nextIndex >= state.dots.length) {
+            state.lines.push([
+              state.dots[state.dots.length - 1],
+              state.dots[0],
+            ]);
+            stopTimer();
+            triggerCelebrate();
+          }
+        } else {
+          playBuzz();
+        }
+        state.lastPos = null;
+        draw();
+      }
+
+      canvas.addEventListener("pointerdown", startDraw);
+      canvas.addEventListener("pointermove", moveDraw);
+      canvas.addEventListener("pointerup", endDraw);
+      canvas.addEventListener("pointerleave", endDraw);
+
+      canvas.addEventListener(
+        "touchstart",
+        (e) => {
+          startDraw(e);
+        },
+        { passive: false }
+      );
+      canvas.addEventListener(
+        "touchmove",
+        (e) => {
+          moveDraw(e);
+        },
+        { passive: false }
+      );
+      canvas.addEventListener(
+        "touchend",
+        (e) => {
+          endDraw(e);
+        },
+        { passive: false }
+      );
+
+      function animatePulseAt(pos) {
+        const start = performance.now();
+        const dur = 420;
+        function frame(t) {
+          const p = (t - start) / dur;
+          if (p > 1) return;
+          draw();
+          ctx.beginPath();
+          ctx.arc(
+            pos.x,
+            pos.y,
+            12 + Math.sin(p * Math.PI) * 24,
+            0,
+            Math.PI * 2
+          );
+          ctx.strokeStyle = `rgba(255,111,97,${1 - p})`;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      document.getElementById("restart").addEventListener("click", () => {
+        loadPuzzle(state.puzzleIndex);
+        hideCelebrate();
+      });
+      document.getElementById("next").addEventListener("click", () => {
+        loadPuzzle(state.puzzleIndex + 1);
+        hideCelebrate();
+      });
+      document.getElementById("hint").addEventListener("click", () => {
+        showHint();
+      });
+      document
+        .getElementById("toggleNumbers")
+        .addEventListener("change", (e) => {
+          state.showNumbers = e.target.checked;
+          draw();
+        });
+      document
+        .getElementById("alertButton")
+        .addEventListener("click", hideAlert);
+
+      document.querySelectorAll(".difficulty-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setDifficulty(btn.dataset.level));
+      });
+
+      function showHint() {
+        const idx = state.nextIndex;
+        if (idx >= state.dots.length) return;
+        const d = toCanvas(state.dots[idx]);
+
+        const start = performance.now();
+        const dur = state.settings.showHintDuration;
+        function frame(t) {
+          const p = (t - start) / dur;
+          if (p > 1) {
+            draw();
+            return;
+          }
+          draw();
+          ctx.beginPath();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = `rgba(255,111,97,${1 - p})`;
+          ctx.arc(d.x, d.y, 30 + Math.sin(p * Math.PI) * 8, 0, Math.PI * 2);
+          ctx.stroke();
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      function triggerCelebrate() {
+        const el = document.getElementById("celebrate");
+        el.style.display = "block";
+        startConfetti();
+        playWinJingle();
+
+        setTimeout(() => {
+          hideCelebrate();
+        }, 3000);
+      }
+      function hideCelebrate() {
+        document.getElementById("celebrate").style.display = "none";
+      }
+
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      function playTone(freq, length = 0.12) {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "sine";
+        o.frequency.value = freq;
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.01);
+        o.start();
+        g.gain.exponentialRampToValueAtTime(
+          0.0001,
+          audioCtx.currentTime + length
+        );
+        o.stop(audioCtx.currentTime + length + 0.02);
+      }
+      function playClickTone() {
+        playTone(880, 0.08);
+      }
+      function playBuzz() {
+        playTone(220, 0.18);
+      }
+      function playWinJingle() {
+        playTone(660, 0.12);
+        setTimeout(() => playTone(880, 0.12), 120);
+        setTimeout(() => playTone(1100, 0.14), 260);
+      }
+
+      let confettiParticles = [];
+      function startConfetti() {
+        confettiParticles = [];
+        for (let i = 0; i < 80; i++) {
+          confettiParticles.push({
+            x: rand(0, cw),
+            y: -10,
+            vx: rand(-1.5, 1.5),
+            vy: rand(1, 4),
+            r: rand(4, 8),
+            rot: rand(0, Math.PI * 2),
+            color: `hsl(${rand(0, 360)},70%,60%)`,
+          });
+        }
+        const start = performance.now();
+        function frame(t) {
+          for (const p of confettiParticles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.05;
+            p.rot += 0.1;
+          }
+          draw();
+          for (const p of confettiParticles) {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.6);
+            ctx.restore();
+          }
+          confettiParticles = confettiParticles.filter((p) => p.y < ch + 40);
+          if (confettiParticles.length > 0) requestAnimationFrame(frame);
+          else hideCelebrate();
+        }
+        requestAnimationFrame(frame);
+      }
+
+      const puzzlesEl = document.getElementById("puzzles");
+      function renderPuzzleList() {
+        puzzlesEl.innerHTML = "";
+        const puzzles = PUZZLES_BY_LEVEL[state.difficulty];
+        puzzles.forEach((pz, idx) => {
+          const item = document.createElement("div");
+          item.className = "puzzle-item";
+          item.innerHTML = `<div style="font-weight:700">${pz.name}</div><div><button class="ghost" data-idx="${idx}">Play</button></div>`;
+          puzzlesEl.appendChild(item);
+        });
+        puzzlesEl.querySelectorAll("button").forEach((btn) =>
+          btn.addEventListener("click", (e) => {
+            loadPuzzle(Number(btn.dataset.idx));
+            hideCelebrate();
+          })
+        );
+      }
+
+      renderPuzzleList();
+      setDifficulty("easy");
+      resize();
+
+      window.addEventListener("load", resize);
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") loadPuzzle(state.puzzleIndex + 1);
+        if (e.key === "r") loadPuzzle(state.puzzleIndex);
+      });
+    </script>
+
+    <button class="exitButton" onclick="location.href='games.html'">
+      <img src="assets/web_back_button_arcade.png" />
+    </button>
+    <button id="muteBtn">
+      <img id="muteIcon" src="assets/voice_on_button_arcade.png" />
+    </button>
+
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", () => {
+        const backgroundMusic = document.querySelector("audio");
+        const muteBtn = document.getElementById("muteBtn");
+        const muteIcon = document.getElementById("muteIcon");
+
+        let isMuted = false;
+        let fadeTimeout;
+
+        muteBtn.addEventListener("click", () => {
+          isMuted = !isMuted;
+          backgroundMusic.muted = isMuted;
+          muteIcon.src = isMuted
+            ? "assets/voice_off_button_arcade.png"
+            : "assets/voice_on_button_arcade.png";
+        });
+      });
+      document.addEventListener("DOMContentLoaded", () => {
+        const buttons = document.querySelectorAll("button");
+
+        buttons.forEach((button) => {
+          button.addEventListener("mouseenter", () => {
+            const hoverSound = new Audio("assets/audios/select.ogg");
+            hoverSound.volume = 0.25;
+            hoverSound.play();
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Memory Match - Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <style>
+    .vt323-regular {
+      font-family: "VT323", monospace;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-image: url("assets/arcade_background.jpg");
+      background-position: center 80px;
+      background-repeat: no-repeat;
+      background-size: 75%;
+      font-family: VT323;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .background {
+      position: absolute;
+      top: 50vh;
+      left: 50vw;
+      transform: translate(-50%, -50%);
+      width: 120vw;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .content-wrapper {
+      margin-top: 120px;
+      z-index: 10
+    }
+
+    body > .content-wrapper {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      color: white;
+      text-shadow: 0 0 10px rgba(0,0,0,0.4);
+      font-size: 40px;
+    }
+
+    .slide { display: none; }
+    .active { display: block; }
+
+    .level-btn {
+      font-family: VT323;
+      display: inline-block;
+      margin: 30px;
+      padding: 12px 28px;
+      font-size: 30px;
+      border-radius: 8px;
+      border: 2px solid #fff;
+      color: #fff;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .level-btn:nth-of-type(1)
+    {
+      background: rgba(40, 255, 33, 0.4);
+    }
+    .level-btn:nth-of-type(2)
+    {
+      background: rgba(255, 196, 0, 0.4);
+    }
+    .level-btn:nth-of-type(3)
+    {
+      background: rgba(255, 0, 0, 0.4);
+    }
+
+    .level-btn:hover {
+      background: #fff;
+      color: #3066be;
+    }
+
+    #game-board {
+      display: grid;
+      gap: 15px;
+      justify-content: center;
+      margin: 30px auto;
+    }
+
+    .card {
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.2);
+      color: transparent;
+      font-size: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 10px;
+      user-select: none;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .card.flipped {
+      background: rgba(255, 255, 255, 0.8);
+      color: #222;
+    }
+
+    .card.matched {
+      background: #50c878;
+      color: #222;
+      cursor: default;
+    }
+
+    #back-btn, .win-btn {
+      font-family: VT323;
+      margin-top: 18px;
+      margin-right: 10px;
+      padding: 10px 24px;
+      font-size: 30px;
+      border-radius: 6px;
+      border: 1px solid #fff;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    #back-btn:hover, .win-btn:hover {
+      background: #fff;
+      color: #3066be;
+    }
+
+    .exitButton img
+    {
+      position: absolute;
+      bottom: 10px;
+      left: 12vw;
+      z-index: 100;
+      width: 120px;
+      cursor: pointer;
+    }
+    #muteBtn 
+    {
+      position: absolute;
+      bottom: 10px;
+      left: 21vw;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      z-index: 100;
+    }
+    #muteBtn img 
+    {
+      z-index: 100;
+      width: 115px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <audio src="assets/audios/background_sign.wav" autoplay loop></audio>
+
+  <img class="background" src="assets/background_logic.png">
+
+  <div class="content-wrapper">
+    <div class="slide active" id="slide1">
+        <h1>Memory Match</h1>
+      <h2>Select Level</h2>
+      <button class="level-btn" onclick="startGame(1)">Easy</button>
+      <button class="level-btn" onclick="startGame(2)">Medium</button>
+      <button class="level-btn" onclick="startGame(3)">Hard</button>
+    </div>
+
+    <div class="slide" id="slide2">
+      <h2 id="level-title"></h2>
+      <div id="game-board"></div>
+      <button id="back-btn" onclick="goToSlide(1)">Back</button>
+    </div>
+
+    <div class="slide" id="slide3">
+      <h1>You Won!</h1>
+      <p id="win-message"></p>
+      <div id="win-buttons"></div>
+    </div>
+  </div>
+
+  <script>
+    const levelData = {
+      1: {
+        name: "Easy",
+        emojis: ["🍎","🍎","🍌","🍌"],
+        gridCols: 2
+      },
+      2: {
+        name: "Medium",
+        emojis: ["🚗","🚗","🚙","🚙","🚚","🚚","🚒","🚒"],
+        gridCols: 4
+      },
+      3: {
+        name: "Hard",
+        emojis: [
+          "🐶","🐶","🐱","🐱","🦊","🦊","🐼","🐼",
+          "🐰","🐰","🐻","🐻","🐮","🐮","🦁","🦁"
+        ],
+        gridCols: 8 
+      }
+    };
+
+    function goToSlide(n) {
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById("slide" + i).classList.remove("active");
+      }
+      document.getElementById("slide" + n).classList.add("active");
+      if (n === 1) resetGameVars();
+
+      document.body.style.backgroundImage = "url('assets/arcade_background.jpg')";
+      document.body.style.marginTop = '0px';
+    }
+
+    function shuffle(array) {
+      let currentIndex = array.length, randomIndex;
+      while (currentIndex !== 0) {
+        randomIndex = Math.floor(Math.random() * currentIndex);
+        currentIndex--;
+        [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+      }
+      return array;
+    }
+
+    let shuffled = [], flippedCards = [], matchedCards = 0, currentLevel = 1;
+    let board = null, levelTitle = null, winMessage = null, winButtons = null;
+
+    window.onload = function () {
+      board = document.getElementById("game-board");
+      levelTitle = document.getElementById("level-title");
+      winMessage = document.getElementById("win-message");
+      winButtons = document.getElementById("win-buttons");
+    };
+
+    function resetGameVars() {
+      shuffled = [];
+      flippedCards = [];
+      matchedCards = 0;
+      board.innerHTML = "";
+      levelTitle.textContent = "";
+      winMessage.textContent = "";
+      winButtons.innerHTML = "";
+    }
+
+    function startGame(level) {
+      resetGameVars();
+      currentLevel = level;
+      const { name, emojis, gridCols } = levelData[level];
+      shuffled = shuffle([...emojis]);
+      board.style.gridTemplateColumns = `repeat(${gridCols}, 80px)`;
+      levelTitle.textContent = `Level: ${name}`;
+      shuffled.forEach((emoji, i) => {
+        const card = document.createElement('div');
+        card.classList.add('card');
+        card.dataset.index = i;
+        card.addEventListener('click', flipCard);
+        board.appendChild(card);
+      });
+      goToSlide(2);
+
+      document.body.style.backgroundImage = `url('${levelBackgrounds[level]}')`;
+      document.body.style.marginTop = '35px';
+    }
+
+    function flipCard(e) {
+      const card = e.target;
+      const idx = card.dataset.index;
+      if (card.classList.contains('flipped') || card.classList.contains('matched')) return;
+      if (flippedCards.length === 2) return;
+
+      card.classList.add('flipped');
+      card.textContent = shuffled[idx];
+      flippedCards.push(card);
+
+      if (flippedCards.length === 2) {
+        checkMatch();
+      }
+    }
+
+    function checkMatch() {
+      const [card1, card2] = flippedCards;
+      const idx1 = card1.dataset.index;
+      const idx2 = card2.dataset.index;
+
+      if (shuffled[idx1] === shuffled[idx2]) {
+        card1.classList.add('matched');
+        card2.classList.add('matched');
+        matchedCards += 2;
+        flippedCards = [];
+        if (matchedCards === shuffled.length) {
+          setTimeout(() => {
+          winMessage.textContent = `You completed Level ${levelData[currentLevel].name}!`;
+          showWinButtons(currentLevel);
+          goToSlide(3);
+          }, 1000);
+          const winSound = new Audio('assets/audios/arcade_win.wav');
+          winSound.play();
+        }
+      } else {
+        setTimeout(() => {
+          card1.classList.remove('flipped');
+          card2.classList.remove('flipped');
+          card1.textContent = '';
+          card2.textContent = '';
+          flippedCards = [];
+        }, 800);
+        const buzzSound = new Audio('assets/audios/arcade_lose.mp3');
+        buzzSound.play();
+      }
+
+
+    }
+
+    function showWinButtons(level) {
+      winButtons.innerHTML = "";
+      const playAgainBtn = document.createElement("button");
+      playAgainBtn.className = "win-btn";
+      playAgainBtn.textContent = "Play Again";
+      playAgainBtn.onclick = function () {
+        startGame(level);
+      };
+      winButtons.appendChild(playAgainBtn);
+
+      if (level < 3) {
+        const nextLevelBtn = document.createElement("button");
+        nextLevelBtn.className = "win-btn";
+        nextLevelBtn.textContent = "Next Level";
+        nextLevelBtn.onclick = function () {
+          startGame(level + 1);
+        };
+        winButtons.appendChild(nextLevelBtn);
+      }
+    }
+
+    const levelBackgrounds = {
+      1: "assets/arcade_background_1.jpg",
+      2: "assets/arcade_background_2.png",
+      3: "assets/arcade_background_3.png"
+    };
+  </script>
+
+  <button class="exitButton" onclick="location.href='games.html'"><img src="assets/web_back_button_arcade.png"></button>
+  <button id="muteBtn">
+      <img id="muteIcon" src="assets/voice_on_button_arcade.png">
+  </button>
+  <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", () => {
+          const backgroundMusic = document.querySelector('audio');
+          const muteBtn = document.getElementById("muteBtn");
+          const muteIcon = document.getElementById("muteIcon");
+
+          let isMuted = false;
+          let fadeTimeout;
+
+          muteBtn.addEventListener("click", () => {
+              isMuted = !isMuted;
+              backgroundMusic.muted = isMuted;
+              muteIcon.src = isMuted 
+                  ? "assets/voice_off_button_arcade.png" 
+                  : "assets/voice_on_button_arcade.png";
+          });
+      });
+      document.addEventListener("DOMContentLoaded", () => {
+          const buttons = document.querySelectorAll('button');
+
+          buttons.forEach(button => {
+              button.addEventListener('mouseenter', () => {
+                  const hoverSound = new Audio('assets/audios/select.ogg');
+                  hoverSound.volume = 0.25;
+                  hoverSound.play();
+              });
+          });
+      });
+  </script>
+</body>
+</html>

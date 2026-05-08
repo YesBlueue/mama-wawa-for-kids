@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Old MacDonald Had A Farm - Music</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/music.css" />
+  </head>
+  <body>
+    <div id="buttons">
+      <img
+        src="assets/power_button.png"
+        onclick="location.href='activities.html'"
+      />
+      <img id="pauseButton" src="assets/pause_button.png" />
+    </div>
+
+    <img class="background" src="assets/music_television.png" />
+
+    <iframe
+      width="560"
+      height="315"
+      src="https://www.youtube.com/embed/RobT920n0qA?enablejsapi=1&si=GQgdIAues_wXhBG7"
+      title="YouTube video player"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+
+    <div id="dimScreen"></div>
+
+    <script src="javascript/music.js"></script>
+  </body>
+</html>

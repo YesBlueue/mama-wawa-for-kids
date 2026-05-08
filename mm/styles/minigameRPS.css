@@ -1,0 +1,266 @@
+.darumadrop-one-regular 
+{
+    font-family: "Darumadrop One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+.patrick-hand-regular 
+{
+    font-family: "Patrick Hand", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+.potta-one-regular 
+{
+    font-family: "Potta One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+.pangolin-regular 
+{
+  font-family: "Pangolin", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+.rubik-spray-paint-regular 
+{
+  font-family: "Rubik Spray Paint", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+* 
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+#wrapper
+{
+    background-color: #603c31;
+    height: 100vh;
+}
+#container
+{
+    background-color: rgb(255, 237, 178);
+    border: 8px dashed rgb(219, 177, 114);
+    border-top-style: none;
+    border-bottom-style: none;
+    width: 80vw;
+    height: 100vh;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0px 0px 10px black;
+    padding: 2vh;
+}
+h1
+{
+    text-align: center;
+    font-family: Darumadrop One;
+    color: rgb(54, 38, 38);
+    font-size: 80px;
+    text-shadow: -5px 0px 0px rgb(54, 38, 38), 5px 0px 0px rgb(54, 38, 38), 0px -5px 0px rgb(54, 38, 38), 0px 5px 0px rgb(54, 38, 38);
+}
+#rockHead
+{
+    color: rgb(204, 41, 41);
+}
+#paperHead
+{
+    color: rgb(237, 162, 23);
+}
+#scissorsHead
+{
+    color: rgb(51, 171, 0);
+}
+.choices button
+{
+    justify-content: center;
+    min-width: 150px;
+    min-height: 150px;
+    font-size: 5rem;
+    margin: 30px 10px 10px 10px;
+    padding: 10px;
+    text-shadow: -7px 0px 0px #603c31, 7px 0px 0px #603c31, 0px -7px 0px #603c31, 0px 7px 0px #603c31;
+    border-style: none;
+    border-radius: 80px;
+    background-color: rgb(219, 177, 114);
+    padding-bottom: 15px;
+    padding-top: 5px;
+    transition: 0.1s ease-out;
+    cursor: pointer;
+}
+.choices button:hover
+{
+    background-color: #603c31; 
+    transform: scale(0.925);
+}
+#display
+{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    font-family: Darumadrop One;
+    font-size: 45px;
+    color: #603c31;
+}
+#playerScoreDisplay, #computerScoreDisplay
+{
+    color: rgb(237, 162, 23);
+    text-shadow: -3px 0px 0px #603c31, 3px 0px 0px #603c31, 0px -3px 0px #603c31, 0px 3px 0px #603c31;
+}
+.greenText
+{
+    color: rgb(51, 171, 0);
+    text-shadow: -3px 0px 0px rgb(54, 38, 38), 3px 0px 0px rgb(54, 38, 38), 0px -3px 0px rgb(54, 38, 38), 0px 3px 0px rgb(54, 38, 38);
+}
+.redText
+{
+    color: rgb(204, 41, 41);
+    text-shadow: -3px 0px 0px rgb(54, 38, 38), 3px 0px 0px rgb(54, 38, 38), 0px -3px 0px rgb(54, 38, 38), 0px 3px 0px rgb(54, 38, 38);
+}
+.handDisplay
+{
+    margin-top: 8vh;
+    margin-bottom: 1vh;
+    border:10px dashed rgb(219, 177, 114);
+    font-size: 28vh;
+    height: 35vh;
+    line-height: 1.2;
+    cursor: default;
+    border-radius: 500px;
+}
+.handDisplay #handYou
+{
+    display: inline-block;
+    transform: rotate(-100deg);
+    margin-left: 8vh;
+}
+.handDisplay #handMaMa
+{
+    display: inline-block;
+    transform: scaleX(-1) rotate(-100deg);
+    margin-right: 8vh;
+}
+.handDisplay.wiggle #handYou
+{
+    animation: wiggleYou 0.6s ease-in-out 3;
+}
+.handDisplay.wiggle #handMaMa
+{
+    animation: wiggleMaMa 0.6s ease-in-out 3;
+
+}
+@keyframes wiggleYou {
+    0% 
+    {
+        transform: rotate(-100deg); 
+    }
+    25% 
+    { 
+        transform: rotate(-80deg);
+    }
+    50% 
+    { 
+        transform: rotate(-120deg); 
+    }
+    75% 
+    { 
+        transform: rotate(-80deg); 
+    }
+    100% 
+    {
+        transform: rotate(-100deg);
+    }
+}
+@keyframes wiggleMaMa {
+    0%   
+    { 
+        transform: scaleX(-1) rotate(-100deg); 
+    }
+    25%  
+    { 
+        transform: scaleX(-1) rotate(-80deg); 
+    }
+    50%  
+    { 
+        transform: scaleX(-1) rotate(-120deg); 
+    }
+    75%  
+    { 
+        transform: scaleX(-1) rotate(-80deg); 
+    }
+    100% 
+    {
+        transform: scaleX(-1) rotate(-100deg); 
+    }
+}
+#personMaMa {
+    width: 18vh;
+    height: 18vh;
+    position: absolute;
+    top: 22vh;
+    left: 43vh;
+    border-radius: 250px;
+    background-color: rgb(219, 177, 114);
+    padding: 1vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#personMaMa img
+{
+    width: 15vh;
+    transform: translateX(2px);
+}
+.backButtonWrapper {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  width: 4.5vw;
+  height: auto;
+}
+#buttonBack, #buttonBackOpen 
+{
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  width: 100%;
+  transition: opacity 0.1s ease;
+}
+#buttonBackOpen 
+{
+    opacity: 0;
+}
+.backButtonWrapper:hover #buttonBack 
+{
+    opacity: 0;
+}
+.backButtonWrapper:hover #buttonBackOpen 
+{
+    opacity: 1;
+}
+
+#muteBtn 
+{
+    position: absolute;
+    bottom: 10px;
+    right: 23px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 100;
+    transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+#muteBtn:hover
+{
+    transform: translateY(-7px);
+}
+#muteBtn img 
+{
+    z-index: 100;
+    width: 115px;
+    cursor: pointer;
+}

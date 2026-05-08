@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - MaMa WaWa</title>
+    <link rel="stylesheet" href="styles/about.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Patrick+Hand&family=Potta+One&family=Pangolin&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", () => {
+        let lastScrollY = window.scrollY;
+        const navHead = document.getElementById("navHead");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > lastScrollY && window.scrollY > 100) {
+            navHead.style.top = "-150px";
+            } else {
+            navHead.style.top = "0";
+            }
+            lastScrollY = window.scrollY;
+        });
+        });
+        window.addEventListener('load', () => {
+        AOS.refresh();
+        });
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            const buttons = document.querySelectorAll('button');
+
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', () => {
+                    const hoverSound = new Audio('assets/audios/select.ogg');
+                    hoverSound.volume = 0.25;
+                    hoverSound.play();
+                });
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+        const signupLink = document.getElementById("navSignup");
+        const isLoggedIn = localStorage.getItem("mamaLoggedIn") === "true";
+        const currentUser = JSON.parse(localStorage.getItem("mamaCurrentUser"));
+
+        if (isLoggedIn && signupLink && currentUser) {
+            signupLink.innerHTML = `<i class="bi bi-person-circle"></i>&nbsp ${currentUser}`;
+            signupLink.href = "account.html";
+        }
+        });
+    </script>
+</head>
+<body>
+        <header>
+                <img src="assets/mama_wawa_logo.png">
+                <div>
+                    <h1>မမ ဝဝ</h1>
+                    <h2>ကလေးများအတွက် သင်ကြားရေး</h2>
+                </div>
+        </header>
+        <nav id="navHead">
+        <ul>
+            <li><a href="home.html">ပင်မစာမျက်နှာ</a></li>
+            <li><a href="activities.html">ပုံပြင်များ</a></li>
+            <li><a href="games.html">ဂိမ်းများ</a></li>
+            <li><a href="about.html">အကြောင်းအရာ</a></li>
+        </ul>
+        <ul>
+            <li><a href="../en/about.html" style="text-decoration: underline;">အင်္ဂလိပ်</a></li>
+            <li><a href="login.html" id="navSignup">စာရင်းသွင်းရန်</a></li>
+        </ul>
+        </nav>
+    <div id="wrapper">
+        <div class="textSection">
+        <h1 data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease">
+            မမ ဝဝ သည် <span>ပျော်စရာနှင့် သင်ကြားမှု</span> ပေါင်းစပ်ထားသော  
+            ကလေးများအတွက် သင်ကြားရေးပလက်ဖောင်းဖြစ်ပြီး  
+            <br>
+            ရန်ကုန်ရှိ <span>သတင်းအချက်အလက်နည်းပညာတက္ကသိုလ်</span>မှ ကျောင်းသားများက ဒီဇိုင်းထုတ်ထားပါသည်။
+        </h1>
+        <p data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease">
+            ကလေးများသည် သင်ကြားမှုကို အပျော်အပါအဝင် ခံစားနိုင်သောအခါ  
+            ပိုမိုကောင်းမွန်စွာ သင်ယူနိုင်ကြသည်ဟု ကျွန်ုပ်တို့ ယုံကြည်ပါသည်။  
+            <br>
+            ထို့ကြောင့် မမ ဝဝ သည် ရိုးရာပုံပြင်များ၊ စိတ်ဝင်စားဖွယ်ဂိမ်းများ၊  
+            နှင့် အပြန်အလှန်ပါဝင်နိုင်သော လှုပ်ရှားမှုများကို ပေါင်းစပ်ထားပြီး  
+            <br>
+            စိတ်ကူးယဉ်မှုကို လှုံ့ဆော်ကာ  
+            ပျော်ရွှင်စွာဖြင့် ကျွမ်းကျင်မှုများ တည်ဆောက်နိုင်စေပါသည်။
+        </p>
+        </div>
+
+        <div class="textSection">
+        <h1 data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease">ကျွန်ုပ်တို့၏ ရည်ရွယ်ချက်</h1>
+        <div data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease">
+            <img src="assets/young_monk_using_laptop.jpeg">
+            <p>
+            ကျွန်ုပ်တို့၏ ရည်ရွယ်ချက်သည် ရိုးရှင်းပါတယ်။
+            <br>
+            <span>
+                <i class="bi bi-caret-right-fill"></i> အသက် ၅ မှ ၁၂ နှစ်အတွင်းကလေးများအတွက် သင်ကြားမှုကို ပျော်ရွှင်စရာဖြစ်စေရန်။
+            </span>
+            <br>
+            <span>
+                <i class="bi bi-caret-right-fill"></i> ကလေးများအတွက် ပုံပြင်များ၊ ပဟေဠိများ၊ ဂိမ်းများကို လွတ်လပ်စွာ စူးစမ်းနိုင်သော လုံခြုံပြီး ပျော်စရာကောင်းသော ပတ်ဝန်းကျင်တစ်ခု ဖန်တီးရန်။
+            </span>
+            <br>
+            <span>
+                <i class="bi bi-caret-right-fill"></i> ဖန်တီးမှု၊ ပြဿနာဖြေရှင်းမှု၊ ဉာဏ်စမ်းစဉ်းစားမှုတို့တွင် တိုးတက်စေရန်၊ သင်ယူမှု၏ အဆင့်တိုင်းကို ပျော်ရွှင်စွာ ခံစားနိုင်စေရန်။
+            </span>
+            </p>
+        </div>
+        </div>
+
+        <div class="textSection">
+        <h1 data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease">ကျွန်ုပ်တို့ ပေးစွမ်းသောအရာများ</h1>
+        <div data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease">
+            <img id="laptopIMG" src="assets/laptop_image.png">
+            <p>
+            မမ ဝဝ တွင် ကလေးများအတွက် အောက်ပါအရာများကို ပျော်ရွှင်စွာ ခံစားနိုင်ပါတယ်။
+            <br>
+            <span>
+                📚 သနားမှု၊ သတ္တိ၊ ဉာဏ်ပညာကို သင်ကြားပေးသော ရိုးရာပုံပြင်များနှင့် သာဓုပုံပြင်များ
+            </span>
+            <br>
+            <span>
+                🧩 အာရုံစိုက်မှု၊ မှတ်ဉာဏ်၊ တိကျမှု တိုးတက်စေသော ဉာဏ်စမ်းဂိမ်းများနှင့် ပဟေဠိများ
+            </span>
+            <br>
+            <span>
+                🎮 တိုတိုလေး၊ ပျော်စရာကောင်းပြီး ဆုရရှိနိုင်သော မီနီဂိမ်းများ
+            </span>
+            <br>
+            <span>
+                🔢 သင်္ချာအပေါ် ယုံကြည်မှု တိုးတက်စေသော ဂဏန်းစိန်ခေါ်မှုများ
+            </span>
+            </p>
+        </div>
+        </div>
+
+        <div id="ourStory">
+        <div class="storySection">
+            <h1 data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease">ကျွန်ုပ်တို့၏ အကြောင်း</h1>
+            <p data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease">
+            မမ ဝဝ သည် UIT တွင် ကျောင်းသားစီမံကိန်းအဖြစ် စတင်ခဲ့ပြီး အိပ်မက်ကြီးတစ်ခုကို ပါဝင်ထားပါတယ်။
+            </p>
+            <span data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease">
+            ကလေးများအတွက် ပျော်ရွှင်စွာ သင်ယူနိုင်သော ပလက်ဖောင်းတစ်ခုကို ဖန်တီးရန်၊ မိဘများအတွက်လည်း လုံခြုံမှုအပေါ် ယုံကြည်မှုရှိစေရန်။
+            </span>
+            <p data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease">
+            စတင်ချိန်က အကြံပေးစိတ်ကူးတစ်ခုသာဖြစ်ခဲ့သော်လည်း၊ ယနေ့တွင် မမ ဝဝ သည် ကလေးများအတွက် ပျော်စရာဒီဇိုင်းကြောင့် နှစ်သက်ကြပြီး၊ မိဘများအတွက် သင်ကြားရေးတန်ဖိုးကြောင့် ယုံကြည်မှုရှိသော ပလက်ဖောင်းတစ်ခု ဖြစ်လာပါသည်။
+            </p>
+        </div>
+
+        <div class="teamSection">
+            <h1 id="meetTeam" data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease">ဖန်တီးသူအဖွဲ့၏ မိတ်ဆက်</h1>
+            <div id="teamPhotos" data-aos="fade-up" data-aos-duration="1500" data-aos-easing="ease">
+            <span>
+                <p><b>သော်သော်ထွန်း</b><br>ဖရန့်အန်းအထူးပညာရှင်<br>ဂရပ်ဖစ်ဒီဇိုင်း<br>ဂိမ်းဖန်တီးမှု<br>- ရန်ကုန် -</p>
+            </span>
+            <span>
+                <p><b>ဘုန်းဇင်မင်းဆက်</b><br>ဘက်ခ်အန်းအထူးပညာရှင်<br>ဒေတာစီမံခန့်ခွဲမှု<br>ဂိမ်းဖန်တီးမှု<br>- မုဒုံ -</p>
+            </span>
+            <span>
+                <p><b>အာကာဟိန်း</b><br>ဂိမ်းဖန်တီးမှု<br>အရည်အသွေးစစ်ဆေးမှု<br>တင်ပြမှုညှိနှိုင်းသူ<br>- ရန်ကုန် -</p>
+            </span>
+            <span>
+                <p><b>လွင်မင်းခန့်</b><br>ဘာသာပြန်နှင့် စာရေးမှု<br>ပုံပြင်ဒီဇိုင်နာ<br>အရည်အသွေးစစ်ဆေးမှု<br>- မုဒုံ -</p>
+            </span>
+            <span>
+                <p><b>ရန်မျိုးအောင်</b><br>ဘာသာပြန်နှင့် စာရေးမှု<br>ပုံပြင်ဒီဇိုင်နာ<br>အရည်အသွေးစစ်ဆေးမှု<br>- ပဲခူး -</p>
+            </span>
+            </div>
+        </div>
+        </div>
+        
+        <footer>
+            <div class="footerHeader">
+                <div class="footerLogo">
+                    <img src="assets/mama_wawa_logo_outline_white.png">
+                    MaMa WaWa - Learning Platform For Kids
+                </div>
+            </div>
+            <div class="footerContent">
+                <div class="footerColumn">
+                    <h1>Contact Us</h1>
+                    <br>
+                    <span>
+                        <i class="bi bi-buildings"></i>
+                        <a href="https://www.uit.edu.mm/">University of Information Technology</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-geo-alt"></i>
+                        <a href="https://maps.app.goo.gl/aDjdwW8xFMZPv8Zo9">Parami Road, Hlaing Campus, Yangon, Myanmar</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-envelope"></i>
+                        <a href="mailto:thawthawtun@uit.edu.mm">mamawawa.kids@gmail.com</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-telephone"></i>
+                        <a href="tel:+959789766796">+95-9-789766796</a>
+                    </span>
+                </div>
+                <div class="footerColumn">
+                    <h1>Quick Links</h1>
+                    <br>
+                    <span>
+                        <i class="bi bi-house"></i>
+                        <a href="home.html">Home</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-book"></i>
+                        <a href="activities.html#directAesop">Aesop's Fables</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-journals"></i>
+                        <a href="activities.html#directNovel">Novel Adaptations</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-joystick"></i>
+                        <a href="games.html#directBrain">Brain Games</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-dice-5"></i>
+                        <a href="games.html#directNumber">Number Games</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-patch-question"></i>
+                        <a href="games.html#directRiddle">Riddles</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-scissors"></i>
+                        <a href="games.html#directRPS">Rock, Paper, Scissors</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-info-circle"></i>
+                        <a href="about.html">About</a>
+                    </span>
+                </div>
+                <div class="footerColumn">
+                    <h1>Newsletter</h1>
+                    <div class="footerSubscribe">
+                        <input type="email" id="newsEmail" placeholder="Enter Your Email For Updates!">
+                        <button type="submit" onclick="checkNewsEmail()">&nbsp<i class="bi bi-send-fill"></i>&nbsp</button>
+                    </div>
+    <script type="text/javascript">
+        function checkNewsEmail() {
+            const email = document.getElementById("newsEmail").value.trim();
+            const emailRegExp = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+            if (email === "") {
+                showAlert("✉️ Uh-oh! We need your email so the updates can find you!", "error");
+                return false;
+            }
+
+            if (!emailRegExp.test(email)) {
+                showAlert("📧 Hmm… that doesn't look like a valid email!", "error");
+                return false;
+            }
+
+            showAlert("🚀 Yay! Your magic email is flying to us right now!", "success");
+
+            document.getElementById("newsEmail").value = "";
+            return true;
+        }
+
+        function showAlert(message, type = "error") {
+            const existing = document.querySelector(".custom-alert");
+            if (existing) {
+                existing.remove();
+            }
+
+            const alertBar = document.createElement("div");
+            alertBar.className = "custom-alert " + type;
+            alertBar.textContent = message;
+
+            document.body.appendChild(alertBar);
+
+            setTimeout(() => alertBar.classList.add("show"), 50);
+
+            setTimeout(() => {
+                alertBar.classList.remove("show");
+                setTimeout(() => alertBar.remove(), 500);
+            }, 5000);
+        }
+    </script>
+                    <br>
+                    <h1>Follow Us</h1>
+                    <br>
+                    <div id="footerSocial">
+                        <a href=""><i class="bi bi-facebook"></i></a>
+                        <a href=""><i class="bi bi-youtube"></i></a>
+                        <a href=""><i class="bi bi-instagram"></i></a>
+                        <a href=""><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footerColumnAbout">
+                    <h1>About Us</h1>
+                    <br>
+                    <p>
+                        MaMa WaWa is an educational platform developed by students 
+                        of the <b>University of Information Technology</b>, Yangon. It combines 
+                        classic stories, interactive games, and creative activities to 
+                        make learning engaging, safe, and fun for kids.
+                    </p>
+                </div>
+            </div>
+            <br><br><br>
+            <div class="footerFooter">
+                <div>
+                    <span>
+                        <a href="">Privacy Policy</a>
+                    </span>
+                    <span>
+                        <a href="">Terms & Conditions</a>
+                    </span>
+                    <span>
+                        <a href="">FAQ</a>
+                    </span>
+                    <p>
+                        <a href="">Parent's Guide</a>
+                    </p>
+                </div>
+                <div id="footerCopyright">
+                    Copyright © 2025 - University of Information Technology
+                </div>
+            </div>
+            <br><br>
+            <!--
+            <div id="license"><a href="http://www.freepik.com">Background Image Designed By upklyak / Freepik</a></div>
+            -->
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="javascript/home.js"></script>
+    <script>
+        AOS.init();
+    </script>
+
+    <button id="goTopBtn" title="To The Above!"><img src="assets/phoe_thar_htoo_superman.png"></button>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", () => {
+            const goTopBtn = document.getElementById("goTopBtn");
+
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 500) {
+                    goTopBtn.classList.add("show");
+                } else {
+                    goTopBtn.classList.remove("show");
+                }
+            });
+
+            goTopBtn.addEventListener("click", () => {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                const wooshSuperman = new Audio('assets/audios/woosh.wav');
+                wooshSuperman.play();
+            });
+        });
+    </script>
+</body>
+</html>

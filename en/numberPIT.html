@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pair Into Ten - Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      darumadrop-one-regular {
+        font-family: "Darumadrop One", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+      .patrick-hand-regular {
+        font-family: "Patrick Hand", cursive;
+        font-weight: 400;
+        font-style: normal;
+      }
+      .potta-one-regular {
+        font-family: "Potta One", system-ui;
+        font-weight: 400;
+        font-style: normal;
+      }
+      .pangolin-regular {
+        font-family: "Pangolin", cursive;
+        font-weight: 400;
+        font-style: normal;
+      }
+      .rubik-spray-paint-regular {
+        font-family: "Rubik Spray Paint", system-ui;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        color: #333;
+        padding: 20px;
+        position: relative;
+        background-image: url("assets/background_classroom.jpg");
+        background-size: 120%;
+        background-position: center;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      h1 {
+        color: white;
+        font-family: Darumadrop One;
+        position: absolute;
+        top: 5px;
+        font-size: 70px;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        margin-bottom: -10px;
+        z-index: 5;
+      }
+
+      .container {
+        background-image: url("assets/background_blackboard.jpeg");
+        background-size: cover;
+        background-color: rgba(23, 22, 35, 0.35);
+        background-blend-mode: multiply;
+        border: 30px ridge rgb(120, 79, 58);
+        border-top-style: none;
+        border-bottom-style: none;
+        width: 80vw;
+        height: 100vh;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-shadow: 0px 0px 10px black;
+        padding-bottom: 200px;
+        padding-top: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background-color: #f0f8ff;
+        color: #333;
+        user-select: none;
+        position: relative;
+      }
+
+      #game-container {
+        width: 80vw;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        padding: 0px 120px;
+        position: relative;
+        background-image: url("assets/background_blackboard.jpeg");
+        background-size: cover;
+        background-color: rgba(23, 22, 35, 0.35);
+        background-blend-mode: multiply;
+        border: 30px ridge rgb(120, 79, 58);
+        border-top-style: none;
+        border-bottom-style: none;
+        padding-bottom: 110px;
+        padding-top: 130px;
+      }
+
+      #back-button {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        padding: 10px 15px;
+        font-size: 1.2em;
+        background-color: #f44336;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        transition: background-color 0.2s;
+        z-index: 30;
+      }
+
+      #back-button:hover {
+        background-color: #d32f2f;
+      }
+
+      #control-panel {
+        position: absolute;
+        bottom: 18px;
+        display: flex;
+        gap: 100px;
+        justify-content: center;
+        width: 100%;
+        z-index: 5;
+      }
+
+      .control-button {
+        font-size: 3em;
+        font-weight: bold;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: opacity 0.2s, background-color 0.2s;
+        font-family: Darumadrop One;
+      }
+
+      .control-button:hover {
+        opacity: 0.9;
+      }
+
+      #pause-button {
+        background-color: transparent;
+        color: #ffc107;
+      }
+
+      #restart-button {
+        background-color: transparent;
+        color: rgb(255, 54, 54);
+      }
+
+      #ui-bar {
+        position: relative;
+        top: 5px;
+        display: flex;
+        justify-content: space-between;
+        padding: 5px 10px;
+        font-size: 1.5em;
+        font-weight: bold;
+        font-family: Potta One;
+      }
+
+      #score-display {
+        color: #87cefa;
+      }
+
+      #lives-display {
+        color: #e8bf36;
+      }
+
+      #lives-icons {
+        color: #e8bf36;
+      }
+
+      /* --- TIMER --- */
+      #timer-bar-container {
+        height: 25px;
+        background-color: #ccc;
+        margin: 10px 0;
+        position: relative;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      #timer-bar {
+        height: 100%;
+        width: 100%;
+        background-color: #ffc107;
+        transition: width linear;
+      }
+
+      #timer-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-weight: bold;
+        color: #333;
+        z-index: 10;
+        font-family: Potta One;
+        font-size: 1.2em;
+      }
+
+      .pulsing-red {
+        background-color: #ff4757 !important;
+        animation: pulse 1s infinite alternate;
+      }
+
+      @keyframes pulse {
+        from {
+          opacity: 1;
+        }
+        to {
+          opacity: 0.7;
+        }
+      }
+
+      #game-grid {
+        display: grid;
+        gap: 5px;
+        margin: 10px;
+        border: 3px dashed #333;
+        padding: 5px;
+        min-height: 400px;
+        border-radius: 25px;
+      }
+
+      .tile {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        aspect-ratio: 1 / 1;
+        background-color: #87cefa;
+        border: 3px solid white;
+        border-radius: 150px;
+        font-size: 3em;
+        font-weight: 900;
+        font-family: Darumadrop One;
+        padding-top: -10px;
+        padding-bottom: 15px;
+        cursor: pointer;
+        transition: background-color 0.1s, transform 0.1s;
+        user-select: none;
+        box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+        margin: 5px;
+      }
+
+      .tile:hover {
+        transform: scale(1.05);
+      }
+
+      .highlighted {
+        border-color: #ff4500;
+        box-shadow: 0 0 15px #ff4500;
+        background-color: #ffd700;
+      }
+
+      .removed {
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      #game-over-screen {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border-radius: 15px;
+        z-index: 20;
+        font-family: Patrick Hand;
+        font-weight: bolder;
+        font-size: 1.75em;
+      }
+
+      #game-over-screen h2 {
+        font-size: 3em;
+        color: #ff4757;
+        font-family: Potta One;
+      }
+
+      #play-again-button {
+        padding: 10px 20px;
+        font-size: 1.2em;
+        margin-top: 20px;
+        cursor: pointer;
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        transition: ease 0.2s;
+        font-family: Potta One;
+        letter-spacing: 1px;
+      }
+
+      #play-again-button:hover {
+        transform: translateY(-3px);
+        background-color: #369063;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .backButtonWrapper {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        width: 4.5vw;
+        height: auto;
+      }
+      #buttonBack,
+      #buttonBackOpen {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        width: 100%;
+        box-shadow: 0px 0px 15px black;
+        transition: opacity 0.1s ease;
+      }
+      #buttonBackOpen {
+        opacity: 0;
+      }
+      .backButtonWrapper:hover #buttonBack {
+        opacity: 0;
+      }
+      .backButtonWrapper:hover #buttonBackOpen {
+        opacity: 1;
+      }
+      @keyframes tileDrop {
+        0% {
+          transform: translateY(-80px);
+          opacity: 0;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .tile.dropping {
+        animation: tileDrop 0.25s ease-out;
+      }
+
+      /* MODAL BACKDROP */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 2000;
+        animation: fadeIn 0.2s ease;
+      }
+
+      /* MODAL BOX */
+      .modal-box {
+        background-image: url("assets/background_blackboard.jpeg");
+        background-size: cover;
+        background-color: rgba(23, 22, 35, 0.35);
+        background-blend-mode: multiply;
+        padding: 30px 40px;
+        border: 8px ridge rgb(120, 79, 58);
+        text-align: center;
+        width: 620px;
+        color: white;
+        font-family: Darumadrop One;
+        font-size: 26px;
+        box-shadow: 0 0 15px black;
+        animation: popIn 0.2s ease;
+      }
+
+      .modal-buttons {
+        margin-top: 30px;
+        display: flex;
+        justify-content: space-around;
+      }
+
+      .modal-buttons button {
+        width: 40%;
+        padding: 7px;
+        padding-top: 3px;
+        font-size: 25px;
+        font-family: Darumadrop One;
+        border-radius: 50px;
+        border: 2px dashed white;
+        background: transparent;
+        color: white;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .modal-buttons button:hover {
+        transform: scale(1.02);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes popIn {
+        from {
+          transform: scale(0.85);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>👫 Pair Into Ten 🔟</h1>
+
+    <div class="backButtonWrapper">
+      <a href="games.html"
+        ><img src="assets/button_back_door.png" id="buttonBack"
+      /></a>
+      <a href="games.html"
+        ><img src="assets/button_back_door_open.png" id="buttonBackOpen"
+      /></a>
+    </div>
+
+    <div id="game-container">
+      <div id="ui-bar">
+        <div id="score-display">Score: 0</div>
+        <div id="lives-display">Lives: <span id="lives-icons"></span></div>
+      </div>
+
+      <div id="timer-bar-container">
+        <div id="timer-bar"></div>
+        <div id="timer-text">15.0</div>
+      </div>
+
+      <div id="game-grid"></div>
+
+      <div id="pause-screen" class="hidden">PAUSED</div>
+
+      <div id="game-over-screen" class="hidden">
+        <h2>GAME OVER!</h2>
+        <p id="game-over-reason"></p>
+        <p>Final Score: <span id="final-score">0</span></p>
+        <button id="play-again-button">Play Again</button>
+      </div>
+    </div>
+
+    <div id="control-panel">
+      <button id="pause-button" class="control-button"><< Pause >></button>
+      <button id="restart-button" class="control-button"><< Restart >></button>
+    </div>
+
+    <div id="custom-modal" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-text" id="modal-text">
+          Are you sure you want to restart? You will lose your current score.
+        </div>
+
+        <div class="modal-buttons">
+          <button id="modal-yes">Yes</button>
+          <button id="modal-no">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const GRID_CONTAINER = document.getElementById("game-grid");
+      const SCORE_DISPLAY = document.getElementById("score-display");
+      const LIVES_ICONS = document.getElementById("lives-icons");
+      const TIMER_BAR = document.getElementById("timer-bar");
+      const TIMER_TEXT = document.getElementById("timer-text");
+      const GAME_OVER_SCREEN = document.getElementById("game-over-screen");
+      const PAUSE_SCREEN = document.getElementById("pause-screen");
+      const PLAY_AGAIN_BUTTON = document.getElementById("play-again-button");
+      const PAUSE_BUTTON = document.getElementById("pause-button");
+      const RESTART_BUTTON = document.getElementById("restart-button");
+      const BACK_BUTTON = document.getElementById("back-button");
+
+      let score = 0;
+      let lives = 3;
+      let timer = 15.0;
+      let game_state = "PLAYING";
+      let selected_tile = null;
+      let GRID = [];
+      let GRID_WIDTH = 8;
+      let GRID_HEIGHT = 4;
+      let numberPool = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+      let lastTime = 0;
+      let pairs_made = 0;
+
+      const MAX_LIVES = 3;
+      const TIMER_RESET_VALUE = 15.0;
+      let animationFrameId = null;
+
+      // Replace the file paths with your own audio files in the "assets" folder or elsewhere.
+      const sfx = {
+        select: new Audio("null"),
+        correct: new Audio("assets/audios/arcade_win.wav"),
+        incorrect: new Audio("assets/audios/select.ogg"),
+        timer_reset: new Audio("null"),
+        game_over: new Audio("assets/audios/arcade_lose.mp3"),
+      };
+
+      function togglePause() {
+        if (game_state === "PLAYING") {
+          game_state = "PAUSED";
+          PAUSE_BUTTON.textContent = "<< Resume >>";
+        } else if (game_state === "PAUSED") {
+          game_state = "PLAYING";
+          PAUSE_BUTTON.textContent = "<< Pause >>";
+          lastTime = performance.now();
+        }
+      }
+
+      function start_new_game() {
+        if (animationFrameId) {
+          cancelAnimationFrame(animationFrameId);
+        }
+
+        score = 0;
+        lives = MAX_LIVES;
+        timer = TIMER_RESET_VALUE;
+        game_state = "PLAYING";
+        selected_tile = null;
+        GRID_WIDTH = 8;
+        GRID_HEIGHT = 4;
+        pairs_made = 0;
+        numberPool = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+        GAME_OVER_SCREEN.classList.add("hidden");
+        PAUSE_SCREEN.classList.add("hidden");
+        document.getElementById("control-panel").classList.remove("hidden");
+        PAUSE_BUTTON.textContent = "<< Pause >>";
+
+        updateUI();
+
+        GRID_CONTAINER.innerHTML = "";
+        GRID_CONTAINER.style.gridTemplateColumns = `repeat(${GRID_WIDTH}, 1fr)`;
+
+        populate_initial_grid();
+
+        lastTime = performance.now();
+        animationFrameId = requestAnimationFrame(gameLoop);
+      }
+
+      function getRandomNumber(pool) {
+        const index = Math.floor(Math.random() * pool.length);
+        return pool[index];
+      }
+
+      function populate_initial_grid() {
+        GRID = [];
+        let requiredMatches = 3;
+        let values = [];
+
+        for (let i = 0; i < requiredMatches; i++) {
+          let n1 = getRandomNumber(numberPool);
+          let n2 = 10 - n1;
+          if (numberPool.includes(n2)) {
+            values.push(n1, n2);
+          } else {
+            values.push(n1, getRandomNumber(numberPool));
+          }
+        }
+
+        const totalSize = GRID_WIDTH * GRID_HEIGHT;
+        while (values.length < totalSize) {
+          values.push(getRandomNumber(numberPool));
+        }
+
+        values = values.sort(() => Math.random() - 0.5);
+        let k = 0;
+        for (let r = 0; r < GRID_HEIGHT; r++) {
+          GRID[r] = [];
+          for (let c = 0; c < GRID_WIDTH; c++) {
+            const value = values[k++];
+            GRID[r][c] = {
+              value: value,
+              element: createTileElement(value, r, c),
+            };
+            GRID_CONTAINER.appendChild(GRID[r][c].element);
+          }
+        }
+      }
+
+      function createTileElement(value, r, c) {
+        const tile = document.createElement("div");
+        tile.className = "tile";
+        tile.textContent = value;
+        tile.dataset.value = value;
+        tile.dataset.row = r;
+        tile.dataset.col = c;
+        tile.addEventListener("click", handleTileClick);
+        return tile;
+      }
+
+      function handleTileClick(event) {
+        if (game_state !== "PLAYING") return;
+
+        const clickedElement = event.currentTarget;
+        const value = parseInt(clickedElement.dataset.value);
+        const r = parseInt(clickedElement.dataset.row);
+        const c = parseInt(clickedElement.dataset.col);
+
+        sfx.select.play();
+
+        if (selected_tile === null) {
+          selected_tile = clickedElement;
+          selected_tile.classList.add("highlighted");
+        } else {
+          const selectedValue = parseInt(selected_tile.dataset.value);
+
+          if (selected_tile === clickedElement) {
+            selected_tile.classList.remove("highlighted");
+            selected_tile = null;
+            return;
+          }
+
+          if (selectedValue + value === 10) {
+            score += 100;
+            pairs_made++;
+            timer = TIMER_RESET_VALUE;
+
+            sfx.correct.play();
+            sfx.timer_reset.play();
+
+            clickedElement.classList.add("removed");
+            selected_tile.classList.add("removed");
+
+            GRID[parseInt(selected_tile.dataset.row)][
+              parseInt(selected_tile.dataset.col)
+            ].value = null;
+            GRID[r][c].value = null;
+
+            setTimeout(() => {
+              apply_gravity_and_spawn_new_tiles();
+              check_progression();
+              updateUI();
+            }, 300);
+          } else {
+            lives -= 1;
+            sfx.incorrect.play();
+
+            if (lives <= 0) {
+              game_state = "GAME_OVER";
+              gameOver("Too many mistakes!");
+            }
+          }
+
+          selected_tile.classList.remove("highlighted");
+          selected_tile = null;
+          updateUI();
+        }
+      }
+
+      function apply_gravity_and_spawn_new_tiles() {
+        for (let c = 0; c < GRID_WIDTH; c++) {
+          let writeRow = GRID_HEIGHT - 1;
+          for (let r = GRID_HEIGHT - 1; r >= 0; r--) {
+            const tileLogic = GRID[r][c];
+            if (tileLogic.value !== null) {
+              if (r !== writeRow) {
+                tileLogic.element.dataset.row = writeRow;
+                GRID[writeRow][c] = tileLogic;
+                GRID[r][c] = { value: null, element: null };
+              }
+              writeRow--;
+            }
+          }
+
+          for (let r = 0; r <= writeRow; r++) {
+            const value = getRandomNumber(numberPool);
+            const newTileElement = createTileElement(value, r, c);
+            newTileElement.classList.add("dropping");
+
+            if (GRID[r][c].element) {
+              GRID[r][c].element.remove();
+            }
+
+            GRID[r][c] = { value: value, element: newTileElement };
+            GRID_CONTAINER.appendChild(newTileElement);
+          }
+        }
+        renderGridDOM();
+      }
+
+      function renderGridDOM() {
+        GRID_CONTAINER.innerHTML = "";
+        for (let r = 0; r < GRID_HEIGHT; r++) {
+          for (let c = 0; c < GRID_WIDTH; c++) {
+            if (GRID[r][c].element) {
+              GRID_CONTAINER.appendChild(GRID[r][c].element);
+            }
+          }
+        }
+      }
+
+      function updateUI() {
+        SCORE_DISPLAY.textContent = `Score: ${score}`;
+
+        LIVES_ICONS.innerHTML = "";
+        const star = "⭐";
+        for (let i = 0; i < MAX_LIVES; i++) {
+          LIVES_ICONS.innerHTML += i < lives ? star : "💀";
+        }
+
+        const percent = (timer / TIMER_RESET_VALUE) * 100;
+        TIMER_BAR.style.width = `${percent}%`;
+        TIMER_TEXT.textContent = timer.toFixed(1);
+
+        if (timer < 5 && game_state === "PLAYING") {
+          TIMER_BAR.classList.add("pulsing-red");
+        } else {
+          TIMER_BAR.classList.remove("pulsing-red");
+        }
+      }
+
+      function gameOver(reason) {
+        sfx.game_over.play();
+        game_state = "GAME_OVER";
+        document.getElementById("game-over-reason").textContent = reason;
+        document.getElementById("final-score").textContent = score;
+        GAME_OVER_SCREEN.classList.remove("hidden");
+      }
+
+      function gameLoop(timestamp) {
+        if (game_state === "PLAYING") {
+          const delta_time = (timestamp - lastTime) / 1000 || 0;
+          lastTime = timestamp;
+
+          timer -= delta_time;
+          if (timer <= 0) {
+            timer = 0;
+            gameOver("Time's up!");
+          }
+
+          updateUI();
+        } else if (game_state === "PAUSED") {
+          lastTime = timestamp;
+        }
+
+        animationFrameId = requestAnimationFrame(gameLoop);
+      }
+
+      PLAY_AGAIN_BUTTON.addEventListener("click", start_new_game);
+      PAUSE_BUTTON.addEventListener("click", togglePause);
+      RESTART_BUTTON.addEventListener("click", restartGame);
+
+      start_new_game();
+
+      function showConfirm(message, callback) {
+        const modal = document.getElementById("custom-modal");
+        const modalText = document.getElementById("modal-text");
+        const yesBtn = document.getElementById("modal-yes");
+        const noBtn = document.getElementById("modal-no");
+
+        modalText.textContent = message;
+        modal.style.display = "flex";
+
+        // YES → callback(true)
+        yesBtn.onclick = () => {
+          modal.style.display = "none";
+          callback(true);
+        };
+
+        // CANCEL → callback(false)
+        noBtn.onclick = () => {
+          modal.style.display = "none";
+          callback(false);
+        };
+      }
+
+      function restartGame() {
+        showConfirm(
+          "Are you sure you want to restart the game? Your current score will be lost.",
+          (confirmed) => {
+            if (!confirmed) return;
+
+            start_new_game();
+          }
+        );
+      }
+    </script>
+  </body>
+</html>

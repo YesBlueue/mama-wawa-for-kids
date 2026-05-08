@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rhyme Match - Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+      .vt323-regular {
+        font-family: "VT323", monospace;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        background-image: url("assets/arcade_background_studio.jpg");
+        background-position: center 80px;
+        background-repeat: no-repeat;
+        background-size: 72%;
+        font-family: VT323;
+        overflow: hidden;
+        z-index: 10;
+      }
+
+      .background {
+        position: absolute;
+        top: 50vh;
+        left: 50vw;
+        transform: translate(-50%, -50%);
+        width: 120vw;
+        z-index: 5;
+        pointer-events: none;
+      }
+
+      .game {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+
+      #timer {
+        background-color: white;
+        color: rgb(38, 36, 53);
+        padding: 5px 34px;
+        font-size: 34px;
+        font-weight: bold;
+        min-width: 130px;
+        text-align: center;
+        margin: 10px 0 0px 0;
+        border: 3px dashed white;
+        border-radius: 100px;
+      }
+
+      .main-box {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        margin: 100px 0px 0px 0px;
+      }
+
+      .question-word {
+        font-size: 50px;
+        font-weight: bold;
+        margin-top: 0px;
+        color: #ffffff;
+      }
+
+      .drop-zone {
+        border-radius: 20px;
+        min-height: 170px;
+        width: 440px;
+        background: transparent;
+        border: 2px dashed rgba(255, 255, 255, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        color: rgb(136, 136, 136);
+        margin: 20px 0px;
+      }
+
+      .options {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 25px;
+        margin-top: -25px;
+      }
+
+      .item {
+        background: white;
+        padding: 5px 20px 10px;
+        border-radius: 20px;
+        cursor: grab;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        font-size: 90px;
+        transition: 0.2s;
+      }
+
+      .item:active {
+        cursor: grabbing;
+        transform: scale(0.95);
+      }
+
+      #pause-btn {
+        padding: 10px 28px;
+        background: deepskyblue;
+        color: black;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin-top: 10px;
+        font-size: 25px;
+        font-family: VT323;
+        transition: ease 0.25s;
+      }
+
+      #pause-btn:hover {
+        transform: translateY(-2.5px);
+        background-color: aquamarine;
+      }
+
+      .main-box {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: flex-start;
+        width: 100%;
+        padding-top: 100px;
+        padding-right: 100px;
+      }
+
+      .left-side {
+        width: 40%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .right-side {
+        margin-left: -200px;
+        width: 40%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+      }
+
+      h1 {
+        font-size: 75px;
+        padding: 20px 25px;
+        color: #fff;
+        text-align: center;
+        margin: 110px 0px -230px 0px;
+        font-weight: normal;
+      }
+
+      .back-btn {
+        position: absolute;
+        left: 20px;
+        bottom: 20px;
+        background: #6c757d;
+        color: #fff;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+
+      .back-btn:hover {
+        background: #5a6268;
+      }
+      .back-btn:active {
+        transform: scale(0.96);
+      }
+
+      .exitButton img {
+        position: absolute;
+        bottom: 10px;
+        left: 12vw;
+        z-index: 100;
+        width: 120px;
+        cursor: pointer;
+      }
+      #muteBtn {
+        position: absolute;
+        bottom: 10px;
+        left: 21vw;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        z-index: 100;
+      }
+      #muteBtn img {
+        z-index: 100;
+        width: 115px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <audio src="assets/audios/background_sign.wav" autoplay loop></audio>
+
+    <img class="background" src="assets/background_logic.png" />
+
+    <h1>Rhyme Match</h1>
+
+    <div class="game">
+      <div class="main-box">
+        <div class="left-side">
+          <div id="question-img"></div>
+          <div class="question-word" id="question-word"></div>
+          <div id="timer">10</div>
+          <button id="pause-btn" onclick="togglePause()">Pause</button>
+        </div>
+
+        <div class="right-side">
+          <div class="drop-zone" id="drop-zone">Drag Your Answer Here!</div>
+          <div class="options" id="options"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const levels = [
+        [
+          "bear",
+          "🐻",
+          ["chair", "🪑", true],
+          ["cake", "🍰", false],
+          ["fish", "🐟", false],
+        ],
+        [
+          "moon",
+          "🌕",
+          ["spoon", "🥄", true],
+          ["sun", "☀️", false],
+          ["cat", "🐱", false],
+        ],
+        [
+          "clock",
+          "🕒",
+          ["sock", "🧦", true],
+          ["dog", "🐶", false],
+          ["tree", "🌳", false],
+        ],
+        [
+          "fly",
+          "🪰",
+          ["sky", "🌌", true],
+          ["bee", "🐝", false],
+          ["car", "🚗", false],
+        ],
+        [
+          "shark",
+          "🦈",
+          ["park", "🌳", true],
+          ["house", "🏠", false],
+          ["ball", "⚽", false],
+        ],
+        [
+          "cat",
+          "🐱",
+          ["hat", "🎩", true],
+          ["frog", "🐸", false],
+          ["dog", "🐶", false],
+        ],
+        [
+          "dog",
+          "🐶",
+          ["log", "🪵", true],
+          ["car", "🚗", false],
+          ["bee", "🐝", false],
+        ],
+        [
+          "star",
+          "⭐",
+          ["far", "🌌", true],
+          ["tree", "🌳", false],
+          ["ball", "⚽", false],
+        ],
+        [
+          "tree",
+          "🌳",
+          ["bee", "🐝", true],
+          ["hat", "🎩", false],
+          ["frog", "🐸", false],
+        ],
+        [
+          "ball",
+          "⚽",
+          ["call", "📞", true],
+          ["rock", "🪨", false],
+          ["cake", "🍰", false],
+        ],
+        [
+          "hat",
+          "🎩",
+          ["cat", "🐱", true],
+          ["dog", "🐶", false],
+          ["fish", "🐟", false],
+        ],
+        [
+          "frog",
+          "🐸",
+          ["log", "🪵", true],
+          ["ball", "⚽", false],
+          ["bee", "🐝", false],
+        ],
+        [
+          "car",
+          "🚗",
+          ["jar", "🫙", true],
+          ["cake", "🍰", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "bee",
+          "🐝",
+          ["see", "👀", true],
+          ["frog", "🐸", false],
+          ["tree", "🌳", false],
+        ],
+        [
+          "rock",
+          "🪨",
+          ["sock", "🧦", true],
+          ["ball", "⚽", false],
+          ["cat", "🐱", false],
+        ],
+        [
+          "spoon",
+          "🥄",
+          ["moon", "🌕", true],
+          ["hat", "🎩", false],
+          ["car", "🚗", false],
+        ],
+        [
+          "sock",
+          "🧦",
+          ["clock", "🕒", true],
+          ["bee", "🐝", false],
+          ["frog", "🐸", false],
+        ],
+        [
+          "sky",
+          "🌌",
+          ["fly", "🪰", true],
+          ["dog", "🐶", false],
+          ["star", "⭐", false],
+        ],
+        [
+          "park",
+          "🌳",
+          ["shark", "🦈", true],
+          ["cake", "🍰", false],
+          ["tree", "🌳", false],
+        ],
+        [
+          "house",
+          "🏠",
+          ["mouse", "🐭", true],
+          ["ball", "⚽", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "cake",
+          "🍰",
+          ["bake", "🍞", true],
+          ["dog", "🐶", false],
+          ["frog", "🐸", false],
+        ],
+        [
+          "fish",
+          "🐟",
+          ["dish", "🍽️", true],
+          ["car", "🚗", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "sun",
+          "☀️",
+          ["fun", "🎉", true],
+          ["tree", "🌳", false],
+          ["bee", "🐝", false],
+        ],
+        [
+          "mat",
+          "🧶",
+          ["cat", "🐱", true],
+          ["ball", "⚽", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "log",
+          "🪵",
+          ["dog", "🐶", true],
+          ["hat", "🐸", false],
+          ["cake", "🍰", false],
+        ],
+        [
+          "jar",
+          "🫙",
+          ["car", "🚗", true],
+          ["bee", "🐝", false],
+          ["tree", "🌳", false],
+        ],
+        [
+          "free",
+          "🪁",
+          ["bee", "🐝", true],
+          ["frog", "🐸", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "call",
+          "📞",
+          ["ball", "⚽", true],
+          ["dog", "🐶", false],
+          ["cat", "🐱", false],
+        ],
+        [
+          "bat",
+          "🦇",
+          ["hat", "🎩", true],
+          ["fish", "🐟", false],
+          ["rock", "🪨", false],
+        ],
+        [
+          "leaf",
+          "🍃",
+          ["chief", "👑", true],
+          ["car", "🚗", false],
+          ["tree", "🌳", false],
+        ],
+        [
+          "mouse",
+          "🐭",
+          ["house", "🏠", true],
+          ["cake", "🍰", false],
+          ["frog", "🐸", false],
+        ],
+        [
+          "dish",
+          "🍽️",
+          ["fish", "🐟", true],
+          ["ball", "⚽", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "fun",
+          "🎉",
+          ["sun", "☀️", true],
+          ["dog", "🐶", false],
+          ["bee", "🐝", false],
+        ],
+        [
+          "dog",
+          "🐶",
+          ["frog", "🐸", true],
+          ["hat", "🎩", false],
+          ["cat", "🐱", false],
+        ],
+        [
+          "tree",
+          "🌳",
+          ["bee", "🐝", true],
+          ["ball", "⚽", false],
+          ["star", "⭐", false],
+        ],
+        [
+          "ball",
+          "⚽",
+          ["call", "📞", true],
+          ["log", "🪵", false],
+          ["rock", "🪨", false],
+        ],
+        [
+          "hat",
+          "🎩",
+          ["cat", "🐱", true],
+          ["dog", "🐶", false],
+          ["cake", "🍰", false],
+        ],
+        [
+          "frog",
+          "🐸",
+          ["fog", "😶‍🌫", true],
+          ["ball", "⚽", false],
+          ["bee", "🐝", false],
+        ],
+        [
+          "car",
+          "🚗",
+          ["jar", "🫙", true],
+          ["cake", "🍰", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "bee",
+          "🐝",
+          ["see", "👀", true],
+          ["frog", "🐸", false],
+          ["tree", "🌳", false],
+        ],
+        [
+          "rock",
+          "🪨",
+          ["sock", "🧦", true],
+          ["ball", "⚽", false],
+          ["cat", "🐱", false],
+        ],
+        [
+          "spoon",
+          "🥄",
+          ["moon", "🌕", true],
+          ["hat", "🎩", false],
+          ["car", "🚗", false],
+        ],
+        [
+          "sock",
+          "🧦",
+          ["clock", "🕒", true],
+          ["bee", "🐝", false],
+          ["frog", "🐸", false],
+        ],
+        [
+          "sky",
+          "🌌",
+          ["fly", "🪰", true],
+          ["dog", "🐶", false],
+          ["star", "⭐", false],
+        ],
+        [
+          "park",
+          "🌳",
+          ["shark", "🦈", true],
+          ["cake", "🍰", false],
+          ["tree", "🌳", false],
+        ],
+        [
+          "house",
+          "🏠",
+          ["mouse", "🐭", true],
+          ["ball", "⚽", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "cake",
+          "🍰",
+          ["bake", "🍞", true],
+          ["dog", "🐶", false],
+          ["frog", "🐸", false],
+        ],
+        [
+          "fish",
+          "🐟",
+          ["dish", "🍽️", true],
+          ["car", "🚗", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "sun",
+          "☀️",
+          ["fun", "🎉", true],
+          ["tree", "🌳", false],
+          ["bee", "🐝", false],
+        ],
+        [
+          "mat",
+          "🧶",
+          ["cat", "🐱", true],
+          ["ball", "⚽", false],
+          ["dish", "🍽️", false],
+        ],
+        [
+          "log",
+          "🪵",
+          ["frog", "🐸", true],
+          ["cake", "🍰", false],
+          ["car", "🚗", false],
+        ],
+        [
+          "jar",
+          "🫙",
+          ["car", "🚗", true],
+          ["bee", "🐝", false],
+          ["tree", "🌳", false],
+        ],
+        [
+          "free",
+          "🪁",
+          ["bee", "🐝", true],
+          ["frog", "🐸", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "call",
+          "📞",
+          ["ball", "⚽", true],
+          ["dog", "🐶", false],
+          ["cat", "🐱", false],
+        ],
+        [
+          "bat",
+          "🦇",
+          ["hat", "🎩", true],
+          ["fish", "🐟", false],
+          ["rock", "🪨", false],
+        ],
+        [
+          "leaf",
+          "🍃",
+          ["chief", "👑", true],
+          ["car", "🚗", false],
+          ["tree", "🌳", false],
+        ],
+        [
+          "mouse",
+          "🐭",
+          ["house", "🏠", true],
+          ["cake", "🍰", false],
+          ["frog", "🐸", false],
+        ],
+        [
+          "dish",
+          "🍽️",
+          ["fish", "🐟", true],
+          ["ball", "⚽", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "fun",
+          "🎉",
+          ["sun", "☀️", true],
+          ["dog", "🐶", false],
+          ["bee", "🐝", false],
+        ],
+        [
+          "dog",
+          "🐶",
+          ["frog", "🐸", true],
+          ["hat", "🎩", false],
+          ["cat", "🐱", false],
+        ],
+        [
+          "tree",
+          "🌳",
+          ["bee", "🐝", true],
+          ["ball", "⚽", false],
+          ["star", "⭐", false],
+        ],
+        [
+          "ball",
+          "⚽",
+          ["call", "📞", true],
+          ["log", "🪵", false],
+          ["rock", "🪨", false],
+        ],
+        [
+          "hat",
+          "🎩",
+          ["cat", "🐱", true],
+          ["dog", "🐶", false],
+          ["cake", "🍰", false],
+        ],
+        [
+          "frog",
+          "🐸",
+          ["log", "🪵", true],
+          ["ball", "⚽", false],
+          ["bee", "🐝", false],
+        ],
+        [
+          "car",
+          "🚗",
+          ["jar", "🫙", true],
+          ["cake", "🍰", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "bee",
+          "🐝",
+          ["see", "👀", true],
+          ["frog", "🐸", false],
+          ["tree", "🌳", false],
+        ],
+        [
+          "rock",
+          "🪨",
+          ["sock", "🧦", true],
+          ["ball", "⚽", false],
+          ["cat", "🐱", false],
+        ],
+        [
+          "spoon",
+          "🥄",
+          ["moon", "🌕", true],
+          ["hat", "🎩", false],
+          ["car", "🚗", false],
+        ],
+        [
+          "sock",
+          "🧦",
+          ["clock", "🕒", true],
+          ["bee", "🐝", false],
+          ["frog", "🐸", false],
+        ],
+        [
+          "sky",
+          "🌌",
+          ["fly", "🪰", true],
+          ["dog", "🐶", false],
+          ["star", "⭐", false],
+        ],
+        [
+          "park",
+          "🌳",
+          ["shark", "🦈", true],
+          ["cake", "🍰", false],
+          ["tree", "🌳", false],
+        ],
+        [
+          "house",
+          "🏠",
+          ["mouse", "🐭", true],
+          ["ball", "⚽", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "cake",
+          "🍰",
+          ["bake", "🍞", true],
+          ["dog", "🐶", false],
+          ["frog", "🐸", false],
+        ],
+        [
+          "fish",
+          "🐟",
+          ["dish", "🍽️", true],
+          ["car", "🚗", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "sun",
+          "☀️",
+          ["fun", "🎉", true],
+          ["tree", "🌳", false],
+          ["bee", "🐝", false],
+        ],
+        [
+          "mat",
+          "🧶",
+          ["cat", "🐱", true],
+          ["ball", "⚽", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "log",
+          "🪵",
+          ["frog", "🐸", true],
+          ["cake", "🍰", false],
+          ["dog", "🐶", false],
+        ],
+        [
+          "jar",
+          "🫙",
+          ["car", "🚗", true],
+          ["bee", "🐝", false],
+          ["tree", "🌳", false],
+        ],
+        [
+          "free",
+          "🪁",
+          ["bee", "🐝", true],
+          ["frog", "🐸", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "train",
+          "🚂",
+          ["rain", "🌧️", true],
+          ["plane", "✈️", false],
+          ["tree", "🌳", false],
+        ],
+        [
+          "book",
+          "📚",
+          ["hook", "🪝", true],
+          ["cat", "🐱", false],
+          ["frog", "🐸", false],
+        ],
+        [
+          "bell",
+          "🔔",
+          ["shell", "🐚", true],
+          ["dog", "🐶", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "hill",
+          "⛰️",
+          ["pill", "💊", true],
+          ["ball", "⚽", false],
+          ["tree", "🌳", false],
+        ],
+        [
+          "boat",
+          "🛶",
+          ["coat", "🧥", true],
+          ["car", "🚗", false],
+          ["dog", "🐶", false],
+        ],
+        [
+          "ring",
+          "💍",
+          ["sing", "🎤", true],
+          ["cat", "🐱", false],
+          ["frog", "🐸", false],
+        ],
+        [
+          "rose",
+          "🌹",
+          ["nose", "👃", true],
+          ["dog", "🐶", false],
+          ["fish", "🐟", false],
+        ],
+        [
+          "cake",
+          "🍰",
+          ["lake", "🏞️", true],
+          ["bee", "🐝", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "wish",
+          "✨",
+          ["fish", "🐟", true],
+          ["ball", "⚽", false],
+          ["cat", "🐱", false],
+        ],
+        [
+          "free",
+          "🪁",
+          ["tree", "🌳", true],
+          ["dog", "🐶", false],
+          ["frog", "🐸", false],
+        ],
+        [
+          "bat",
+          "🦇",
+          ["cat", "🐱", true],
+          ["ball", "⚽", false],
+          ["dog", "🐶", false],
+        ],
+        [
+          "moon",
+          "🌕",
+          ["spoon", "🥄", true],
+          ["star", "⭐", false],
+          ["frog", "🐸", false],
+        ],
+        [
+          "star",
+          "⭐",
+          ["car", "🚗", true],
+          ["tree", "🌳", false],
+          ["dog", "🐶", false],
+        ],
+        [
+          "log",
+          "🪵",
+          ["frog", "🐸", true],
+          ["cat", "🐱", false],
+          ["bee", "🐝", false],
+        ],
+        [
+          "jar",
+          "🫙",
+          ["car", "🚗", true],
+          ["dog", "🐶", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "light",
+          "💡",
+          ["kite", "🪁", true],
+          ["ball", "⚽", false],
+          ["tree", "🌳", false],
+        ],
+        [
+          "coat",
+          "🧥",
+          ["boat", "🛶", true],
+          ["frog", "🐸", false],
+          ["cat", "🐱", false],
+        ],
+        [
+          "pill",
+          "💊",
+          ["hill", "⛰️", true],
+          ["dog", "🐶", false],
+          ["hat", "🎩", false],
+        ],
+        [
+          "hook",
+          "🪝",
+          ["book", "📚", true],
+          ["bee", "🐝", false],
+          ["frog", "🐸", false],
+        ],
+        [
+          "shell",
+          "🐚",
+          ["bell", "🔔", true],
+          ["cat", "🐱", false],
+          ["log", "🪵", false],
+        ],
+      ];
+
+      const timePerQuestion = 10;
+
+      let timerInterval = null;
+      let timeLeft = 10;
+      let isPaused = false;
+
+      let lastQuestion = -1;
+      let currentQuestion = 0;
+
+      const winSound = new Audio("assets/audios/arcade_win.wav");
+      const loseSound = new Audio("assets/audios/arcade_lose.mp3");
+
+      function startTimer(reset = true) {
+        clearInterval(timerInterval);
+        if (reset) timeLeft = timePerQuestion; // only reset on new question
+        updateTimerView();
+
+        if (!isPaused) {
+          timerInterval = setInterval(() => {
+            timeLeft--;
+            updateTimerView();
+
+            if (timeLeft === 0) {
+              clearInterval(timerInterval);
+              loseSound.play();
+              setTimeout(() => loadQuestion(), 1000);
+            }
+          }, 1000);
+        }
+      }
+
+      function togglePause() {
+        isPaused = !isPaused;
+        const btn = document.getElementById("pause-btn");
+
+        if (isPaused) {
+          clearInterval(timerInterval);
+          btn.textContent = "Resume";
+        } else {
+          btn.textContent = "Pause";
+          startTimer(false); // don't reset timer when resuming
+        }
+      }
+
+      function updateTimerView() {
+        const t = document.getElementById("timer");
+        t.textContent = timeLeft;
+        t.className = "";
+      }
+
+      function randomQuestionIndex() {
+        let i;
+        do {
+          i = Math.floor(Math.random() * levels.length);
+        } while (i === lastQuestion);
+        lastQuestion = i;
+        return i;
+      }
+
+      function loadQuestion() {
+        clearInterval(timerInterval);
+        isPaused = false;
+
+        currentQuestion = randomQuestionIndex();
+        const q = levels[currentQuestion];
+
+        document.getElementById(
+          "question-img"
+        ).innerHTML = `<div style="font-size:120px;">${q[1]}</div>`;
+        document.getElementById("question-word").textContent =
+          q[0].toUpperCase();
+
+        const drop = document.getElementById("drop-zone");
+        drop.innerHTML = "Drag the rhyming emoji here!";
+
+        const optionsDiv = document.getElementById("options");
+        optionsDiv.innerHTML = "";
+
+        const opts = [...q.slice(2)];
+        opts.sort(() => Math.random() - 0.5);
+
+        opts.forEach((opt, index) => {
+          const item = document.createElement("div");
+          item.className = "item";
+          item.draggable = true;
+          item.dataset.correct = opt[2];
+          item.innerHTML = `
+            <div style="font-size:60px;">${opt[1]}</div>
+            <div class="item-word" 
+            style="font-size:25px; 
+            margin-top:1px; 
+            text-align:center">
+              ${opt[0]}
+            </div>
+          `;
+
+          item.addEventListener("dragstart", (e) => {
+            e.dataTransfer.setData("text", index);
+            item.style.opacity = 0.5;
+          });
+          item.addEventListener("dragend", () => (item.style.opacity = 1));
+
+          // click = answer too
+          item.onclick = () => checkAnswer(opt[2], opt[1]);
+
+          optionsDiv.appendChild(item);
+        });
+
+        document.getElementById("drop-zone").classList.remove("has-item");
+
+        startTimer();
+      }
+
+      function checkAnswer(isCorrect, emoji) {
+        clearInterval(timerInterval);
+
+        if (isCorrect) {
+          winSound.play();
+          document.getElementById(
+            "drop-zone"
+          ).innerHTML = `<div style="font-size:120px;">${emoji}</div>`;
+          setTimeout(() => loadQuestion(), 1000);
+        } else {
+          loseSound.play();
+        }
+      }
+
+      document
+        .getElementById("drop-zone")
+        .addEventListener("dragover", (e) => e.preventDefault());
+
+      document.getElementById("drop-zone").addEventListener("drop", (e) => {
+        e.preventDefault();
+        const index = e.dataTransfer.getData("text");
+        const item = document.querySelectorAll(".item")[index];
+        const emoji = item.innerText.split("\n")[0]; // first line = emoji only
+        checkAnswer(item.dataset.correct === "true", emoji);
+      });
+
+      loadQuestion();
+    </script>
+
+    <button class="exitButton" onclick="location.href='games.html'">
+      <img src="assets/web_back_button_arcade.png" />
+    </button>
+    <button id="muteBtn">
+      <img id="muteIcon" src="assets/voice_on_button_arcade.png" />
+    </button>
+
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", () => {
+        const backgroundMusic = document.querySelector("audio");
+        const muteBtn = document.getElementById("muteBtn");
+        const muteIcon = document.getElementById("muteIcon");
+
+        let isMuted = false;
+        let fadeTimeout;
+
+        muteBtn.addEventListener("click", () => {
+          isMuted = !isMuted;
+          backgroundMusic.muted = isMuted;
+          muteIcon.src = isMuted
+            ? "assets/voice_off_button_arcade.png"
+            : "assets/voice_on_button_arcade.png";
+        });
+      });
+      document.addEventListener("DOMContentLoaded", () => {
+        const buttons = document.querySelectorAll("button");
+
+        buttons.forEach((button) => {
+          button.addEventListener("mouseenter", () => {
+            const hoverSound = new Audio("assets/audios/select.ogg");
+            hoverSound.volume = 0.25;
+            hoverSound.play();
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

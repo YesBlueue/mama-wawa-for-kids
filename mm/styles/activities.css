@@ -1,0 +1,723 @@
+.potta-one-regular 
+{
+    font-family: "Potta One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+.rubik-spray-paint-regular 
+{
+  font-family: "Rubik Spray Paint", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face 
+{
+    font-family: 'Potta One';
+    src: url("../../fonts/WaTokeLay.ttf") format('truetype'); 
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face 
+{
+    font-family: 'Pangolin';
+    src: url("../../fonts/BeeZee.ttf") format('truetype'); 
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face 
+{
+    font-family: 'Darumadrop One';
+    src: url("../../fonts/KanBaung.ttf") format('truetype'); 
+    font-weight: lighter;
+    font-style: normal;
+}
+
+* 
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html
+{
+    scroll-behavior: smooth;
+}
+#directAesop, #directNovel
+{
+    scroll-margin-top: 100px;
+}
+#wrapper
+{
+    background-image: url("../assets/background_seamless.jpg");
+    background-repeat: repeat;
+    background-size: 25%;
+    clear: left;
+    animation: moveClouds 50s linear infinite;
+}
+@keyframes moveClouds
+{
+    from
+    {
+        background-position: 0% 0%;
+    }
+    to
+    {
+        background-position: 100% 0%;
+    }
+}
+header h1
+{
+    font-family: Darumadrop One;
+    font-size: 500%;
+    margin: 0;
+    line-height: 0.75;
+}
+header h2
+{
+    font-family: Darumadrop One;
+    font-size: 300%;
+    margin: 0;
+    color: rgb(172, 100, 49);
+}
+header img
+{
+    float: left;
+    width: 220px;
+    margin: 30px 30px 20px 30px;
+}
+header
+{
+    display: flex;
+    align-items: center;
+    background-color: rgb(255, 237, 178);
+    color: rgb(54, 38, 38);
+    border: 5px dashed rgb(219, 177, 114);
+    border-bottom-style: none;
+    max-height: 200px;
+}
+#navHead 
+{
+    font-family: Darumadrop One;
+    font-size: 120%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-image: url("../assets/background_blackboard.jpeg");
+    background-size: cover;
+    border: 8px ridge rgb(116, 94, 81);
+    padding: 15px 40px;
+    padding-top: 8px;
+    text-transform: uppercase;
+    box-shadow: 0px 2px 5px black;
+    position: sticky; 
+    top: 0px; 
+    z-index: 1000;
+    transition: top 0.3s ease;
+}
+#navHead ul {
+    list-style-type: none;
+    display: flex;
+    gap: 60px;
+    margin: 0;
+    padding: 0;
+}
+#navHead a
+{
+    text-decoration: none;
+    color: #FFF3E2;
+    transition: 0.5s ease;
+}
+#navHead a:link, #navHead a:visited
+{
+    color: rgb(255, 248, 230);
+}
+#navHead a:hover
+{
+    color: #FEC15A;
+    letter-spacing: 3px;
+}
+#navHead a:active
+{
+    color: rgb(116, 94, 81);
+}
+
+.storyCategory h1 
+{
+    font-family: Potta One;
+    font-size: 60px;
+    margin-bottom: 40px;
+    position: relative;
+    top: 30px;
+    color: #fff8e1;
+    text-align: center;
+    text-shadow: -2px -2px 0 rgb(54, 38, 38), 2px -2px 0 rgb(54, 38, 38), -2px 2px 0 rgb(54, 38, 38), 2px 2px 0 rgb(54, 38, 38);
+}
+.storyRow
+{
+    display: flex;
+    justify-content: flex-start; /* align items left */
+    gap: 66.5px;
+    overflow-x: scroll;
+    padding-bottom: 10px;
+    padding: 15px 70px;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+.bubble
+{
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    overflow-x: auto;
+    padding-top: 10px;
+}
+.bubble a
+{
+    text-decoration: none;
+    color: rgba(54, 38, 38, 0.25);
+    transition: color 0.25s ease;
+}
+.bubble a.active
+{
+    color: #9b604e;
+}
+.storyCard
+{
+    flex: 0 0 auto;
+    width: 300px;
+    background-image: url("../assets/background_story_seamless.jpg");
+    background-size: 200px;
+    background-blend-mode: multiply;
+    background-repeat: repeat;
+    background-position: center;
+    background-color: #fffaea;
+    padding: 12px;
+    border: 2.5px dashed rgb(54, 38, 38);
+    border-radius: 20px;
+    border-top-right-radius: 0px;
+    border-bottom-left-radius: 0px;
+    text-align: center;
+    font-family: Darumadrop One;
+    color: rgb(54, 38, 38);
+    font-size: 20px;
+    line-height: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: 1s ease;
+    scroll-margin-top: 140px;
+    scroll-margin-left: 30px;
+    scroll-margin-right: 30px;
+}
+.storyCard img 
+{
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+.storyCard button
+{
+    margin-top: auto;
+    padding: 0px 0px 10px 0px;
+    background-color: gold;
+    font-family: Potta One;
+    color: crimson;
+    border-radius: 5px;
+    width: 70%;
+    font-size: 40px;
+    border-color: brown;
+    transition: 0.25s ease;
+}
+.storyCard p
+{
+    display: block;
+    font-family: "Pangolin", cursive;
+    font-size: 18px;
+    padding: 0px 15px 0px 15px;
+    line-height: 1.35;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+.storyCard:has(button:hover)
+{
+    background-size: 220px;
+}
+.storyCard:hover
+{
+    transform: translateY(-5px) scale(1.02);
+    transition: 0.25s ease-out;
+}
+#cardButton
+{
+    background: linear-gradient(45deg, gold, yellow);
+    box-shadow: 0px 3px 0 rgb(239, 255, 159) inset, 3px 0px 0 yellow inset, -3px 0px 0 orange inset, 0px -2px 0 orangered inset;
+}
+.storyCard button
+{
+    cursor: pointer;
+}
+.storyCard button:hover
+{
+    letter-spacing: 2px;
+    transform: translateY(-1px);
+    width: 85%;
+    background: yellow;
+}
+.rpsContainer
+{
+    display: flex;
+    padding: 80px 100px;
+    background-image: url(../assets/background_rps_seamless.png);
+    background-size: 500px;
+    background-blend-mode: multiply;
+    background-color: rgb(98, 190, 218);
+    border: 10px dotted rgb(40, 145, 214);
+    border-left-style: none;
+    border-right-style: none;
+    position: relative;
+    top: 100px;
+    height: 500px;
+    margin: 80px 0px -29px 0px;
+    animation: moveRPS 50s linear infinite;
+    cursor: default;
+}
+@keyframes moveRPS
+{
+    from
+    {
+        background-position: 0px 0px;
+    }
+    to
+    {
+        background-position: 1600px 0px;
+    }
+}
+.rpsContainer img
+{
+    position: absolute;
+    top: -120px;
+    left: 75px;
+}
+#rpsTITLE
+{
+    font-family: Potta One;
+    position: static;
+    font-weight: bolder;
+    position: relative;
+    top: -110px;
+    line-height: 60px;
+    text-align: center;
+    color: #e2ffff;
+    font-size: 50px;
+    text-shadow: -2px -2px 0 mediumslateblue, 2px -2px 0 aqua, -2px 2px 0 midnightblue, 2px 2px 0 midnightblue, 0 0 8px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 0, 0, 0.5);
+    animation: floatRPS 3s ease-in-out infinite;
+}
+@keyframes floatRPS
+{
+    0%
+    {
+        transform: translateY(0px);
+    }
+    50%
+    {
+        transform: translateY(-12px);
+    }
+    100%
+    {
+        transform: translateY(0px);
+    }
+}
+#rpsS1
+{
+    font-size: 100px;
+    color: rgb(255, 241, 184);
+    text-shadow: -4px -4px 0 orange, 4px -4px 0 gold, -4px 4px 0 brown, 4px 4px 0 orangered, 0 0 8px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 0, 0, 0.5);
+}
+#rpsS2
+{
+    font-size: 60px;
+    color: #953924;
+    text-shadow: -3px -3px 0 coral, -3px 3px 0 #51251b, 3px 3px 0 #492019, 0 0 8px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 0, 0, 0.5);
+}
+#rpsMama
+{
+    width: 400px;
+}
+#rpsCONTENT
+{
+    position: absolute;
+    text-align: center;
+    color: whitesmoke;
+    font-family: Pangolin;
+    font-size: 20px;
+    font-weight: bold;
+    right: 60px;
+    left: 470px;
+    top: 205px;
+    letter-spacing: 1px;
+    background-image: url("../assets/background_story_seamless.jpg");
+    background-color: #603c31;
+    background-size: 200px;
+    background-blend-mode: multiply;
+    border: 3px dashed whitesmoke;
+    border-radius: 30px;
+    padding: 12px;
+    
+}
+#rpsButton
+{
+    position: relative;
+    left: 700px;
+    width: 500px;
+    height: 70px;
+    bottom: -10px;
+    transform: scale(1.25);
+    font-family: Potta One;
+    font-size: 30px;
+    background-image: url("../assets/background_button_RPS.png");
+    background-size: cover;
+    background-color: greenyellow;
+    background-blend-mode: multiply;
+    border-width: 5px;
+    border-radius: 250px;
+    border-color: green;
+    color: darkgreen;
+    text-shadow: -2px -2px 0px rgb(179, 255, 103), 2px 2px 0px rgb(67, 161, 67);
+    box-shadow: 0px 5px 0px rgb(204, 255, 167) inset, 0 -4px 0px forestgreen inset;
+    transform-origin: center center;
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+#rpsButton:hover
+{
+    background-color: rgb(206, 255, 47);
+    transform: scale(1.25) translateY(-4px);
+    box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.25), 0px 5px 0px rgb(235, 255, 190) inset, 0 -4px 0px forestgreen inset;
+}
+#rpsContentspan
+{
+    background: linear-gradient(180deg, yellow, orange);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+}
+
+
+
+.footerContent
+{
+    display: flex;
+    justify-content: center;
+}
+.footerColumn
+{
+    padding: 20px 25px;
+}
+.footerHeader
+{
+    display: flex;
+    padding: 20px;
+    padding-bottom: 10px;
+    gap: 26vw;
+}
+.footerLogo
+{
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+.footerLogo
+{
+    font-family: Darumadrop One;
+    font-size: 30px;
+}
+.footerLogo img
+{
+    width: 100px;
+}
+.footerSubscribe
+{
+    display: flex;
+    align-items: center;
+    margin-top: 7.5px;
+    gap: 4px;
+}
+.footerSubscribe input
+{
+    font-size: 15px;
+    font-family: "Pangolin", cursive;
+    padding: 7.5px;
+    background-color: white;
+    border: none;
+    font-weight: bolder;
+    width: 250px;
+}
+.footerSubscribe input:focus
+{
+    outline: 2px solid cornflowerblue;
+}
+.footerSubscribe button
+{
+    font-size: 17px;
+    font-family: Darumadrop One;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 6px 7px 6px;
+    text-align: center;
+    border: none;
+    color: crimson;
+    cursor: pointer;
+    background: linear-gradient(45deg, gold, yellow);
+    background-color: yellow;
+    box-shadow: 0px 3px 0 rgb(239, 255, 159) inset, 3px 0px 0 yellow inset, -3px 0px 0 orange inset, 0px -2px 0 orangered inset;
+    transition: 0.25s ease;
+}
+.footerSubscribe button:hover
+{
+    transform: translateY(-1.5px);
+    background: linear-gradient(45deg, gold, yellow);
+}
+footer
+{
+    background-image: linear-gradient(45deg, rgb(27, 52, 86), rgb(8, 8, 40)), url("../assets/background_footer.jpg");
+    background-size: 400% 400%, cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    animation: footerBackground 10s ease infinite, footerImage 10s ease infinite;
+    padding: 30px;
+    margin-top: 59px;
+    color: white;
+    font-family: "Pangolin", cursive;
+    border-color: cornflowerblue;
+    border-width: 2px;
+    border-top-style: solid;
+    line-height: 1;
+}
+footer h1
+{
+    font-family: Darumadrop One;
+    border-bottom: 1px solid cornflowerblue;
+    padding-bottom: 7px;
+    line-height: normal;
+    color: white;
+}
+footer span
+{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 1px;
+}
+@keyframes footerBackground 
+{
+    0% 
+    {
+        background-position: 0% 0%, center;
+    }
+    25% 
+    {
+        background-position: 50% 25%, center;
+    }
+    50% 
+    {
+        background-position: 100% 50%, center;
+    }
+    75% 
+    {
+        background-position: 50% 75%, center;
+    }
+    100% 
+    {
+        background-position: 0% 0%, center;
+    }
+}
+#footerSocial
+{
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 5px;
+}
+#footerSocial i
+{
+    font-size: 2.25rem;
+}
+.footerColumn a
+{
+    text-decoration: none;
+    color: white;
+    transition: 0.15s ease;
+}
+.footerColumn a:link, .footerColumn a:active
+{
+    color: white;
+}
+.footerColumn a:hover
+{
+    color: rgba(255, 255, 255, 0.75);
+}
+.footerColumn a:visited 
+{
+    color: white;
+}
+.footerColumnAbout
+{
+    width: 30%;
+    padding: 20px 25px;
+}
+.footerColumnAbout p
+{
+    letter-spacing: 1px;
+    line-height: 25px;
+    text-align: justify;
+}
+.footerFooter
+{
+    font-family: "Pangolin", cursive;
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5));
+    padding: 40px 10px;
+    padding-top: 10px;
+    width: 100vw;
+    margin-left: -30px;
+    margin-bottom: -60px;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+.footerFooter div
+{
+    display: flex;
+}
+.footerFooter p
+{
+    border-right: none;
+}
+.footerFooter a
+{
+    color: rgb(74, 89, 119);
+    text-decoration: none;
+    transition: 0.15s ease;
+}
+.footerFooter a:link, .footerColumn a:active
+{
+    color: rgb(74, 89, 119);
+}
+.footerFooter a:hover
+{
+    color: rgba(74, 89, 119, 0.8);
+}
+.footerFooter a:visited 
+{
+    color: rgb(74, 89, 119);
+}
+.footerFooter span, .footerFooter p
+{
+    border-right: 1px solid rgb(74, 89, 119);
+    padding-right: 50px;
+    padding-left: 50px;
+    color: rgb(74, 89, 119);
+}
+#footerCopyright
+{
+    display: flex;
+    align-items: center;
+    color: rgb(74, 89, 119);
+}
+
+
+#license a
+{
+    color: cornflowerblue;
+}
+#license a:visited
+{
+    color: cornflowerblue;
+}
+
+#muteBtn 
+{
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 1000;
+    transition: opacity 0.5s ease, transform 0.2s ease;
+    opacity: 1;
+}
+#muteBtn img 
+{
+    width: 100px;
+    transition: transform 0.2s ease;
+}
+#muteBtn:hover 
+{
+    opacity: 1;
+}
+#muteBtn:hover img {
+    transform: scale(1.1);
+}
+
+#goTopBtn 
+{
+    position: fixed;
+    bottom: -200px; 
+    right: 20px;
+    z-index: 100;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: bottom 1s cubic-bezier(0.65, -0.25, 0.35, 1.25);
+}
+#goTopBtn img 
+{
+    width: 120px;
+    height: auto;
+    transition: 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+#goTopBtn img:hover
+{
+    transform: translateY(-15px);
+}
+#goTopBtn.show 
+{
+    bottom: 5px;
+    opacity: 1;
+}
+
+.custom-alert {
+    position: fixed;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    padding: 8px 20px;
+    padding-bottom: 12px;
+    color: #fff;
+    font-family: Darumadrop One;
+    font-size: 20px;
+    z-index: 1000;
+    box-shadow: 0px 0px 10px black;
+    transition: top 0.4s ease, opacity 0.4s ease;
+    border-top: 4px dashed rgba(0, 0, 0, 0.25);
+    border-bottom: 4px dashed rgba(0, 0, 0, 0.25);
+}
+.custom-alert.show {
+    top: 0;
+}
+.custom-alert.error {
+    background: #e74c3c;
+}
+.custom-alert.success {
+    background: #27ae60;
+}
+
+

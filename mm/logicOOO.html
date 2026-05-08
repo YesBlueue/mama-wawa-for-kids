@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Odd One Out - Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+    .vt323-regular {
+      font-family: "VT323", monospace;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100vh;
+      margin: 0;
+      color: #2c3e50;
+      background-image: url("assets/arcade_background.jpg");
+      background-position: center 80px;
+      background-repeat: no-repeat;
+      background-size: 75%;
+      font-family: VT323;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .background {
+      position: absolute;
+      top: 50vh;
+      left: 50vw;
+      transform: translate(-50%, -50%);
+      width: 120vw;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    #app {
+      margin: 0px auto;
+      margin-top: 120px;
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      color: white;
+      font-size: 40px;
+      text-shadow: 0 0 10px rgba(0,0,0,0.4);
+    }
+
+    .btn {
+      padding: 10px 22px;
+      font-size: 30px;
+      border-radius: 10px;
+      border: none;
+      margin: 8px 6px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .level-btn {
+      font-family: VT323;
+      display: inline-block;
+      margin: 30px;
+      padding: 12px 28px;
+      font-size: 30px;
+      border-radius: 8px;
+      border: 2px solid #fff;
+      color: #fff;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: background 0.2s, color 0.2s;
+    }
+    .level-btn:nth-of-type(1)
+    {
+      background: rgba(40, 255, 33, 0.4);
+    }
+    .level-btn:nth-of-type(2)
+    {
+      background: rgba(255, 196, 0, 0.4);
+    }
+    .level-btn:nth-of-type(3)
+    {
+      background: rgba(255, 0, 0, 0.4);
+    }
+    .level-btn:nth-of-type(4)
+    {
+      background: rgba(30, 0, 255, 0.4);
+    }
+    .level-btn:hover {
+      background: #fff;
+      color: #3066be;
+    }
+
+    .control-btn {
+      font-family: VT323;
+      color: white;
+      background: rgba(255, 255, 255, 0.2);
+      text-shadow: 0 0 10px rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+      transition: 0.1s ease;
+      border: 1px solid white;
+      margin: 30px;
+    }
+
+    #next-btn {
+      font-family: VT323;
+      color: white;
+      background: rgba(255, 255, 255, 0.2);
+      text-shadow: 0 0 10px rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+      transition: 0.1s ease;
+      border: 1px solid white;
+    }
+
+    .control-btn:hover, #next-btn:hover {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .emoji-grid {
+      margin-top: 20px;
+      margin-bottom: -20px;
+    }
+
+    .emoji-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      text-shadow: 0 0 10px rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+      border-radius: 50%;
+      font-size: 2.25rem;
+      width: 70px;
+      height: 70px;
+      padding-bottom: 7px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .emoji-btn:hover {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .emoji-btn.correct {
+      background: #c8f7c5;
+      border: 1.5px solid #2ecc71;
+    }
+
+    .emoji-btn.incorrect {
+      background: #f7c5c5;
+      border: 1.5px solid #e74c3c;
+    }
+
+    .result {
+      font-size: 1.75rem;
+      margin-top: 30px;
+      margin-bottom: -25px;
+      min-height: 24px;
+    }
+
+    .exitButton img
+    {
+      position: absolute;
+      bottom: 10px;
+      left: 12vw;
+      z-index: 100;
+      width: 120px;
+      cursor: pointer;
+    }
+    #muteBtn 
+    {
+      position: absolute;
+      bottom: 10px;
+      left: 21vw;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      z-index: 100;
+    }
+    #muteBtn img 
+    {
+      z-index: 100;
+      width: 115px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <audio src="assets/audios/background_sign.wav" autoplay loop></audio>
+
+  <div id="app"></div>
+
+  <img class="background" src="assets/background_logic.png">
+
+  <script>
+    const levelBackgrounds = {
+      Easy: "url('assets/arcade_background_4.png')",
+      Medium: "url('assets/arcade_background_5.jpg')",
+      Hard: "url('assets/arcade_background_6.jpg')",
+      Expert: "url('assets/arcade_background_7.jpg')" // 👈 add your expert background
+    };
+
+    const defaultBackground = "url('assets/arcade_background.jpg')";
+
+    const LEVELS = [
+      { name: 'Easy', count: 4 },
+      { name: 'Medium', count: 10 },
+      { name: 'Hard', count: 20 },
+      { name: 'Expert', count: 30 } // 👈 new level
+    ];
+
+    const FEEDBACK_MESSAGES = [
+      "Excellent performance!",
+      "Outstanding work!",
+      "You have completed the challenge successfully!",
+    ];
+
+    function generateEmojiChallenge(levelName) {
+      const emojiPool = {
+        Easy: ['🍎','🍌','🍇','🍉','🍓'],
+        Medium: ['🐱','🐶','🐭','🐹','🐰','🦊','🐻'],
+        Hard: ['🚗','🚲','🛴','🚕','🚑','🚒','🚚','🏍️','🚜','✈️'],
+        Expert: ['😄','😆','😂','🤣','😊','😚','😋','🤪','🙁','🥺','😑','😔'] // 👈 playful toy/game emojis
+      };
+
+      const pool = emojiPool[levelName];
+      const count =
+        levelName === 'Easy' ? 4 :
+        levelName === 'Medium' ? 10 :
+        levelName === 'Hard' ? 20 :
+        levelName === 'Expert' ? 30 :
+        20;
+
+      const common = pool[Math.floor(Math.random() * pool.length)];
+      let odd;
+      do {
+        odd = pool[Math.floor(Math.random() * pool.length)];
+      } while (odd === common);
+
+      const emojis = Array(count).fill(common);
+      const oddIndex = Math.floor(Math.random() * count);
+      emojis[oddIndex] = odd;
+
+      return emojis;
+    }
+
+    const app = document.getElementById('app');
+
+    function renderLevelSelection() {
+      document.body.style.backgroundImage = defaultBackground;
+      document.body.style.backgroundPosition = "center 80px";
+      document.body.style.backgroundRepeat = "no-repeat";
+      document.body.style.backgroundSize = "75%";
+      app.innerHTML = `
+        <h1>Odd One Out</h1>
+        <h2>Select Level</h2>
+        ${LEVELS.map((lvl, i) => 
+          `<button class="btn level-btn" onclick="startGame(${i})">${lvl.name}</button>`
+        ).join('')}
+      `;
+    }
+
+    window.startGame = function(levelIdx) {
+      window.currentLevel = LEVELS[levelIdx];
+
+      // Change background based on level
+      document.body.style.backgroundImage = levelBackgrounds[window.currentLevel.name];
+      document.body.style.backgroundPosition = "center 80px";
+      document.body.style.backgroundRepeat = "no-repeat";
+      document.body.style.backgroundSize = "75%";
+
+      renderGame();
+    };
+
+    function findOddIndex(arr) {
+      const counts = {};
+      arr.forEach(e => counts[e] = (counts[e] || 0) + 1);
+      const oddEmoji = Object.keys(counts).find(e => counts[e] === 1);
+      return arr.indexOf(oddEmoji);
+    }
+
+    function renderGame() {
+      const emojis = generateEmojiChallenge(window.currentLevel.name);
+      const oddIdx = findOddIndex(emojis);
+      const count = emojis.length;
+
+      // Determine row size based on level
+      let columnsPerRow;
+      if (count === 4) columnsPerRow = 2;
+      else if (count === 10) columnsPerRow = 5;
+      else if (count === 20) columnsPerRow = 10;
+      else if (count === 30) columnsPerRow = 10;
+
+      // Split emojis into rows
+      const rows = [];
+      for (let i = 0; i < count; i += columnsPerRow) {
+        rows.push(emojis.slice(i, i + columnsPerRow));
+      }
+
+      // Build HTML for rows
+      const emojiRowsHTML = rows.map((row, rowIndex) => {
+        return `
+          <div style="display: flex; justify-content: center; gap: 12px; margin-bottom: 12px;">
+            ${row.map((emoji, colIndex) => {
+              const idx = rowIndex * columnsPerRow + colIndex;
+              return `<button class="emoji-btn" id="emoji-${idx}" onclick="chooseEmoji(${idx})">${emoji}</button>`;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+
+      app.innerHTML = `
+        <h2>Level: ${window.currentLevel.name}</h2>
+        <div class="emoji-grid">
+          ${emojiRowsHTML}
+        </div>
+        <div id="result" class="result"></div>
+        <div class="controls">
+          <button class="btn control-btn" onclick="renderLevelSelection()">Back</button>
+          <button class="btn level-btn" id="next-btn" onclick="nextGame()" style="display:none;">Next</button>
+        </div>
+      `;
+
+      window.oddIdx = oddIdx;
+      window.emojiClicked = false;
+      window.currentEmojis = emojis;
+    }
+
+    window.chooseEmoji = function(idx) {
+      if (window.emojiClicked) return;
+      window.emojiClicked = true;
+      const oddIdx = window.oddIdx;
+
+      for (let i = 0; i < window.currentEmojis.length; i++) {
+        const btn = document.getElementById(`emoji-${i}`);
+        btn.disabled = true;
+        if (i === idx) {
+          btn.classList.add(idx === oddIdx ? 'correct' : 'incorrect');
+        }
+      }
+
+      const resultEl = document.getElementById('result');
+      const isCorrect = idx === oddIdx;
+      resultEl.textContent = isCorrect ? 'Correct!' : 'Incorrect!';
+      resultEl.style.color = isCorrect ? '#4aff68' : '#ff6f61';
+
+      // Play sound
+      const sound = document.getElementById(isCorrect ? 'correctSound' : 'incorrectSound');
+      sound.currentTime = 0;
+      sound.play();
+
+      document.getElementById('next-btn').style.display = '';
+    };
+
+    window.nextGame = function() {
+      renderGame(); // just load a new challenge
+    };
+
+    // Initial render
+    renderLevelSelection();
+  </script>
+
+  <button class="exitButton" onclick="location.href='games.html'"><img src="assets/web_back_button_arcade.png"></button>
+  <button id="muteBtn">
+      <img id="muteIcon" src="assets/voice_on_button_arcade.png">
+  </button>
+  <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", () => {
+          const backgroundMusic = document.querySelector('audio');
+          const muteBtn = document.getElementById("muteBtn");
+          const muteIcon = document.getElementById("muteIcon");
+
+          let isMuted = false;
+          let fadeTimeout;
+
+          muteBtn.addEventListener("click", () => {
+              isMuted = !isMuted;
+              backgroundMusic.muted = isMuted;
+              muteIcon.src = isMuted 
+                  ? "assets/voice_off_button_arcade.png" 
+                  : "assets/voice_on_button_arcade.png";
+          });
+      });
+      document.addEventListener("DOMContentLoaded", () => {
+          const buttons = document.querySelectorAll('button');
+
+          buttons.forEach(button => {
+              button.addEventListener('mouseenter', () => {
+                  const hoverSound = new Audio('assets/audios/select.ogg');
+                  hoverSound.volume = 0.25;
+                  hoverSound.play();
+              });
+          });
+      });
+  </script>
+
+  <audio id="correctSound" src="assets/audios/arcade_win.wav"></audio>
+  <audio id="incorrectSound" src="assets/audios/arcade_lose.mp3"></audio>
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - MaMa WaWa</title>
+    <link rel="stylesheet" href="styles/home.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Patrick+Hand&family=Potta+One&family=Pangolin&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", () => {
+        let lastScrollY = window.scrollY;
+        const navHead = document.getElementById("navHead");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > lastScrollY && window.scrollY > 100) {
+            navHead.style.top = "-150px";
+            } else {
+            navHead.style.top = "0";
+            }
+            lastScrollY = window.scrollY;
+        });
+        });
+        window.addEventListener('load', () => {
+        AOS.refresh();
+        });
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            const buttons = document.querySelectorAll('button');
+
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', () => {
+                    const hoverSound = new Audio('assets/audios/select.ogg');
+                    hoverSound.volume = 0.25;
+                    hoverSound.play();
+                });
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+        const signupLink = document.getElementById("navSignup");
+        const isLoggedIn = localStorage.getItem("mamaLoggedIn") === "true";
+        const currentUser = JSON.parse(localStorage.getItem("mamaCurrentUser"));
+
+        if (isLoggedIn && signupLink && currentUser) {
+            signupLink.innerHTML = `<i class="bi bi-person-circle"></i>&nbsp ${currentUser}`;
+            signupLink.href = "account.html";
+        }
+        });
+    </script>
+</head>
+<body>
+        <header>
+                <img src="assets/mama_wawa_logo.png">
+                <div>
+                    <h1>MaMa WaWa</h1>
+                    <h2>Learning Platform For Kids</h2>
+                </div>
+        </header>
+        <nav id="navHead">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="activities.html">Library</a></li>
+                <li><a href="games.html">Games</a></li>
+                <li><a href="about.html">About</a></li>
+                </ul>
+            <ul>
+                <li><a href="../mm/home.html" style="text-decoration: underline;">Myanmar</a></li>
+                <li><a href="login.html" id="navSignup">Sign Up</a></li>
+            </ul>
+        </nav>
+    <div id="wrapper">
+        <div id="headContainer">
+            <img id="mamaIMG" src="assets/mama_wawa_body.png">
+            <span>
+                <h1>MaMa WaWa</h1>
+                <p>Learning Made Fun for Kids!</p>
+                <b>
+                    She's gentle, joyful, and full of surprises — from giggly tales to fun games. 
+                    <br>
+                    Whether you're reading about clever animals or solving fun challenges, 
+                    <br>
+                    MaMa WaWa is here to cheer you on and make learning feel like playtime.
+                </b>
+                <span>
+                    <button onclick="location.href='activities.html'">
+                        Explore Stories!
+                    </button>
+                    <button onclick="location.href='games.html'">
+                        Play Games!
+                    </button>
+                </span>
+            </span>
+        </div>
+        
+        <div id="welcomeContent">
+            <h1 data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease">
+                WELCOME TO <span>MAMA WAWA</span>!
+            </h1>
+            <p data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease">
+            A safe and colorful learning world 
+            where kids can explore classic stories, <br>
+            play fun mini-games, 
+            solve number puzzles, and spark their imagination — <br>
+            making 
+            learning joyful and exciting every step of the way!
+            </p>
+            <h1 data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease">
+                <span id="span1">EVERYTHING YOU WANT</span>, MAMA WAWA HAS IT!
+            </h1>
+            <span id="icons" data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease">
+                <span>
+                    <img src="assets/content_icon_stories.png">
+                    Stories
+                </span>
+                <span>
+                    <img src="assets/content_icon_games.png">
+                    Brain Games
+                </span>
+                <span>
+                    <img src="assets/content_icon_minigamespng.png">
+                    MiniGames
+                </span>
+            </span>
+            <p data-aos="fade-up" data-aos-duration="1200" data-aos-easing="ease">
+                A variety of Stories, Puzzles and Minigames for children aged 5-12 — or even adults!
+                <br>
+                At MaMa WaWa, we believe every child learns best when they're having fun. 
+            </p>
+        </div>
+        <div class="skyBG">
+        <br>
+        <div class="content1">
+            <img src="assets/content_1.jpg">
+            <p>
+                <span>Classic Stories & Fables</span>
+                <br>
+                <i class="bi bi-caret-right-fill"></i> Timeless Tales and Fables
+                <br><br>
+                <span>Mini-Games & Puzzles</span>
+                <br>
+                <i class="bi bi-caret-right-fill"></i> Challenges that Logical Skills
+                <br><br>
+                <span>Number Games</span>
+                <br>
+                <i class="bi bi-caret-right-fill"></i> Boost Confidence with Numbers
+                <br><br>
+                <span>Creative Adventures</span>
+                <br>
+                <i class="bi bi-caret-right-fill"></i> Spark Imagination and Curiosity
+            </p>
+        </div>
+        </div>
+
+        <div id="secondBodyEdit">
+        <div id="secondBody">
+            <div class="contentStories" data-aos="fade-right" data-aos-duration="1200" data-aos-easing="ease">
+                <span id="contentText">
+                <h1>Stories & Fables</h1>
+                <p>
+                    Kids can enjoy timeless fables, exciting adaptations of classic novels,  
+                    and fun tales that teach important lessons about kindness, courage, and wisdom.  
+                    Every story is written in a simple way that's easy for kids to read and enjoy.  
+                </p>
+                </span id="contentText">
+                <img src="assets/mama_wawa_body_story.png">
+            </div>
+            <div class="contentActivities" data-aos="fade-left" data-aos-duration="1200" data-aos-easing="ease">
+                <img src="assets/mama_wawa_body_games.png">
+                <span id="contentText">
+                <h1>Games & Puzzles</h1>
+                <p>
+                    With these games, kids can boost their observation, focus, and problem-solving skills.  
+                    Each one is short, exciting, and designed to make learning through play super effective.  
+                    They're easy to play, fun to explore, and great for growing smart minds!
+                </p>
+                </span id="contentText">
+            </div>
+            <div class="contentMinigames" data-aos="fade-right" data-aos-duration="1200" data-aos-easing="ease">
+                <span id="contentText">
+                <h1>Mini-Games</h1>
+                <p>
+                    Kids can enjoy timeless fables, exciting adaptations of classic novels,  
+                    and fun tales that teach important lessons about kindness, courage, and wisdom.  
+                    Every story is written in a simple way that's easy for kids to read and enjoy.  
+                </p>
+                </span id="contentText">
+                <img src="assets/mama_wawa_body_minigames.png">
+            </div>
+        </div>
+        </div>
+    </div>
+    <div id="wrapper2">    
+        <div id="varietyBG">
+        <div id="varietyContent">
+            <h1><span>World of Variety </span>, All in One Place</h1>
+            <img id="laptop" src="assets/laptop_background.png">
+            <div id="laptopContainer">
+                <img id="laptopContent" src="assets/content_rps.png">
+                <img id="laptopContent" src="assets/content_story.png">
+                <img id="laptopContent" src="assets/content_number.png">
+                <img id="laptopContent" src="assets/content_WII.png">
+                <img id="laptopContent" src="assets/content_story1.png">
+                <img id="laptopContent" src="assets/content_TOF.png">
+                <img id="laptopContent" src="assets/content_riddles.png">
+                <img id="laptopContent" src="assets/content_rps.png">
+                <img id="laptopContent" src="assets/content_story.png">
+                <img id="laptopContent" src="assets/content_number.png">
+                <img id="laptopContent" src="assets/content_WII.png">
+                <img id="laptopContent" src="assets/content_story1.png">
+                <img id="laptopContent" src="assets/content_TOF.png">
+                <img id="laptopContent" src="assets/content_riddles.png">
+                <img id="laptopContent" src="assets/content_rps.png">
+                <img id="laptopContent" src="assets/content_story.png">
+                <img id="laptopContent" src="assets/content_number.png">
+            </div>
+            <p>At MaMa WaWa, kids can explore a wide mix of fun activities — 
+                <br>
+                from timeless stories and fables to exciting mini-games, tricky puzzles, and playful challenges.
+                <br>
+                Whether it's solving riddles, testing quick thinking with number games, or enjoying classic tales and fables, 
+                <br>
+                there's always something new to discover and learn.</p>
+        </div>
+        </div>
+
+        <div id="childrenContainer">
+            <img src="assets/myanmar_student.jpg">
+            <div id="childrenContent">
+                <h1>
+                We Prioritize <span>Safety & Growth</span>
+                </h1>
+                <br>
+                <p>
+                    <i class="bi bi-caret-right-fill"></i> Familiar Tales and Cultural Values
+                    <br>
+                    <i class="bi bi-caret-right-fill"></i> Puzzles and Games
+                    <br>
+                    <i class="bi bi-caret-right-fill"></i> Learning Blended with Fun
+                    <br>
+                    <i class="bi bi-caret-right-fill"></i> Confidence in Critical-Thinking
+                </p>
+            </div>
+        </div>
+
+        <div id="uitContainer">
+            <h1>Made with Care by Students of UIT</h1>
+            <p>
+            MaMa WaWa was created by a passionate group of students from the University of Information Technology (UIT), Yangon.
+            <br>
+            As part of our learning journey, we wanted to build something meaningful for younger children—a safe and joyful space where learning meets play.
+            </p>
+            <img src="assets/uit_logo.png">
+            <button onclick="location.href='https:/www.uit.edu.mm/'">
+                Visit UIT
+            </button>
+        </div>
+
+        <div class="reviewContent">
+            <div class="reviewText">
+                <h1>Parents Trust,</h1>
+                <h1>Kids Love.</h1>
+                <p>
+                    More than 500 parents and teachers 
+                    <br>have given MaMa WaWa a glowing 5-star rating, 
+                    <br>
+                    praising its outstanding quality and everyday convenience.
+                </p>
+            </div>
+            <div class="reviewCard">
+                <img src="assets/review_1.png">
+            </div>
+        </div>
+    </div>
+    
+    
+        
+        
+        <footer>
+            <div class="footerHeader">
+                <div class="footerLogo">
+                    <img src="assets/mama_wawa_logo_outline_white.png">
+                    MaMa WaWa - Learning Platform For Kids
+                </div>
+            </div>
+            <div class="footerContent">
+                <div class="footerColumn">
+                    <h1>Contact Us</h1>
+                    <br>
+                    <span>
+                        <i class="bi bi-buildings"></i>
+                        <a href="https://www.uit.edu.mm/">University of Information Technology</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-geo-alt"></i>
+                        <a href="https://maps.app.goo.gl/aDjdwW8xFMZPv8Zo9">Parami Road, Hlaing Campus, Yangon, Myanmar</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-envelope"></i>
+                        <a href="mailto:thawthawtun@uit.edu.mm">mamawawa.kids@gmail.com</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-telephone"></i>
+                        <a href="tel:+959789766796">+95-9-789766796</a>
+                    </span>
+                </div>
+                <div class="footerColumn">
+                    <h1>Quick Links</h1>
+                    <br>
+                    <span>
+                        <i class="bi bi-house"></i>
+                        <a href="home.html">Home</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-book"></i>
+                        <a href="activities.html#directAesop">Aesop's Fables</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-journals"></i>
+                        <a href="activities.html#directNovel">Novel Adaptations</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-joystick"></i>
+                        <a href="games.html#directBrain">Brain Games</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-dice-5"></i>
+                        <a href="games.html#directNumber">Number Games</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-patch-question"></i>
+                        <a href="games.html#directRiddle">Riddles</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-scissors"></i>
+                        <a href="games.html#directRPS">Rock, Paper, Scissors</a>
+                    </span>
+                    <br>
+                    <span>
+                        <i class="bi bi-info-circle"></i>
+                        <a href="about.html">About</a>
+                    </span>
+                </div>
+                <div class="footerColumn">
+                    <h1>Newsletter</h1>
+                    <div class="footerSubscribe">
+                        <input type="email" id="newsEmail" placeholder="Enter Your Email For Updates!">
+                        <button type="submit" onclick="checkNewsEmail()">&nbsp<i class="bi bi-send-fill"></i>&nbsp</button>
+                    </div>
+    <script type="text/javascript">
+        function checkNewsEmail() {
+            const email = document.getElementById("newsEmail").value.trim();
+            const emailRegExp = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+            if (email === "") {
+                showAlert("✉️ Uh-oh! We need your email so the updates can find you!", "error");
+                return false;
+            }
+
+            if (!emailRegExp.test(email)) {
+                showAlert("📧 Hmm… that doesn't look like a valid email!", "error");
+                return false;
+            }
+
+            showAlert("🚀 Yay! Your magic email is flying to us right now!", "success");
+
+            document.getElementById("newsEmail").value = "";
+            return true;
+        }
+
+        function showAlert(message, type = "error") {
+            const existing = document.querySelector(".custom-alert");
+            if (existing) {
+                existing.remove();
+            }
+
+            const alertBar = document.createElement("div");
+            alertBar.className = "custom-alert " + type;
+            alertBar.textContent = message;
+
+            document.body.appendChild(alertBar);
+
+            setTimeout(() => alertBar.classList.add("show"), 50);
+
+            setTimeout(() => {
+                alertBar.classList.remove("show");
+                setTimeout(() => alertBar.remove(), 500);
+            }, 5000);
+        }
+    </script>
+                    <br>
+                    <h1>Follow Us</h1>
+                    <br>
+                    <div id="footerSocial">
+                        <a href=""><i class="bi bi-facebook"></i></a>
+                        <a href=""><i class="bi bi-youtube"></i></a>
+                        <a href=""><i class="bi bi-instagram"></i></a>
+                        <a href=""><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footerColumnAbout">
+                    <h1>About Us</h1>
+                    <br>
+                    <p>
+                        MaMa WaWa is an educational platform developed by students 
+                        of the <b>University of Information Technology</b>, Yangon. It combines 
+                        classic stories, interactive games, and creative activities to 
+                        make learning engaging, safe, and fun for kids.
+                    </p>
+                </div>
+            </div>
+            <br><br><br>
+            <div class="footerFooter">
+                <div>
+                    <span>
+                        <a href="">Privacy Policy</a>
+                    </span>
+                    <span>
+                        <a href="">Terms & Conditions</a>
+                    </span>
+                    <span>
+                        <a href="">FAQ</a>
+                    </span>
+                    <p>
+                        <a href="">Parent's Guide</a>
+                    </p>
+                </div>
+                <div id="footerCopyright">
+                    Copyright © 2025 - University of Information Technology
+                </div>
+            </div>
+            <br><br>
+            <!--
+            <div id="license"><a href="http://www.freepik.com">Background Image Designed By upklyak / Freepik</a></div>
+            -->
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="javascript/home.js"></script>
+    <script>
+        AOS.init();
+    </script>
+
+    <button id="goTopBtn" title="To The Above!"><img src="assets/phoe_thar_htoo_superman.png"></button>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", () => {
+            const goTopBtn = document.getElementById("goTopBtn");
+
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 500) {
+                    goTopBtn.classList.add("show");
+                } else {
+                    goTopBtn.classList.remove("show");
+                }
+            });
+
+            goTopBtn.addEventListener("click", () => {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                const wooshSuperman = new Audio('assets/audios/woosh.wav');
+                wooshSuperman.play();
+            });
+        });
+    </script>
+</body>
+</html>
